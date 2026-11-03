@@ -1,0 +1,10 @@
+{
+  "name": "smart-grievance-portal",
+  "version": "1.0.0",
+  "description": "Smart Grievance - AI-Powered Complaint Escalation & Monitoring Portal",
+  "scripts": {
+    "install:all": "cd server && npm install && cd ../client && npm install",
+    "server": "cd server && npm start",
+    "client": "cd client && npm run dev"
+  }
+}

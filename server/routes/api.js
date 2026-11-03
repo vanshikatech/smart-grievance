@@ -1,0 +1,198 @@
+import express from 'express';
+import { dbService } from '../services/db.js';
+import { aiService } from '../services/aiService.js';
+
+const router = express.Router();
+
+// 1. Dynamic Statistics
+router.get('/stats/citizen', (req, res) => {
+  try {
+    const stats = dbService.getStats(req.query.citizenId || 'CIT-88219');
+    res.json({ success: true, data: stats });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// 2. Complaints List & Filters
+router.get('/complaints', (req, res) => {
+  try {
+    const filters = {
+      status: req.query.status,
+      category: req.query.category,
+      department: req.query.department,
+      search: req.query.search,
+      sortBy: req.query.sortBy
+    };
+    const complaints = dbService.getComplaints(filters);
+    res.json({ success: true, data: complaints, total: complaints.length });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// 3. Single Complaint with Timeline
+router.get('/complaints/:id', (req, res) => {
+  try {
+    const complaint = dbService.getComplaintById(req.params.id);
+    if (!complaint) {
+      return res.status(404).json({ success: false, error: 'Complaint record not found' });
+    }
+    res.json({ success: true, data: complaint });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// 4. Create New Complaint
+router.post('/complaints', (req, res) => {
+  try {
+    const { title, description, category, departmentId, departmentName, location, priority, ward } = req.body;
+
+    if (!title || !description || !category) {
+      return res.status(400).json({
+        success: false,
+        error: 'Title, description, and category are mandatory required fields.'
+      });
+    }
+
+    const created = dbService.createComplaint(req.body);
+    res.status(201).json({
+      success: true,
+      message: 'Complaint registered successfully with official reference ID.',
+      data: created
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// 5. Departments
+router.get('/departments', (req, res) => {
+  try {
+    const departments = dbService.getDepartments();
+    res.json({ success: true, data: departments });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// 6. Community Issues
+router.get('/community-issues', (req, res) => {
+  try {
+    const issues = dbService.getCommunityIssues();
+    res.json({ success: true, data: issues });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// 7. Support Community Issue ("I am also affected")
+router.post('/community-issues/:id/support', (req, res) => {
+  try {
+    const citizenId = req.body.citizenId || 'CIT-88219';
+    const result = dbService.supportCommunityIssue(req.params.id, citizenId);
+    if (!result) {
+      return res.status(404).json({ success: false, error: 'Community issue not found' });
+    }
+    res.json({
+      success: true,
+      message: result.supported ? 'Supported! Your voice has been added.' : 'Support withdrawn.',
+      data: result.issue,
+      supported: result.supported
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// 8. Follow Community Issue
+router.post('/community-issues/:id/follow', (req, res) => {
+  try {
+    const citizenId = req.body.citizenId || 'CIT-88219';
+    const result = dbService.followCommunityIssue(req.params.id, citizenId);
+    if (!result) {
+      return res.status(404).json({ success: false, error: 'Community issue not found' });
+    }
+    res.json({
+      success: true,
+      message: result.following ? 'You will now receive milestone alerts for this issue.' : 'Unfollowed issue.',
+      data: result.issue,
+      following: result.following
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// 9. Emergency Reports
+router.post('/emergency-reports', (req, res) => {
+  try {
+    const { category, description, location } = req.body;
+    if (!category || !description) {
+      return res.status(400).json({
+        success: false,
+        error: 'Emergency category and description are mandatory.'
+      });
+    }
+
+    const report = dbService.createEmergencyReport(req.body);
+    res.status(201).json({
+      success: true,
+      message: 'Emergency Civic Alert logged. High-priority dispatch beacon triggered.',
+      data: report
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+router.get('/emergency-reports', (req, res) => {
+  try {
+    const reports = dbService.getEmergencyReports(req.query.citizenId || 'CIT-88219');
+    res.json({ success: true, data: reports });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// 10. AI Completeness & Triage Analysis
+router.post('/ai/analyze', async (req, res) => {
+  try {
+    const { title, description } = req.body;
+    const analysis = await aiService.analyzeComplaint(title, description);
+    res.json({ success: true, data: analysis });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// 11. AI Description Enhancement
+router.post('/ai/enhance', (req, res) => {
+  try {
+    const { rawText, category, department } = req.body;
+    const enhanced = aiService.enhanceDescription(rawText, category, department);
+    res.json({ success: true, data: { enhancedText: enhanced } });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// 12. AI Conversational Assistant
+router.post('/ai/chat', (req, res) => {
+  try {
+    const { message, language, history } = req.body;
+    const response = aiService.chatResponse(message, language, history);
+    res.json({
+      success: true,
+      data: {
+        ...response,
+        model: aiService.hasExternalKey ? 'Cloud Neural LLM (Online)' : 'Smart Grievance Embedded Civic Knowledge Engine v1.0'
+      }
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+export default router;
