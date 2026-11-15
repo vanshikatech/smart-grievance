@@ -195,4 +195,168 @@ router.post('/ai/chat', (req, res) => {
   }
 });
 
+// =============================================================================
+// PHASE 2: OFFICER DASHBOARD APIS
+// =============================================================================
+
+// 13. List Registered Department Officers
+router.get('/officers', (req, res) => {
+  try {
+    const officers = dbService.getOfficers();
+    res.json({ success: true, data: officers });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// 14. Officer Dashboard Performance & SLA Statistics
+router.get('/officer/stats', (req, res) => {
+  try {
+    const officerName = req.query.officerName || 'Sunil Sharma';
+    const departmentId = req.query.departmentId || 'DEP-DJB';
+    const stats = dbService.getOfficerStats(officerName, departmentId);
+    res.json({ success: true, data: stats });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// 15. Officer Assigned Complaints List with Filters & Pagination
+router.get('/officer/complaints', (req, res) => {
+  try {
+    const officerName = req.query.officerName || 'Sunil Sharma';
+    const filters = {
+      status: req.query.status,
+      category: req.query.category,
+      priority: req.query.priority,
+      departmentId: req.query.departmentId,
+      search: req.query.search,
+      sortBy: req.query.sortBy || 'deadline',
+      page: req.query.page || 1,
+      limit: req.query.limit || 10
+    };
+    const result = dbService.getOfficerComplaints(officerName, filters);
+    res.json({ success: true, data: result });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// 16. Officer Notifications Feed
+router.get('/officer/notifications', (req, res) => {
+  try {
+    const officerName = req.query.officerName || 'Sunil Sharma';
+    const notifications = dbService.getOfficerNotifications(officerName);
+    res.json({ success: true, data: notifications });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// 17. Update Complaint Status (State Machine Validation)
+router.patch('/complaints/:id/status', (req, res) => {
+  try {
+    const { status, officerName, remarks, reason } = req.body;
+    if (!status) {
+      return res.status(400).json({ success: false, error: 'Status is required.' });
+    }
+
+    const updated = dbService.updateComplaintStatus(
+      req.params.id,
+      status,
+      officerName || 'Er. Sunil Sharma',
+      remarks,
+      reason
+    );
+
+    if (!updated) {
+      return res.status(404).json({ success: false, error: 'Complaint record not found.' });
+    }
+
+    res.json({
+      success: true,
+      message: `Complaint ${req.params.id} updated to status "${status}".`,
+      data: updated
+    });
+  } catch (err) {
+    res.status(400).json({ success: false, error: err.message });
+  }
+});
+
+// 18. Add Site Inspection & Investigation Remarks
+router.post('/complaints/:id/investigate', (req, res) => {
+  try {
+    const { officerName, remarks, inspectionDetails, evidenceUrls, internalNotes, actionTaken } = req.body;
+
+    const updated = dbService.addInvestigationLog(req.params.id, {
+      officerName,
+      remarks,
+      inspectionDetails,
+      evidenceUrls,
+      internalNotes,
+      actionTaken
+    });
+
+    if (!updated) {
+      return res.status(404).json({ success: false, error: 'Complaint record not found.' });
+    }
+
+    res.json({
+      success: true,
+      message: 'Investigation record and site inspection logged successfully.',
+      data: updated
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// 19. Submit Official Action Taken Report (ATR)
+router.post('/complaints/:id/atr', (req, res) => {
+  try {
+    const {
+      summary,
+      findings,
+      resolutionDescription,
+      supportingImages,
+      completionDate,
+      officerName,
+      officerDesignation,
+      additionalRemarks,
+      isFinalResolution
+    } = req.body;
+
+    if (!summary || !findings || !resolutionDescription) {
+      return res.status(400).json({
+        success: false,
+        error: 'ATR summary, findings, and resolution description are mandatory required fields.'
+      });
+    }
+
+    const updated = dbService.submitATR(req.params.id, {
+      summary,
+      findings,
+      resolutionDescription,
+      supportingImages,
+      completionDate,
+      officerName,
+      officerDesignation,
+      additionalRemarks,
+      isFinalResolution
+    });
+
+    if (!updated) {
+      return res.status(404).json({ success: false, error: 'Complaint record not found.' });
+    }
+
+    res.json({
+      success: true,
+      message: 'Official Action Taken Report (ATR) recorded. Complaint marked as resolved.',
+      data: updated
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
 export default router;

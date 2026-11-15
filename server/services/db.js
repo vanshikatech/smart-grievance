@@ -800,6 +800,406 @@ class DatabaseService {
     const data = this.read();
     return data.departments;
   }
+
+  // Officers & Authentication
+  getOfficers() {
+    const data = this.read();
+    if (!data.officers || !data.officers.length) {
+      data.officers = [
+        {
+          id: "OFF-DJB-01",
+          name: "Er. Sunil Sharma",
+          fullName: "Er. Sunil Sharma (Senior Executive Engg, Ward 42)",
+          designation: "Senior Executive Engineer (Drainage & Water)",
+          departmentId: "DEP-DJB",
+          departmentName: "Delhi Jal Board (Water & Sewage)",
+          ward: "Ward 42 - Greater Kailash / Kalkaji",
+          email: "sunil.sharma@djb.delhi.gov.in",
+          phone: "+91 98112 34567",
+          avatar: "SS",
+          activeJurisdiction: "Ward 42, South Delhi"
+        },
+        {
+          id: "OFF-PWD-01",
+          name: "Er. Rameshwar Meena",
+          fullName: "Er. Rameshwar Meena, Chief Engineer",
+          designation: "Chief Engineer (Civic Infra)",
+          departmentId: "DEP-PWD",
+          departmentName: "Public Works Department (PWD)",
+          ward: "Ward 42 - Greater Kailash / Kalkaji",
+          email: "rameshwar.meena@pwd.delhi.gov.in",
+          phone: "+91 98223 45678",
+          avatar: "RM",
+          activeJurisdiction: "South Delhi Circle"
+        },
+        {
+          id: "OFF-MCD-01",
+          name: "Inspector Vinod Rawat",
+          fullName: "Inspector Vinod Rawat (Sanitation Circle 9)",
+          designation: "Sanitation Inspector (Circle 9)",
+          departmentId: "DEP-MCD-SWM",
+          departmentName: "Municipal Solid Waste & Sanitation",
+          ward: "Ward 42 - Greater Kailash / Kalkaji",
+          email: "vinod.rawat@mcd.delhi.gov.in",
+          phone: "+91 98334 56789",
+          avatar: "VR",
+          activeJurisdiction: "Ward 42, Circle 9"
+        },
+        {
+          id: "OFF-POWER-01",
+          name: "Junior Engineer Manoj Verma",
+          fullName: "Junior Engineer Manoj Verma",
+          designation: "Junior Engineer (Feeder & Relays)",
+          departmentId: "DEP-POWER",
+          departmentName: "State Electricity Distribution Board",
+          ward: "Ward 42 - Greater Kailash / Kalkaji",
+          email: "manoj.verma@bsesdelhi.com",
+          phone: "+91 98445 67890",
+          avatar: "MV",
+          activeJurisdiction: "Ward 42, South Feeder"
+        }
+      ];
+      this.write(data);
+    }
+    return data.officers;
+  }
+
+  // Officer Statistics
+  getOfficerStats(officerName = "Sunil Sharma", departmentId = "DEP-DJB") {
+    const data = this.read();
+    const now = new Date();
+
+    const officerComplaints = data.complaints.filter(c => {
+      const matchName = officerName && c.assignedOfficer && c.assignedOfficer.toLowerCase().includes(officerName.toLowerCase());
+      const matchDept = departmentId && (c.departmentId === departmentId || (c.departmentName && c.departmentName.toLowerCase().includes("jal board")));
+      return matchName || matchDept;
+    });
+
+    const nearingThresholdMs = 24 * 60 * 60 * 1000; // 24 hours
+
+    const stats = {
+      totalAssigned: officerComplaints.length,
+      newComplaints: officerComplaints.filter(c => c.status === 'Pending' || c.status === 'Assigned').length,
+      pendingComplaints: officerComplaints.filter(c => c.status === 'Pending' || c.status === 'More Information Required').length,
+      inProgressComplaints: officerComplaints.filter(c => c.status === 'In Progress' || c.status === 'Acknowledged' || c.status === 'Action Taken').length,
+      resolvedComplaints: officerComplaints.filter(c => c.status === 'Resolved').length,
+      escalatedComplaints: officerComplaints.filter(c => c.status === 'Escalated').length,
+      nearingDeadlineComplaints: officerComplaints.filter(c => {
+        if (c.status === 'Resolved') return false;
+        const deadline = new Date(c.slaDeadline);
+        const diff = deadline.getTime() - now.getTime();
+        return diff > 0 && diff <= nearingThresholdMs;
+      }).length,
+      overdueComplaints: officerComplaints.filter(c => {
+        if (c.status === 'Resolved') return false;
+        return now.getTime() > new Date(c.slaDeadline).getTime();
+      }).length,
+      categoryDistribution: {},
+      priorityDistribution: { Critical: 0, High: 0, Medium: 0, Low: 0 }
+    };
+
+    officerComplaints.forEach(c => {
+      stats.categoryDistribution[c.category] = (stats.categoryDistribution[c.category] || 0) + 1;
+      if (stats.priorityDistribution[c.priority] !== undefined) {
+        stats.priorityDistribution[c.priority] += 1;
+      }
+    });
+
+    const resolvedInSLA = officerComplaints.filter(c => c.status === 'Resolved' && (!c.resolvedAt || new Date(c.resolvedAt) <= new Date(c.slaDeadline))).length;
+    stats.slaComplianceRate = stats.resolvedComplaints > 0 
+      ? Math.round((resolvedInSLA / stats.resolvedComplaints) * 100) 
+      : 85;
+
+    return stats;
+  }
+
+  // Officer Assigned Complaints with Filters & Pagination
+  getOfficerComplaints(officerNameParam = "Sunil Sharma", filtersParam = {}) {
+    let officerName = officerNameParam;
+    let filters = filtersParam;
+
+    if (typeof officerNameParam === 'object' && officerNameParam !== null) {
+      filters = officerNameParam;
+      officerName = filters.officerName || "Sunil Sharma";
+    }
+
+    const data = this.read();
+    const searchOfficer = (typeof officerName === 'string') ? officerName.toLowerCase().trim() : '';
+
+    let results = data.complaints.filter(c => {
+      if (!searchOfficer || searchOfficer === 'all') return true;
+      const matchName = c.assignedOfficer && c.assignedOfficer.toLowerCase().includes(searchOfficer);
+      const matchDept = filters.departmentId && (c.departmentId === filters.departmentId);
+      return matchName || matchDept;
+    });
+
+    if (filters.status && filters.status !== 'All') {
+      results = results.filter(c => c.status.toLowerCase() === filters.status.toLowerCase());
+    }
+    if (filters.category && filters.category !== 'All') {
+      results = results.filter(c => c.category.toLowerCase() === filters.category.toLowerCase());
+    }
+    if (filters.priority && filters.priority !== 'All') {
+      results = results.filter(c => c.priority.toLowerCase() === filters.priority.toLowerCase());
+    }
+    if (filters.search) {
+      const q = filters.search.toLowerCase();
+      results = results.filter(c =>
+        c.id.toLowerCase().includes(q) ||
+        c.title.toLowerCase().includes(q) ||
+        c.description.toLowerCase().includes(q) ||
+        c.citizenName.toLowerCase().includes(q) ||
+        (c.location && c.location.landmark && c.location.landmark.toLowerCase().includes(q))
+      );
+    }
+
+    // Sorting
+    if (filters.sortBy === 'deadline') {
+      results.sort((a, b) => new Date(a.slaDeadline || 0) - new Date(b.slaDeadline || 0));
+    } else if (filters.sortBy === 'priority') {
+      const rank = { Critical: 4, High: 3, Medium: 2, Low: 1 };
+      results.sort((a, b) => (rank[b.priority] || 0) - (rank[a.priority] || 0));
+    } else {
+      results.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    }
+
+    const total = results.length;
+    const page = parseInt(filters.page || 1, 10);
+    const limit = parseInt(filters.limit || 10, 10);
+    const startIndex = (page - 1) * limit;
+    const paginated = results.slice(startIndex, startIndex + limit);
+
+    return {
+      complaints: paginated,
+      total,
+      page,
+      totalPages: Math.ceil(total / limit) || 1
+    };
+  }
+
+  // Update Complaint Status with State Machine Validation
+  updateComplaintStatus(id, newStatus, officerName = "Er. Sunil Sharma", remarks = '', reason = '') {
+    const data = this.read();
+    const complaint = data.complaints.find(c => c.id === id);
+    if (!complaint) return null;
+
+    const validTransitions = {
+      'Pending': ['Acknowledged', 'In Progress', 'Assigned', 'Escalated'],
+      'Assigned': ['Acknowledged', 'In Progress', 'More Information Required', 'Escalated'],
+      'Acknowledged': ['In Progress', 'Action Taken', 'More Information Required', 'Escalated'],
+      'In Progress': ['Action Taken', 'Resolved', 'More Information Required', 'Escalated'],
+      'More Information Required': ['Acknowledged', 'In Progress'],
+      'Action Taken': ['Resolved', 'Awaiting Verification', 'In Progress'],
+      'Awaiting Verification': ['Resolved', 'Reopened'],
+      'Reopened': ['In Progress', 'Action Taken', 'Escalated'],
+      'Escalated': ['In Progress', 'Action Taken', 'Resolved'],
+      'Resolved': ['Reopened']
+    };
+
+    const allowed = validTransitions[complaint.status] || [];
+    if (!allowed.includes(newStatus) && newStatus !== complaint.status) {
+      throw new Error(`Invalid status transition from "${complaint.status}" to "${newStatus}". Allowed transitions: ${allowed.join(', ')}`);
+    }
+
+    const previousStatus = complaint.status;
+    complaint.status = newStatus;
+    complaint.updatedAt = new Date().toISOString();
+
+    if (newStatus === 'Resolved') {
+      complaint.resolvedAt = new Date().toISOString();
+    }
+    if (newStatus === 'Escalated') {
+      complaint.escalationReason = reason || remarks || "Level-1 SLA breach or departmental escalation logged by officer.";
+    }
+
+    // Add Timeline Event
+    data.timeline.push({
+      id: `TL-${id}-${Date.now()}`,
+      complaintId: id,
+      status: newStatus,
+      title: `Status Updated to "${newStatus}"`,
+      description: remarks || `Officer ${officerName} moved status from ${previousStatus} to ${newStatus}.`,
+      timestamp: new Date().toISOString(),
+      actor: officerName
+    });
+
+    this.write(data);
+    return this.getComplaintById(id);
+  }
+
+  // Add Site Inspection & Investigation Remarks
+  addInvestigationLog(id, logData) {
+    const data = this.read();
+    const complaint = data.complaints.find(c => c.id === id);
+    if (!complaint) return null;
+
+    if (!complaint.investigationLogs) complaint.investigationLogs = [];
+
+    const newLog = {
+      id: `INV-${Date.now()}`,
+      officerName: logData.officerName || "Er. Sunil Sharma",
+      remarks: logData.remarks || "",
+      inspectionDetails: logData.inspectionDetails || "",
+      evidenceUrls: logData.evidenceUrls || [],
+      internalNotes: logData.internalNotes || "",
+      actionTaken: logData.actionTaken || "",
+      createdAt: new Date().toISOString()
+    };
+
+    complaint.investigationLogs.push(newLog);
+    complaint.updatedAt = new Date().toISOString();
+
+    // If new evidence photos provided, append to photoUrls
+    if (logData.evidenceUrls && logData.evidenceUrls.length) {
+      complaint.photoUrls = [...(complaint.photoUrls || []), ...logData.evidenceUrls];
+    }
+
+    // If inspection details provided, add public timeline milestone
+    if (logData.inspectionDetails || logData.actionTaken) {
+      data.timeline.push({
+        id: `TL-INV-${id}-${Date.now()}`,
+        complaintId: id,
+        status: complaint.status,
+        title: "Site Inspection & Action Logged by Field Officer",
+        description: `${logData.inspectionDetails ? 'Inspection: ' + logData.inspectionDetails + '. ' : ''}${logData.actionTaken ? 'Action: ' + logData.actionTaken : ''}`,
+        timestamp: new Date().toISOString(),
+        actor: logData.officerName || "Field Officer",
+        isInternal: false
+      });
+    }
+
+    // Internal notes kept distinct and flagged
+    if (logData.internalNotes) {
+      data.timeline.push({
+        id: `TL-INT-${id}-${Date.now()}`,
+        complaintId: id,
+        status: complaint.status,
+        title: "Internal Departmental Note Recorded",
+        description: logData.internalNotes,
+        timestamp: new Date().toISOString(),
+        actor: logData.officerName || "Field Officer",
+        isInternal: true
+      });
+    }
+
+    this.write(data);
+    return this.getComplaintById(id);
+  }
+
+  // Submit Official Action Taken Report (ATR)
+  submitATR(id, atrData) {
+    const data = this.read();
+    const complaint = data.complaints.find(c => c.id === id);
+    if (!complaint) return null;
+
+    const newATR = {
+      id: `ATR-${id}`,
+      complaintId: id,
+      summary: atrData.summary,
+      findings: atrData.findings,
+      resolutionDescription: atrData.resolutionDescription,
+      supportingImages: atrData.supportingImages || [],
+      completionDate: atrData.completionDate || new Date().toISOString(),
+      officerName: atrData.officerName || "Er. Sunil Sharma",
+      officerDesignation: atrData.officerDesignation || "Senior Executive Engineer",
+      additionalRemarks: atrData.additionalRemarks || "",
+      submittedAt: new Date().toISOString()
+    };
+
+    complaint.atr = newATR;
+    complaint.status = atrData.isFinalResolution !== false ? 'Resolved' : 'Action Taken';
+    complaint.resolvedAt = complaint.status === 'Resolved' ? new Date().toISOString() : null;
+    complaint.updatedAt = new Date().toISOString();
+
+    if (atrData.supportingImages && atrData.supportingImages.length) {
+      complaint.photoUrls = [...(complaint.photoUrls || []), ...atrData.supportingImages];
+    }
+
+    data.timeline.push({
+      id: `TL-ATR-${id}-${Date.now()}`,
+      complaintId: id,
+      status: complaint.status,
+      title: "Official Action Taken Report (ATR) Submitted",
+      description: `Official ATR submitted by ${newATR.officerName}. Summary: "${newATR.summary}". Resolution: ${newATR.resolutionDescription}`,
+      timestamp: new Date().toISOString(),
+      actor: newATR.officerName,
+      isATR: true,
+      atrId: newATR.id
+    });
+
+    this.write(data);
+    return this.getComplaintById(id);
+  }
+
+  // Officer Notification Feed
+  getOfficerNotifications(officerName = "Sunil Sharma") {
+    const data = this.read();
+    const now = new Date();
+    const notifications = [];
+
+    const officerComplaints = data.complaints.filter(c => 
+      !officerName || (c.assignedOfficer && c.assignedOfficer.toLowerCase().includes(officerName.toLowerCase()))
+    );
+
+    officerComplaints.forEach((c, idx) => {
+      const deadline = new Date(c.slaDeadline);
+      const diffHours = Math.round((deadline.getTime() - now.getTime()) / (1000 * 60 * 60));
+
+      // Escalated alert
+      if (c.status === 'Escalated') {
+        notifications.push({
+          id: `NOTIF-ESC-${c.id}`,
+          type: 'escalation',
+          priority: 'urgent',
+          title: `Level-1 Escalation Alert: ${c.id}`,
+          message: `Complaint has breached SLA deadline. Alert sent to Chief Engineer. ${c.escalationReason || ''}`,
+          time: "Immediate Action Required",
+          complaintId: c.id
+        });
+      }
+
+      // Reopened alert
+      if (c.status === 'Reopened') {
+        notifications.push({
+          id: `NOTIF-REOPEN-${c.id}`,
+          type: 'reopened',
+          priority: 'high',
+          title: `Grievance Reopened: ${c.id}`,
+          message: `Citizen reopened grievance regarding "${c.title}". Priority auto-raised.`,
+          time: "Recent Citizen Feedback",
+          complaintId: c.id
+        });
+      }
+
+      // Nearing SLA deadline alert
+      if (c.status !== 'Resolved' && diffHours > 0 && diffHours <= 24) {
+        notifications.push({
+          id: `NOTIF-SLA-${c.id}`,
+          type: 'sla_warning',
+          priority: 'high',
+          title: `SLA Deadline Approaching: ${c.id}`,
+          message: `Only ${diffHours} hours remaining before mandatory Right to Services SLA breach.`,
+          time: `${diffHours}h left`,
+          complaintId: c.id
+        });
+      }
+
+      // Overdue alert
+      if (c.status !== 'Resolved' && diffHours <= 0 && c.status !== 'Escalated') {
+        notifications.push({
+          id: `NOTIF-OVERDUE-${c.id}`,
+          type: 'overdue',
+          priority: 'critical',
+          title: `Overdue Task: ${c.id}`,
+          message: `SLA expired by ${Math.abs(diffHours)} hours. Immediate inspection update needed.`,
+          time: `${Math.abs(diffHours)}h overdue`,
+          complaintId: c.id
+        });
+      }
+    });
+
+    return notifications;
+  }
 }
 
 export const dbService = new DatabaseService();

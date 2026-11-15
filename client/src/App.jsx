@@ -1,7 +1,11 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import Header from './components/layout/Header.jsx';
 import Sidebar from './components/layout/Sidebar.jsx';
+import OfficerHeader from './components/officer/OfficerHeader.jsx';
+import OfficerSidebar from './components/officer/OfficerSidebar.jsx';
+import OfficerDashboard from './components/officer/OfficerDashboard.jsx';
 import ConfirmationModal from './components/common/ConfirmationModal.jsx';
+import CommunityMap from './components/common/CommunityMap.jsx';
 import { useToast } from './components/common/Toast.jsx';
 import {
   fetchStats,
@@ -15,7 +19,14 @@ import {
   fetchEmergencyReports,
   analyzeComplaintWithAI,
   enhanceDescriptionWithAI,
-  sendChatMessageToAI
+  sendChatMessageToAI,
+  fetchOfficers,
+  fetchOfficerStats,
+  fetchOfficerComplaints,
+  fetchOfficerNotifications,
+  updateComplaintStatus,
+  submitInvestigationLog,
+  submitActionTakenReport
 } from './services/api.js';
 import { isSupabaseConfigured } from './services/supabase.js';
 import {
@@ -35,6 +46,7 @@ import {
   Send,
   Sparkles,
   ArrowRight,
+  ArrowLeft,
   ShieldAlert,
   ShieldCheck,
   Building2,
@@ -46,7 +58,18 @@ import {
   Bell,
   Menu,
   ExternalLink,
-  Search
+  Search,
+  Mic,
+  MicOff,
+  Navigation,
+  Upload,
+  Image,
+  Trash2,
+  AlertCircle,
+  Layers,
+  FileCheck,
+  ArrowRightLeft,
+  Map as MapIcon
 } from 'lucide-react';
 
 // Robust initial seed data matching Supabase / server schema for flawless offline/dev operation
@@ -186,7 +209,9 @@ const INITIAL_COMPLAINTS = [
     ward: "Ward 42 - Greater Kailash / Kalkaji",
     location: {
       landmark: "Behind Central Market Mother Dairy Booth",
-      address: "Sector 3 Market Road, South Delhi"
+      address: "Sector 3 Market Road, South Delhi",
+      lat: 28.5320,
+      lng: 77.2380
     },
     photoUrls: [
       "https://images.unsplash.com/photo-1605600659908-0ef719419d41?w=800&auto=format&fit=crop&q=60"
@@ -196,6 +221,19 @@ const INITIAL_COMPLAINTS = [
     createdAt: new Date(Date.now() - 5 * 24 * 3600 * 1000).toISOString(),
     resolvedAt: new Date(Date.now() - 2 * 24 * 3600 * 1000).toISOString(),
     feedback: "Waste clearing truck arrived and fully sanitized the area. Bleaching powder sprinkled.",
+    atr: {
+      summary: "Secondary bin cleared, high-pressure jet wash applied, and bleaching powder disinfectant dispersed across market perimeter.",
+      findings: "Overflow caused by unauthorized commercial bulk waste dumping by nearby restaurants outside allotted night-deposit hours.",
+      resolutionDetails: "Two 8-ton compactor trucks deployed. Area disinfected with 50kg lime and sodium hypochlorite solution. Night surveillance patrols alerted.",
+      completionDate: new Date(Date.now() - 2 * 24 * 3600 * 1000).toISOString().split('T')[0],
+      additionalRemarks: "Market Association requested to enforce segregation guidelines. Commercial challan warnings issued.",
+      officerName: "Inspector Vinod Rawat",
+      officerDesignation: "Sanitation & Public Health Inspector",
+      department: "Municipal Solid Waste & Sanitation",
+      evidencePhotos: [
+        "https://images.unsplash.com/photo-1541888946425-d0fbb1862671?w=800&auto=format&fit=crop&q=60"
+      ]
+    },
     timeline: [
       {
         id: "TL-1025-1",
@@ -238,7 +276,9 @@ const INITIAL_COMPLAINTS = [
     ward: "Ward 42 - Greater Kailash / Kalkaji",
     location: {
       landmark: "Opposite Govt Boys Senior Secondary School",
-      address: "School Lane, Hansraj Marg, New Delhi"
+      address: "School Lane, Hansraj Marg, New Delhi",
+      lat: 28.5340,
+      lng: 77.2450
     },
     slaDays: 3,
     slaDeadline: new Date(Date.now() + 48 * 3600 * 1000).toISOString(),
@@ -279,7 +319,9 @@ const INITIAL_COMPLAINTS = [
     ward: "Ward 42 - Greater Kailash / Kalkaji",
     location: {
       landmark: "Near Overhead Water Booster Station #2",
-      address: "Pocket C, Alaknanda, New Delhi"
+      address: "Pocket C, Alaknanda, New Delhi",
+      lat: 28.5360,
+      lng: 77.2425
     },
     slaDays: 2,
     slaDeadline: new Date(Date.now() + 24 * 3600 * 1000).toISOString(),
@@ -327,7 +369,9 @@ const INITIAL_COMPLAINTS = [
     ward: "Ward 42 - Greater Kailash / Kalkaji",
     location: {
       landmark: "Near Arya Samaj Temple Crossing",
-      address: "Market Promenade, Ward 42, New Delhi"
+      address: "Market Promenade, Ward 42, New Delhi",
+      lat: 28.5372,
+      lng: 77.2405
     },
     slaDays: 4,
     slaDeadline: new Date(Date.now() + 72 * 3600 * 1000).toISOString(),
@@ -351,7 +395,11 @@ const INITIAL_COMMUNITY_ISSUES = [
     description: "Residents of Pocket C (Blocks 1 through 12) have experienced negligible pipeline pressure for over two weeks, requiring private water tankers. Piped supply arrives with rust particulates.",
     category: "Water Supply & Drainage",
     departmentName: "Delhi Jal Board (Water & Sewage)",
-    location: { address: "Pocket C, Alaknanda & CR Park Border, New Delhi" },
+    location: { 
+      address: "Pocket C, Alaknanda & CR Park Border, New Delhi",
+      lat: 28.5365,
+      lng: 77.2415
+    },
     affectedCount: 68,
     supporterCitizenIds: ["CIT-88219", "CIT-77102", "CIT-90311"],
     followersCitizenIds: ["CIT-88219"],
@@ -366,7 +414,11 @@ const INITIAL_COMMUNITY_ISSUES = [
     description: "After fiber optic trenching 3 months ago, the 400m road stretch was left unpaved with gravel heaps and exposed plastic ducting. Major hazard for cyclists and elderly pedestrians.",
     category: "Roads & Infrastructure",
     departmentName: "Public Works Department (PWD)",
-    location: { address: "Hansraj College Road towards Outer Ring, Ward 42" },
+    location: { 
+      address: "Hansraj College Road towards Outer Ring, Ward 42",
+      lat: 28.5390,
+      lng: 77.2440
+    },
     affectedCount: 114,
     supporterCitizenIds: ["CIT-88219"],
     followersCitizenIds: ["CIT-88219"],
@@ -381,7 +433,11 @@ const INITIAL_COMMUNITY_ISSUES = [
     description: "Central Community Park swings are broken with jagged rusted metal edges. All perimeter high-mast floodlights are dead, causing anti-social gatherings after dark.",
     category: "Public Health & Safety",
     departmentName: "Municipal Horticulture & Parks Division",
-    location: { address: "District Park, Block E, Kalkaji Extension" },
+    location: { 
+      address: "District Park, Block E, Kalkaji Extension",
+      lat: 28.5330,
+      lng: 77.2370
+    },
     affectedCount: 42,
     supporterCitizenIds: [],
     followersCitizenIds: [],
@@ -389,6 +445,50 @@ const INITIAL_COMMUNITY_ISSUES = [
     progressPercent: 20,
     recurringAlert: false,
     lastUpdate: "Joint inspection by Junior Engineer Horticulture and Electrical Division completed."
+  }
+];
+
+// Phase 2: Standard Ward 42 Civic Officers
+const DEFAULT_OFFICERS = [
+  {
+    id: "OFF-DJB-042",
+    name: "Er. Sunil Sharma",
+    designation: "Senior Executive Engineer (Drainage & Water)",
+    department: "Delhi Jal Board (Water & Sewage)",
+    departmentId: "DEP-DJB",
+    ward: "Ward 42 - Greater Kailash / Kalkaji",
+    phone: "+91 98112 01928",
+    email: "sunil.sharma@djb.gov.in"
+  },
+  {
+    id: "OFF-PWD-019",
+    name: "Er. Rameshwar Meena",
+    designation: "Chief Engineer (Roads & Infrastructure)",
+    department: "Public Works Department (PWD)",
+    departmentId: "DEP-PWD",
+    ward: "Ward 42 - Greater Kailash / Kalkaji",
+    phone: "+91 98100 48291",
+    email: "rameshwar.pwd@delhi.gov.in"
+  },
+  {
+    id: "OFF-MCD-009",
+    name: "Inspector Vinod Rawat",
+    designation: "Sanitation & Public Health Inspector",
+    department: "Municipal Solid Waste & Sanitation",
+    departmentId: "DEP-MCD-SWM",
+    ward: "Ward 42, Circle 9",
+    phone: "+91 99581 20194",
+    email: "vinod.rawat@mcd.gov.in"
+  },
+  {
+    id: "OFF-BSES-042",
+    name: "Junior Engineer Manoj Verma",
+    designation: "Distribution & Lighting Engineer",
+    department: "State Electricity Distribution Board",
+    departmentId: "DEP-POWER",
+    ward: "Ward 42 - Greater Kailash / Kalkaji",
+    phone: "+91 98711 02948",
+    email: "manoj.verma@bsesdelhi.com"
   }
 ];
 
@@ -427,7 +527,8 @@ export default function App() {
     onConfirm: () => {}
   });
 
-  // Complaint Filing Form State
+  // Multi-step Registration Wizard State (Steps 1, 2, 3)
+  const [wizardStep, setWizardStep] = useState(1);
   const [formData, setFormData] = useState({
     title: '',
     description: '',
@@ -437,8 +538,21 @@ export default function App() {
     priority: 'Medium',
     landmark: '',
     address: 'Ward 42, Greater Kailash / Kalkaji, New Delhi',
-    ward: 'Ward 42 - Greater Kailash / Kalkaji'
+    ward: 'Ward 42 - Greater Kailash / Kalkaji',
+    latitude: 28.5355,
+    longitude: 77.2410
   });
+
+  // Photo & Media Upload State
+  const [photoPreviews, setPhotoPreviews] = useState([]);
+
+  // Live Geolocation State
+  const [isDetectingGps, setIsDetectingGps] = useState(false);
+
+  // Voice Dictation State
+  const [isListening, setIsListening] = useState(false);
+
+  // AI Assistant Analysis State
   const [aiSuggestions, setAiSuggestions] = useState(null);
   const [isAnalyzingAi, setIsAnalyzingAi] = useState(false);
   const [isEnhancing, setIsEnhancing] = useState(false);
@@ -449,7 +563,9 @@ export default function App() {
     category: 'Fallen Electric Pole / Exposed Live Wire',
     landmark: '',
     description: '',
-    address: 'Near Ward 42 Main Junction, South Delhi'
+    address: 'Near Ward 42 Main Junction, South Delhi',
+    latitude: 28.5342,
+    longitude: 77.2438
   });
   const [isSubmittingEmergency, setIsSubmittingEmergency] = useState(false);
 
@@ -465,6 +581,259 @@ export default function App() {
   ]);
   const [chatInput, setChatInput] = useState('');
   const [isChatTyping, setIsChatTyping] = useState(false);
+
+  // =========================================================================
+  // PHASE 2: OFFICER PORTAL STATE & HANDLERS
+  // =========================================================================
+  const [portalMode, setPortalMode] = useState('citizen'); // 'citizen' | 'officer'
+  const [officerTab, setOfficerTab] = useState('overview'); // 'overview' | 'assigned' | 'atr' | 'sla'
+  const [officersList, setOfficersList] = useState(DEFAULT_OFFICERS);
+  const [currentOfficer, setCurrentOfficer] = useState(DEFAULT_OFFICERS[0]);
+  const [officerStats, setOfficerStats] = useState({
+    totalAssigned: 0,
+    inProgress: 0,
+    resolved: 0,
+    nearingSla: 0,
+    overdue: 0,
+    escalated: 0,
+    slaComplianceRate: 88,
+    byCategory: {}
+  });
+  const [officerComplaints, setOfficerComplaints] = useState([]);
+  const [officerNotifications, setOfficerNotifications] = useState([]);
+  const [officerSearchTerm, setOfficerSearchTerm] = useState('');
+
+  // Fetch or synchronize officer records and KPI metrics
+  const loadOfficerData = useCallback(async (officer = currentOfficer) => {
+    if (!officer) return;
+    try {
+      const officersRes = await fetchOfficers().catch(() => null);
+      if (officersRes && Array.isArray(officersRes) && officersRes.length > 0) {
+        setOfficersList(officersRes);
+      }
+
+      const statsRes = await fetchOfficerStats(officer.name, officer.departmentId).catch(() => null);
+      if (statsRes) {
+        setOfficerStats(statsRes);
+      } else {
+        // Fallback computation from complaints
+        const assigned = complaints.filter(c => 
+          (c.assignedOfficer && c.assignedOfficer.toLowerCase().includes(officer.name.toLowerCase().split(' ')[1] || '')) ||
+          (c.departmentId && c.departmentId === officer.departmentId) ||
+          (c.departmentName && c.departmentName.toLowerCase().includes(officer.department.toLowerCase()))
+        );
+        const nearCount = assigned.filter(c => {
+          if (c.status === 'Resolved' || !c.slaDeadline) return false;
+          const diff = Math.round((new Date(c.slaDeadline).getTime() - Date.now()) / (1000 * 60 * 60));
+          return diff >= 0 && diff <= 24;
+        }).length;
+        const overCount = assigned.filter(c => {
+          if (c.status === 'Resolved' || !c.slaDeadline) return false;
+          return new Date(c.slaDeadline).getTime() < Date.now();
+        }).length;
+
+        setOfficerStats({
+          totalAssigned: assigned.length || complaints.length,
+          inProgress: (assigned.length ? assigned : complaints).filter(c => c.status === 'In Progress').length,
+          resolved: (assigned.length ? assigned : complaints).filter(c => c.status === 'Resolved').length,
+          nearingSla: nearCount,
+          overdue: overCount,
+          escalated: (assigned.length ? assigned : complaints).filter(c => c.status === 'Escalated').length,
+          slaComplianceRate: 88,
+          byCategory: (assigned.length ? assigned : complaints).reduce((acc, c) => {
+            acc[c.category] = (acc[c.category] || 0) + 1;
+            return acc;
+          }, {})
+        });
+      }
+
+      const complaintsRes = await fetchOfficerComplaints({
+        officerName: officer.name,
+        departmentId: officer.departmentId,
+        search: officerSearchTerm
+      }).catch(() => null);
+
+      if (complaintsRes && Array.isArray(complaintsRes) && complaintsRes.length > 0) {
+        setOfficerComplaints(complaintsRes);
+      } else {
+        const assigned = complaints.filter(c => 
+          (c.assignedOfficer && c.assignedOfficer.toLowerCase().includes(officer.name.toLowerCase().split(' ')[1] || '')) ||
+          (c.departmentId && c.departmentId === officer.departmentId) ||
+          (c.departmentName && c.departmentName.toLowerCase().includes(officer.department.toLowerCase()))
+        );
+        setOfficerComplaints(assigned.length > 0 ? assigned : complaints);
+      }
+
+      const notifsRes = await fetchOfficerNotifications(officer.name).catch(() => null);
+      if (notifsRes && Array.isArray(notifsRes)) {
+        setOfficerNotifications(notifsRes);
+      }
+    } catch {
+      // Graceful fallback
+    }
+  }, [currentOfficer, officerSearchTerm, complaints]);
+
+  useEffect(() => {
+    if (portalMode === 'officer') {
+      loadOfficerData(currentOfficer);
+    }
+  }, [portalMode, currentOfficer, loadOfficerData]);
+
+  // Officer Action Handlers
+  const handleOfficerUpdateStatus = async (id, nextStatus, remarks) => {
+    try {
+      await updateComplaintStatus(id, {
+        status: nextStatus,
+        remarks: remarks || `Status advanced to ${nextStatus}`,
+        officerName: currentOfficer?.name || 'Authorized Officer'
+      });
+      addToast(`Status updated to "${nextStatus}" for grievance #${id}`, 'success');
+
+      const newEvent = {
+        id: `TL-${Date.now()}`,
+        title: `Status Changed to ${nextStatus}`,
+        description: remarks || `Officer updated status to ${nextStatus}.`,
+        timestamp: new Date().toISOString(),
+        date: new Date().toLocaleDateString(),
+        actor: currentOfficer?.name || 'Officer',
+        by: currentOfficer?.name || 'Officer',
+        status: nextStatus
+      };
+
+      const updater = (prev) => prev.map(c => {
+        if (c.id === id) {
+          return {
+            ...c,
+            status: nextStatus,
+            updatedAt: new Date().toISOString(),
+            timeline: [newEvent, ...(c.timeline || [])]
+          };
+        }
+        return c;
+      });
+
+      setOfficerComplaints(updater);
+      setComplaints(updater);
+      if (selectedComplaint && selectedComplaint.id === id) {
+        setSelectedComplaint(prev => ({
+          ...prev,
+          status: nextStatus,
+          updatedAt: new Date().toISOString(),
+          timeline: [newEvent, ...(prev.timeline || [])]
+        }));
+      }
+
+      loadOfficerData(currentOfficer);
+    } catch (err) {
+      addToast(err.message || 'Failed to update complaint status', 'error');
+      throw err;
+    }
+  };
+
+  const handleOfficerAddInvestigation = async (id, payload) => {
+    try {
+      await submitInvestigationLog(id, payload);
+      addToast(payload.isInternal ? 'Confidential internal note saved' : 'Field investigation log added', 'success');
+
+      const newEvent = {
+        id: `TL-${Date.now()}`,
+        title: payload.isInternal ? 'Internal Departmental Observation' : 'Field Inspection Logged',
+        description: payload.remarks,
+        timestamp: new Date().toISOString(),
+        date: new Date().toLocaleDateString(),
+        actor: payload.officerName,
+        by: payload.officerName,
+        isInternal: payload.isInternal,
+        photos: payload.sitePhotos
+      };
+
+      const updater = (prev) => prev.map(c => {
+        if (c.id === id) {
+          return {
+            ...c,
+            updatedAt: new Date().toISOString(),
+            timeline: [newEvent, ...(c.timeline || [])]
+          };
+        }
+        return c;
+      });
+
+      setOfficerComplaints(updater);
+      setComplaints(updater);
+      if (selectedComplaint && selectedComplaint.id === id) {
+        setSelectedComplaint(prev => ({
+          ...prev,
+          updatedAt: new Date().toISOString(),
+          timeline: [newEvent, ...(prev.timeline || [])]
+        }));
+      }
+    } catch (err) {
+      addToast(err.message || 'Failed to save investigation log', 'error');
+      throw err;
+    }
+  };
+
+  const handleOfficerSubmitATR = async (id, payload) => {
+    try {
+      await submitActionTakenReport(id, payload);
+      addToast(`Action Taken Report submitted & Grievance #${id} resolved!`, 'success');
+
+      const atrRecord = {
+        summary: payload.summary,
+        findings: payload.findings,
+        resolutionDetails: payload.resolutionDetails,
+        completionDate: payload.completionDate || new Date().toISOString().split('T')[0],
+        additionalRemarks: payload.additionalRemarks,
+        evidencePhotos: payload.evidencePhotos || [],
+        officerName: payload.officerName,
+        officerDesignation: payload.officerDesignation,
+        department: payload.department
+      };
+
+      const newEvent = {
+        id: `TL-ATR-${Date.now()}`,
+        title: 'Action Taken Report (ATR) Submitted & Certified',
+        description: `Official resolution recorded by ${payload.officerName}: ${payload.summary}`,
+        timestamp: new Date().toISOString(),
+        date: new Date().toLocaleDateString(),
+        actor: payload.officerName,
+        by: payload.officerName,
+        status: 'Resolved'
+      };
+
+      const updater = (prev) => prev.map(c => {
+        if (c.id === id) {
+          return {
+            ...c,
+            status: 'Resolved',
+            atr: atrRecord,
+            resolvedAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString(),
+            timeline: [newEvent, ...(c.timeline || [])]
+          };
+        }
+        return c;
+      });
+
+      setOfficerComplaints(updater);
+      setComplaints(updater);
+      if (selectedComplaint && selectedComplaint.id === id) {
+        setSelectedComplaint(prev => ({
+          ...prev,
+          status: 'Resolved',
+          atr: atrRecord,
+          resolvedAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+          timeline: [newEvent, ...(prev.timeline || [])]
+        }));
+      }
+
+      loadOfficerData(currentOfficer);
+    } catch (err) {
+      addToast(err.message || 'Failed to submit ATR', 'error');
+      throw err;
+    }
+  };
 
   // Synchronize stats & data on load
   const loadDashboardData = useCallback(async () => {
@@ -539,6 +908,151 @@ export default function App() {
     });
   }, [complaints, searchTerm, statusFilter, categoryFilter, sortBy]);
 
+  // Detect Potential Duplicate / Similar Complaints
+  const detectedSimilarComplaints = useMemo(() => {
+    if (!formData.title || formData.title.trim().length < 4) return [];
+    const words = formData.title.toLowerCase().split(/\s+/).filter(w => w.length > 3);
+    if (!words.length) return [];
+
+    return complaints.filter(c => {
+      const text = `${c.title} ${c.description} ${c.category}`.toLowerCase();
+      const matchCount = words.filter(w => text.includes(w)).length;
+      return matchCount >= 2 || (matchCount >= 1 && c.category === formData.category);
+    }).slice(0, 2);
+  }, [formData.title, formData.category, complaints]);
+
+  // Speech-to-Text Voice Dictation
+  const toggleVoiceInput = () => {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      addToast(
+        currentLang === 'hi' 
+          ? 'आपका ब्राउज़र वॉयस इनपुट का समर्थन नहीं करता है (Chrome/Edge अनुशंसित)' 
+          : 'Speech recognition is not supported in this browser (Chrome/Edge recommended)', 
+        'warning'
+      );
+      return;
+    }
+
+    if (isListening) {
+      setIsListening(false);
+      return;
+    }
+
+    try {
+      const recognition = new SpeechRecognition();
+      recognition.lang = currentLang === 'hi' ? 'hi-IN' : 'en-IN';
+      recognition.continuous = false;
+      recognition.interimResults = false;
+
+      recognition.onstart = () => {
+        setIsListening(true);
+        addToast(
+          currentLang === 'hi' 
+            ? '🎙️ माइक सक्रिय: कृपया अपनी समस्या का विवरण बोलें...' 
+            : '🎙️ Listening... Please speak your grievance description', 
+          'info', 
+          3500
+        );
+      };
+
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        setFormData(prev => {
+          const updated = prev.description ? `${prev.description} ${transcript}` : transcript;
+          handleAnalyzeText(updated);
+          return { ...prev, description: updated };
+        });
+        setIsListening(false);
+        addToast(
+          currentLang === 'hi' ? 'वॉयस इनपुट सफलतापूर्वक दर्ज!' : 'Voice input captured and added to description!', 
+          'success'
+        );
+      };
+
+      recognition.onerror = () => {
+        setIsListening(false);
+        addToast('Could not capture speech input. Please type manually.', 'warning');
+      };
+
+      recognition.onend = () => {
+        setIsListening(false);
+      };
+
+      recognition.start();
+    } catch {
+      setIsListening(false);
+      addToast('Speech recognition service unavailable', 'error');
+    }
+  };
+
+  // Live GPS Auto-Detect
+  const detectLiveGps = (targetForm = 'complaint') => {
+    if (!navigator.geolocation) {
+      addToast('Geolocation is not supported by your browser', 'warning');
+      return;
+    }
+
+    setIsDetectingGps(true);
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const { latitude, longitude } = position.coords;
+        const formatted = `Lat: ${latitude.toFixed(4)}, Lng: ${longitude.toFixed(4)}`;
+        
+        if (targetForm === 'complaint') {
+          setFormData(prev => ({
+            ...prev,
+            landmark: prev.landmark ? `${prev.landmark} [GPS: ${formatted}]` : `GPS: ${formatted} (Ward 42)`,
+            latitude,
+            longitude
+          }));
+        } else {
+          setEmergencyData(prev => ({
+            ...prev,
+            landmark: `Emergency GPS: ${formatted} (Ward 42 Rapid Dispatch)`,
+            latitude,
+            longitude
+          }));
+        }
+        setIsDetectingGps(false);
+        addToast(`GPS Pin Dropped: ${latitude.toFixed(4)}, ${longitude.toFixed(4)}`, 'success');
+      },
+      () => {
+        setIsDetectingGps(false);
+        addToast('GPS access permission denied. Enter landmark manually.', 'warning');
+      },
+      { timeout: 8000, enableHighAccuracy: true }
+    );
+  };
+
+  // Photo / Evidence Upload Handler
+  const handlePhotoUpload = (e) => {
+    const files = Array.from(e.target.files);
+    if (!files.length) return;
+
+    const validFiles = files.filter(f => f.type.startsWith('image/'));
+    if (validFiles.length < files.length) {
+      addToast('Only image files (JPEG, PNG, WebP) are accepted as civic evidence', 'warning');
+    }
+
+    validFiles.forEach(file => {
+      if (file.size > 5 * 1024 * 1024) {
+        addToast(`File ${file.name} exceeds 5MB size limit`, 'warning');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (uploadEvent) => {
+        setPhotoPreviews(prev => [...prev, uploadEvent.target.result]);
+        addToast(`Photo evidence attached: ${file.name}`, 'info');
+      };
+      reader.readAsDataURL(file);
+    });
+  };
+
+  const removePhotoPreview = (index) => {
+    setPhotoPreviews(prev => prev.filter((_, i) => i !== index));
+  };
+
   // AI Completeness Analyzer triggered when filing description changes
   const handleAnalyzeText = async (desc) => {
     if (!desc || desc.length < 15) {
@@ -585,9 +1099,10 @@ export default function App() {
 
   // Submit New Complaint
   const handleCreateComplaint = async (e) => {
-    e.preventDefault();
+    if (e) e.preventDefault();
     if (!formData.title.trim() || !formData.description.trim()) {
       addToast(currentLang === 'hi' ? 'कृपया शीर्षक और विवरण दर्ज करें' : 'Title and description are required', 'error');
+      setWizardStep(1);
       return;
     }
 
@@ -597,11 +1112,12 @@ export default function App() {
       try {
         const res = await submitComplaint({
           ...formData,
+          photoUrls: photoPreviews,
           location: {
             landmark: formData.landmark || 'Near Ward 42 Area',
             address: formData.address,
-            lat: 28.5355,
-            lng: 77.2410
+            lat: formData.latitude,
+            lng: formData.longitude
           }
         });
         if (res?.data) created = res.data;
@@ -621,11 +1137,14 @@ export default function App() {
           assignedOfficer: "Pending Department Assignment",
           status: "Pending",
           createdAt: new Date().toISOString(),
+          photoUrls: photoPreviews,
           slaDays: formData.priority === 'Critical' ? 1 : formData.priority === 'High' ? 3 : 5,
           slaDeadline: new Date(Date.now() + 3 * 24 * 3600 * 1000).toISOString(),
           location: {
             landmark: formData.landmark || 'Near Ward 42 Area',
-            address: formData.address
+            address: formData.address,
+            lat: formData.latitude,
+            lng: formData.longitude
           },
           timeline: [
             {
@@ -648,6 +1167,7 @@ export default function App() {
       );
       setReceiptComplaint(created);
       setActiveTab('overview');
+      setWizardStep(1);
       setFormData({
         title: '',
         description: '',
@@ -657,8 +1177,11 @@ export default function App() {
         priority: 'Medium',
         landmark: '',
         address: 'Ward 42, Greater Kailash / Kalkaji, New Delhi',
-        ward: 'Ward 42 - Greater Kailash / Kalkaji'
+        ward: 'Ward 42 - Greater Kailash / Kalkaji',
+        latitude: 28.5355,
+        longitude: 77.2410
       });
+      setPhotoPreviews([]);
       setAiSuggestions(null);
     } finally {
       setIsSubmitting(false);
@@ -668,7 +1191,7 @@ export default function App() {
   // Support Community Issue Toggle
   const handleToggleSupport = async (issueId) => {
     try {
-      const res = await toggleSupportIssue(issueId).catch(() => null);
+      await toggleSupportIssue(issueId).catch(() => null);
       setCommunityIssues(prev => prev.map(issue => {
         if (issue.id === issueId) {
           const isSupported = issue.supporterCitizenIds?.includes('CIT-88219');
@@ -754,7 +1277,12 @@ export default function App() {
               citizenName: "Rajesh Kumar",
               category: emergencyData.category,
               description: emergencyData.description,
-              location: { address: emergencyData.address, landmark: emergencyData.landmark },
+              location: { 
+                address: emergencyData.address, 
+                landmark: emergencyData.landmark,
+                lat: emergencyData.latitude,
+                lng: emergencyData.longitude
+              },
               priority: "CRITICAL",
               status: "Dispatched",
               dispatchedUnit: "Ward 42 Rapid Response Civic Taskforce",
@@ -769,7 +1297,9 @@ export default function App() {
             category: 'Fallen Electric Pole / Exposed Live Wire',
             landmark: '',
             description: '',
-            address: 'Near Ward 42 Main Junction, South Delhi'
+            address: 'Near Ward 42 Main Junction, South Delhi',
+            latitude: 28.5342,
+            longitude: 77.2438
           });
         } finally {
           setIsSubmittingEmergency(false);
@@ -838,6 +1368,84 @@ export default function App() {
     }
   };
 
+  if (portalMode === 'officer') {
+    return (
+      <div className="min-h-screen bg-[#F1F5F9] flex flex-col font-sans">
+        {/* 1. Official Officer Header */}
+        <OfficerHeader
+          currentOfficer={currentOfficer}
+          officersList={officersList}
+          onSelectOfficer={(off) => {
+            setCurrentOfficer(off);
+            loadOfficerData(off);
+          }}
+          onSwitchPortal={() => setPortalMode('citizen')}
+          nearingSlaCount={officerStats.nearingSla || 0}
+          notifications={officerNotifications}
+          searchTerm={officerSearchTerm}
+          onSearchChange={setOfficerSearchTerm}
+          onSelectNav={(tab) => setOfficerTab(tab)}
+        />
+
+        {/* Mobile Top Navigation & Menu Toggle */}
+        <div className="lg:hidden bg-[#0B2545] border-b border-blue-900 px-4 py-2.5 flex items-center justify-between text-white">
+          <button
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="flex items-center gap-2 text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-white/20 bg-white/10 hover:bg-white/20"
+          >
+            <Menu className="w-4 h-4 text-white" />
+            <span>Officer Navigation</span>
+          </button>
+          <span className="text-[11px] font-bold text-amber-300">
+            {currentOfficer?.ward || 'Ward 42 Desk'}
+          </span>
+        </div>
+
+        <div className="flex-1 flex max-w-7xl w-full mx-auto">
+          {/* 2. Official Officer Sidebar */}
+          <OfficerSidebar
+            activeTab={officerTab}
+            onSelectTab={setOfficerTab}
+            currentOfficer={currentOfficer}
+            stats={officerStats}
+            isOpen={isMobileMenuOpen}
+            onClose={() => setIsMobileMenuOpen(false)}
+            onSwitchPortal={() => setPortalMode('citizen')}
+          />
+
+          {/* 3. Officer Dashboard Dynamic Main Area */}
+          <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
+            <OfficerDashboard
+              currentOfficer={currentOfficer}
+              stats={officerStats}
+              complaints={officerComplaints}
+              activeTab={officerTab}
+              onSelectTab={setOfficerTab}
+              onRefresh={() => loadOfficerData(currentOfficer)}
+              onUpdateStatus={handleOfficerUpdateStatus}
+              onAddInvestigation={handleOfficerAddInvestigation}
+              onSubmitATR={handleOfficerSubmitATR}
+              searchTerm={officerSearchTerm}
+              onSearchChange={setOfficerSearchTerm}
+            />
+          </main>
+        </div>
+
+        {/* Confirmation Modal */}
+        <ConfirmationModal
+          isOpen={modalState.isOpen}
+          title={modalState.title}
+          message={modalState.message}
+          confirmLabel={modalState.confirmLabel}
+          cancelLabel={modalState.cancelLabel}
+          isDanger={modalState.isDanger}
+          onConfirm={modalState.onConfirm}
+          onCancel={() => setModalState(prev => ({ ...prev, isOpen: false }))}
+        />
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-[#F8FAFC] flex flex-col font-sans">
       {/* 1. Official Civic Header */}
@@ -847,6 +1455,7 @@ export default function App() {
         onSelectNav={(navId) => setActiveTab(navId)}
         searchTerm={searchTerm}
         onSearchChange={setSearchTerm}
+        onSwitchPortal={() => setPortalMode('officer')}
       />
 
       {/* Mobile Top Navigation & Menu Toggle */}
@@ -871,6 +1480,7 @@ export default function App() {
           currentLang={currentLang}
           isOpen={isMobileMenuOpen}
           onClose={() => setIsMobileMenuOpen(false)}
+          onSwitchPortal={() => setPortalMode('officer')}
         />
 
         {/* 3. Main Dynamic Content Area */}
@@ -905,7 +1515,10 @@ export default function App() {
                   {/* Fast Action Buttons */}
                   <div className="flex flex-wrap items-center gap-2.5 shrink-0">
                     <button
-                      onClick={() => setActiveTab('register')}
+                      onClick={() => {
+                        setActiveTab('register');
+                        setWizardStep(1);
+                      }}
                       className="flex items-center gap-1.5 px-4 py-2.5 bg-white text-[#0B2545] hover:bg-blue-50 font-bold text-xs rounded-xl shadow-xs transition transform hover:-translate-y-0.5"
                     >
                       <PlusCircle className="w-4 h-4 text-blue-700" />
@@ -1239,7 +1852,7 @@ export default function App() {
 
                               <button
                                 onClick={() => setReceiptComplaint(complaint)}
-                                className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg transition flex items-center gap-1"
+                                className="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg transition flex items-center gap-1"
                                 title="Print Official Receipt"
                               >
                                 <Printer className="w-3.5 h-3.5 text-slate-600" />
@@ -1303,195 +1916,458 @@ export default function App() {
             </div>
           )}
 
-          {/* TAB 2: REGISTER NEW COMPLAINT */}
+          {/* TAB 2: REGISTER NEW COMPLAINT (MULTI-STEP SMART WIZARD) */}
           {activeTab === 'register' && (
             <div className="max-w-3xl mx-auto space-y-6 animate-fade-in">
               <div className="border-b border-slate-200 pb-4">
                 <div className="flex items-center gap-2 text-xs font-bold text-blue-700 uppercase tracking-wider mb-1">
                   <Sparkles className="w-3.5 h-3.5" />
-                  <span>Phase 1 AI-Assisted Civic Registration</span>
+                  <span>Phase 1 AI-Assisted Civic Registration Wizard</span>
                 </div>
                 <h2 className="text-2xl font-black text-slate-900 tracking-tight">
                   {currentLang === 'hi' ? 'नई नागरिक शिकायत दर्ज करें' : 'Lodge New Civic Complaint'}
                 </h2>
                 <p className="text-xs text-slate-500 mt-1">
                   {currentLang === 'hi'
-                    ? 'कृपया समस्या का स्पष्ट विवरण दें। हमारा एआई सहायक विभाग और प्राथमिकता निर्धारित करने में सहायता करता है।'
-                    : 'Provide details of your civic problem. Our triage engine will automatically map the appropriate municipal department and SLA deadline.'}
+                    ? '3-चरणीय स्मार्ट फॉर्म: समस्या का विवरण, जीपीएस व फोटो साक्ष्य, एवं पूर्वावलोकन।'
+                    : '3-Step Smart Civic Wizard: Detail problem with AI Completeness, attach live GPS & photo evidence, review and confirm.'}
                 </p>
+
+                {/* Step Progress Stepper Bar */}
+                <div className="mt-5 grid grid-cols-3 gap-2">
+                  <button
+                    onClick={() => setWizardStep(1)}
+                    className={`flex items-center gap-2 p-2 rounded-xl border text-xs font-bold transition text-left ${
+                      wizardStep === 1
+                        ? 'bg-[#0B2545] text-white border-[#0B2545] shadow-xs'
+                        : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                    }`}
+                  >
+                    <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-black ${
+                      wizardStep === 1 ? 'bg-white text-[#0B2545]' : 'bg-slate-100 text-slate-600'
+                    }`}>1</span>
+                    <span className="truncate">1. Problem & AI Triage</span>
+                  </button>
+
+                  <button
+                    onClick={() => {
+                      if (!formData.title.trim() || !formData.description.trim()) {
+                        addToast('Please fill in title and description first', 'warning');
+                        return;
+                      }
+                      setWizardStep(2);
+                    }}
+                    className={`flex items-center gap-2 p-2 rounded-xl border text-xs font-bold transition text-left ${
+                      wizardStep === 2
+                        ? 'bg-[#0B2545] text-white border-[#0B2545] shadow-xs'
+                        : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                    }`}
+                  >
+                    <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-black ${
+                      wizardStep === 2 ? 'bg-white text-[#0B2545]' : 'bg-slate-100 text-slate-600'
+                    }`}>2</span>
+                    <span className="truncate">2. Location & Media</span>
+                  </button>
+
+                  <button
+                    onClick={() => {
+                      if (!formData.title.trim() || !formData.description.trim()) {
+                        addToast('Please complete previous steps first', 'warning');
+                        return;
+                      }
+                      setWizardStep(3);
+                    }}
+                    className={`flex items-center gap-2 p-2 rounded-xl border text-xs font-bold transition text-left ${
+                      wizardStep === 3
+                        ? 'bg-[#0B2545] text-white border-[#0B2545] shadow-xs'
+                        : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                    }`}
+                  >
+                    <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-black ${
+                      wizardStep === 3 ? 'bg-white text-[#0B2545]' : 'bg-slate-100 text-slate-600'
+                    }`}>3</span>
+                    <span className="truncate">3. Review & Submit</span>
+                  </button>
+                </div>
               </div>
 
-              <form onSubmit={handleCreateComplaint} className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
-                {/* Title */}
-                <div>
-                  <label className="block text-xs font-bold text-slate-800 mb-1.5">
-                    Grievance Subject / Title <span className="text-red-500">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.title}
-                    onChange={(e) => setFormData(prev => ({ ...prev, title: e.target.value }))}
-                    placeholder="e.g. Severe water contamination or broken sewer pipe"
-                    className="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 font-medium"
-                  />
-                </div>
-
-                {/* Description with Live AI Completeness Assistant */}
-                <div>
-                  <div className="flex items-center justify-between mb-1.5">
-                    <label className="text-xs font-bold text-slate-800">
-                      Detailed Description <span className="text-red-500">*</span>
-                    </label>
-                    <button
-                      type="button"
-                      disabled={isEnhancing}
-                      onClick={handleEnhanceDescription}
-                      className="text-[11px] font-bold text-blue-700 hover:text-blue-900 flex items-center gap-1 bg-blue-50 px-2 py-0.5 rounded-md border border-blue-200 disabled:opacity-50"
-                    >
-                      <Sparkles className="w-3 h-3 text-blue-600" />
-                      {isEnhancing ? 'Enhancing...' : 'Enhance with AI'}
-                    </button>
-                  </div>
-                  <textarea
-                    required
-                    rows={4}
-                    value={formData.description}
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      setFormData(prev => ({ ...prev, description: val }));
-                      handleAnalyzeText(val);
-                    }}
-                    placeholder="Describe the issue in detail: what happened, exact location, how long it has been occurring..."
-                    className="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 leading-relaxed font-medium"
-                  />
-
-                  {/* AI Completeness Feedback Box */}
-                  {aiSuggestions && (
-                    <div className="mt-3 p-3.5 bg-blue-50/70 border border-blue-200 rounded-xl text-xs space-y-2">
-                      <div className="flex items-center justify-between">
-                        <span className="font-bold text-blue-900 flex items-center gap-1">
-                          <Sparkles className="w-3.5 h-3.5 text-blue-600" />
-                          AI Completeness Meter: {aiSuggestions.completenessScore}%
-                        </span>
-                        <span className="text-[11px] font-semibold text-blue-700 bg-white px-2 py-0.5 rounded-full border border-blue-200">
-                          Auto-Detected: {aiSuggestions.detectedCategory}
-                        </span>
-                      </div>
-                      
-                      <div className="w-full bg-blue-200/50 h-2 rounded-full overflow-hidden">
-                        <div
-                          className="bg-blue-600 h-full rounded-full transition-all duration-300"
-                          style={{ width: `${aiSuggestions.completenessScore}%` }}
-                        />
-                      </div>
-
-                      {aiSuggestions.missingItems && aiSuggestions.missingItems.length > 0 && (
-                        <div className="text-[11px] text-blue-900">
-                          <strong className="font-bold">Helpful Tips to Improve Resolution Speed: </strong>
-                          {aiSuggestions.missingItems.join(', ')}
-                        </div>
-                      )}
-                    </div>
-                  )}
-                </div>
-
-                {/* Category & Department */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {/* STEP 1: GRIEVANCE DETAILS & AI TRIAGE */}
+              {wizardStep === 1 && (
+                <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+                  {/* Title */}
                   <div>
                     <label className="block text-xs font-bold text-slate-800 mb-1.5">
-                      Civic Category
-                    </label>
-                    <select
-                      value={formData.category}
-                      onChange={(e) => setFormData(prev => ({ ...prev, category: e.target.value }))}
-                      className="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 font-medium text-slate-700"
-                    >
-                      <option value="Water Supply & Drainage">Water Supply & Drainage (DJB)</option>
-                      <option value="Roads & Infrastructure">Roads & Infrastructure (PWD)</option>
-                      <option value="Sanitation & Waste">Sanitation & Waste (MCD)</option>
-                      <option value="Electricity & Power">Electricity & Power (SEDB)</option>
-                      <option value="Traffic & Encroachment">Traffic & Encroachment</option>
-                      <option value="Public Health & Safety">Public Health & Safety</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold text-slate-800 mb-1.5">
-                      Priority Level & SLA Commitment
-                    </label>
-                    <select
-                      value={formData.priority}
-                      onChange={(e) => setFormData(prev => ({ ...prev, priority: e.target.value }))}
-                      className="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 font-medium text-slate-700"
-                    >
-                      <option value="Critical">Critical (24 Hours SLA)</option>
-                      <option value="High">High (3 Days SLA)</option>
-                      <option value="Medium">Medium (5 Days SLA)</option>
-                      <option value="Low">Low (7 Days SLA)</option>
-                    </select>
-                  </div>
-                </div>
-
-                {/* Location Landmark */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-bold text-slate-800 mb-1.5">
-                      Specific Landmark or House Number
+                      Grievance Subject / Title <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="text"
-                      value={formData.landmark}
-                      onChange={(e) => setFormData(prev => ({ ...prev, landmark: e.target.value }))}
-                      placeholder="e.g. Opp Community Center, Gate 2"
+                      required
+                      value={formData.title}
+                      onChange={(e) => setFormData(prev => ({ ...prev, title: e.target.value }))}
+                      placeholder="e.g. Severe water contamination or broken sewer pipe"
                       className="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 font-medium"
                     />
                   </div>
 
+                  {/* Description with Voice Dictation & Live AI Completeness Assistant */}
                   <div>
-                    <label className="block text-xs font-bold text-slate-800 mb-1.5">
-                      Civic Jurisdiction
-                    </label>
-                    <input
-                      type="text"
-                      disabled
-                      value="Ward 42, Greater Kailash / Kalkaji Circle"
-                      className="w-full px-3.5 py-2.5 text-xs bg-slate-100 text-slate-600 border border-slate-200 rounded-xl font-medium cursor-not-allowed"
+                    <div className="flex items-center justify-between mb-1.5">
+                      <label className="text-xs font-bold text-slate-800">
+                        Detailed Description <span className="text-red-500">*</span>
+                      </label>
+                      <div className="flex items-center gap-2">
+                        {/* Speech-to-Text Button */}
+                        <button
+                          type="button"
+                          onClick={toggleVoiceInput}
+                          className={`text-[11px] font-bold flex items-center gap-1 px-2.5 py-1 rounded-md border transition ${
+                            isListening
+                              ? 'bg-red-500 text-white border-red-600 animate-pulse'
+                              : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200'
+                          }`}
+                          title="Click to dictate complaint via Speech-to-Text"
+                        >
+                          {isListening ? <MicOff className="w-3.5 h-3.5" /> : <Mic className="w-3.5 h-3.5 text-blue-600" />}
+                          <span>{isListening ? 'Listening...' : 'Voice Dictate'}</span>
+                        </button>
+
+                        {/* AI Enhance Button */}
+                        <button
+                          type="button"
+                          disabled={isEnhancing}
+                          onClick={handleEnhanceDescription}
+                          className="text-[11px] font-bold text-blue-700 hover:text-blue-900 flex items-center gap-1 bg-blue-50 px-2.5 py-1 rounded-md border border-blue-200 disabled:opacity-50"
+                        >
+                          <Sparkles className="w-3 h-3 text-blue-600" />
+                          {isEnhancing ? 'Enhancing...' : 'Enhance with AI'}
+                        </button>
+                      </div>
+                    </div>
+                    <textarea
+                      required
+                      rows={4}
+                      value={formData.description}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setFormData(prev => ({ ...prev, description: val }));
+                        handleAnalyzeText(val);
+                      }}
+                      placeholder="Describe the problem in detail: what occurred, how long it has persisted, exact symptoms..."
+                      className="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 leading-relaxed font-medium"
                     />
+
+                    {/* AI Completeness Feedback Box */}
+                    {aiSuggestions && (
+                      <div className="mt-3 p-3.5 bg-blue-50/70 border border-blue-200 rounded-xl text-xs space-y-2">
+                        <div className="flex items-center justify-between">
+                          <span className="font-bold text-blue-900 flex items-center gap-1">
+                            <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+                            AI Completeness Score: {aiSuggestions.completenessScore}%
+                          </span>
+                          <span className="text-[11px] font-semibold text-blue-700 bg-white px-2 py-0.5 rounded-full border border-blue-200">
+                            Auto-Detected: {aiSuggestions.detectedCategory}
+                          </span>
+                        </div>
+                        
+                        <div className="w-full bg-blue-200/50 h-2 rounded-full overflow-hidden">
+                          <div
+                            className="bg-blue-600 h-full rounded-full transition-all duration-300"
+                            style={{ width: `${aiSuggestions.completenessScore}%` }}
+                          />
+                        </div>
+
+                        {aiSuggestions.missingItems && aiSuggestions.missingItems.length > 0 && (
+                          <div className="text-[11px] text-blue-900">
+                            <strong className="font-bold">Tips to Accelerate SLA Redressal: </strong>
+                            {aiSuggestions.missingItems.join(', ')}
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Category & Department */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-bold text-slate-800 mb-1.5">
+                        Civic Category & Assigned Department
+                      </label>
+                      <select
+                        value={formData.category}
+                        onChange={(e) => setFormData(prev => ({ ...prev, category: e.target.value }))}
+                        className="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 font-medium text-slate-700"
+                      >
+                        <option value="Water Supply & Drainage">Water Supply & Drainage (DJB)</option>
+                        <option value="Roads & Infrastructure">Roads & Infrastructure (PWD)</option>
+                        <option value="Sanitation & Waste">Sanitation & Waste (MCD)</option>
+                        <option value="Electricity & Power">Electricity & Power (SEDB)</option>
+                        <option value="Traffic & Encroachment">Traffic & Encroachment</option>
+                        <option value="Public Health & Safety">Public Health & Safety</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-slate-800 mb-1.5">
+                        Priority Level & Mandatory SLA Commitment
+                      </label>
+                      <select
+                        value={formData.priority}
+                        onChange={(e) => setFormData(prev => ({ ...prev, priority: e.target.value }))}
+                        className="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 font-medium text-slate-700"
+                      >
+                        <option value="Critical">Critical (24 Hours SLA)</option>
+                        <option value="High">High (3 Days SLA)</option>
+                        <option value="Medium">Medium (5 Days SLA)</option>
+                        <option value="Low">Low (7 Days SLA)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  {/* Wizard Step 1 Navigation */}
+                  <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab('overview')}
+                      className="px-4 py-2.5 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-xl transition"
+                    >
+                      Cancel
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (!formData.title.trim() || !formData.description.trim()) {
+                          addToast('Please enter title and description before proceeding', 'error');
+                          return;
+                        }
+                        setWizardStep(2);
+                      }}
+                      className="px-6 py-2.5 bg-[#0B2545] hover:bg-[#134074] text-white text-xs font-bold rounded-xl shadow-sm transition flex items-center gap-2"
+                    >
+                      <span>Proceed to Location & Evidence</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
                   </div>
                 </div>
+              )}
 
-                {/* Submit Actions */}
-                <div className="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab('overview')}
-                    className="px-4 py-2.5 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-xl transition"
-                  >
-                    Cancel
-                  </button>
+              {/* STEP 2: LOCATION & EVIDENCE MEDIA UPLOAD */}
+              {wizardStep === 2 && (
+                <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5 animate-fade-in">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-sm font-bold text-slate-900">
+                      Step 2: Geographic Pin & Photographic Evidence
+                    </h3>
+                    <button
+                      type="button"
+                      disabled={isDetectingGps}
+                      onClick={() => detectLiveGps('complaint')}
+                      className="px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold rounded-xl border border-blue-200 transition flex items-center gap-1.5"
+                    >
+                      <Navigation className="w-3.5 h-3.5" />
+                      <span>{isDetectingGps ? 'Locating...' : 'Detect My Live GPS'}</span>
+                    </button>
+                  </div>
 
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="px-6 py-2.5 bg-[#0B2545] hover:bg-[#134074] text-white text-xs font-bold rounded-xl shadow-sm transition disabled:opacity-50 flex items-center gap-2"
-                  >
-                    {isSubmitting ? 'Registering Grievance...' : 'Submit Official Grievance'}
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
+                  {/* Landmark & Jurisdiction */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-bold text-slate-800 mb-1.5">
+                        Specific Landmark or Street / House Number <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={formData.landmark}
+                        onChange={(e) => setFormData(prev => ({ ...prev, landmark: e.target.value }))}
+                        placeholder="e.g. Near Mother Dairy Booth, Opp House 42-B"
+                        className="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 font-medium"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-slate-800 mb-1.5">
+                        Civic Jurisdiction (Ward & Circle)
+                      </label>
+                      <input
+                        type="text"
+                        disabled
+                        value={formData.ward}
+                        className="w-full px-3.5 py-2.5 text-xs bg-slate-100 text-slate-600 border border-slate-200 rounded-xl font-medium cursor-not-allowed"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Evidence Upload Section */}
+                  <div>
+                    <label className="block text-xs font-bold text-slate-800 mb-1.5">
+                      Upload Site Photographic Evidence (Optional)
+                    </label>
+                    <div className="border-2 border-dashed border-slate-200 rounded-2xl p-6 text-center bg-slate-50/50 hover:bg-slate-50 transition">
+                      <Upload className="w-8 h-8 text-slate-400 mx-auto mb-2" />
+                      <div className="text-xs font-bold text-slate-700">Drag & drop photos or click to browse</div>
+                      <p className="text-[11px] text-slate-400 mt-0.5">JPEG, PNG or WebP up to 5MB each</p>
+                      
+                      <label className="mt-3 inline-block px-4 py-2 bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold rounded-xl cursor-pointer shadow-2xs transition">
+                        Select Photos from Device
+                        <input
+                          type="file"
+                          multiple
+                          accept="image/*"
+                          onChange={handlePhotoUpload}
+                          className="hidden"
+                        />
+                      </label>
+                    </div>
+
+                    {/* Previews Grid */}
+                    {photoPreviews.length > 0 && (
+                      <div className="mt-3">
+                        <div className="text-xs font-bold text-slate-700 mb-2">Attached Evidence ({photoPreviews.length})</div>
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                          {photoPreviews.map((preview, idx) => (
+                            <div key={idx} className="relative rounded-xl overflow-hidden border border-slate-200 shadow-2xs group">
+                              <img src={preview} alt="Evidence" className="w-full h-24 object-cover" />
+                              <button
+                                type="button"
+                                onClick={() => removePhotoPreview(idx)}
+                                className="absolute top-1 right-1 p-1 bg-red-600 text-white rounded-full opacity-80 hover:opacity-100 transition shadow-xs"
+                                title="Remove photo"
+                              >
+                                <Trash2 className="w-3 h-3" />
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Wizard Step 2 Navigation */}
+                  <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <button
+                      type="button"
+                      onClick={() => setWizardStep(1)}
+                      className="px-4 py-2.5 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-xl transition flex items-center gap-1.5"
+                    >
+                      <ArrowLeft className="w-4 h-4" />
+                      <span>Back to Details</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setWizardStep(3)}
+                      className="px-6 py-2.5 bg-[#0B2545] hover:bg-[#134074] text-white text-xs font-bold rounded-xl shadow-sm transition flex items-center gap-2"
+                    >
+                      <span>Review & Check Duplicates</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
-              </form>
+              )}
+
+              {/* STEP 3: REVIEW, DUPLICATE DETECTOR & FINAL CONFIRMATION */}
+              {wizardStep === 3 && (
+                <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5 animate-fade-in">
+                  <h3 className="text-sm font-bold text-slate-900">
+                    Step 3: Review Grievance & Pre-submission Validation
+                  </h3>
+
+                  {/* Similar Complaint / Duplicate Detector Warning */}
+                  {detectedSimilarComplaints.length > 0 && (
+                    <div className="p-4 bg-amber-50 border border-amber-200 rounded-2xl text-xs space-y-2">
+                      <div className="flex items-center gap-2 font-bold text-amber-900">
+                        <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+                        <span>Potential Similar Grievances Detected in Ward 42</span>
+                      </div>
+                      <p className="text-[11px] text-amber-800 leading-relaxed">
+                        We noticed similar complaints already filed in your ward. You can review them to avoid duplicate tracking or proceed with your official individual filing.
+                      </p>
+                      <div className="space-y-1.5 pt-1">
+                        {detectedSimilarComplaints.map(sc => (
+                          <div key={sc.id} className="p-2.5 bg-white rounded-xl border border-amber-200/80 flex items-center justify-between">
+                            <div>
+                              <span className="font-mono font-bold text-[10px] text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded mr-1.5">{sc.id}</span>
+                              <span className="font-bold text-slate-800">{sc.title}</span>
+                              <span className="text-[10px] ml-2 text-slate-500">({sc.status})</span>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => setSelectedComplaint(sc)}
+                              className="text-[11px] text-blue-700 font-bold hover:underline shrink-0 ml-2"
+                            >
+                              Inspect
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Summary Card */}
+                  <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-2.5 text-xs">
+                    <div className="flex justify-between border-b border-slate-200 pb-2">
+                      <span className="text-slate-500">Subject:</span>
+                      <strong className="text-slate-900">{formData.title}</strong>
+                    </div>
+                    <div className="flex justify-between border-b border-slate-200 pb-2">
+                      <span className="text-slate-500">Category & Department:</span>
+                      <span className="font-semibold text-slate-900">{formData.category} ({formData.departmentName})</span>
+                    </div>
+                    <div className="flex justify-between border-b border-slate-200 pb-2">
+                      <span className="text-slate-500">Priority & SLA:</span>
+                      <span className="font-bold text-blue-700">{formData.priority} Priority ({formData.priority === 'Critical' ? '24 Hours' : '3-5 Days'} SLA)</span>
+                    </div>
+                    <div className="flex justify-between border-b border-slate-200 pb-2">
+                      <span className="text-slate-500">Landmark & Jurisdiction:</span>
+                      <span>{formData.landmark || 'Ward 42, South Delhi'}</span>
+                    </div>
+                    <div className="flex justify-between border-b border-slate-200 pb-2">
+                      <span className="text-slate-500">Evidence Attached:</span>
+                      <span>{photoPreviews.length} Photo(s)</span>
+                    </div>
+                    <div>
+                      <span className="text-slate-500 block mb-1">Description:</span>
+                      <p className="text-slate-700 bg-white p-2.5 rounded-lg border border-slate-200 leading-relaxed font-medium">
+                        {formData.description}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Wizard Step 3 Navigation */}
+                  <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <button
+                      type="button"
+                      onClick={() => setWizardStep(2)}
+                      className="px-4 py-2.5 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-xl transition flex items-center gap-1.5"
+                    >
+                      <ArrowLeft className="w-4 h-4" />
+                      <span>Back to Location & Media</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      disabled={isSubmitting}
+                      onClick={handleCreateComplaint}
+                      className="px-6 py-2.5 bg-[#0B2545] hover:bg-[#134074] text-white text-xs font-bold rounded-xl shadow-md transition disabled:opacity-50 flex items-center gap-2"
+                    >
+                      {isSubmitting ? 'Registering Grievance...' : 'Confirm & Submit Grievance'}
+                      <CheckCircle2 className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
           )}
 
-          {/* TAB 3: COMMUNITY ISSUES */}
+          {/* TAB 3: COMMUNITY ISSUES & WARD MAP */}
           {activeTab === 'community' && (
             <div className="space-y-6 animate-fade-in">
               <div className="border-b border-slate-200 pb-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold text-emerald-700 uppercase tracking-wider mb-1">
                     <Users2 className="w-3.5 h-3.5" />
-                    <span>Ward 42 Neighborhood Clusters</span>
+                    <span>Ward 42 Neighborhood Clusters & Geo-Map</span>
                   </div>
                   <h2 className="text-2xl font-black text-slate-900 tracking-tight">
                     {currentLang === 'hi' ? 'सामूहिक वार्ड समस्याएं' : 'Join Existing Community Issues'}
@@ -1506,6 +2382,19 @@ export default function App() {
                 </div>
               </div>
 
+              {/* Interactive Ward 42 Geographic Map */}
+              <div>
+                <div className="flex items-center justify-between mb-2">
+                  <div className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
+                    <MapIcon className="w-4 h-4 text-blue-600" />
+                    <span>Ward 42 Interactive Cluster Map</span>
+                  </div>
+                  <span className="text-[11px] text-slate-500 font-medium">Click markers to view cluster progress</span>
+                </div>
+                <CommunityMap issues={communityIssues} />
+              </div>
+
+              {/* Community Issues Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {communityIssues.map((issue) => {
                   const isSupported = issue.supporterCitizenIds?.includes('CIT-88219');
@@ -1632,13 +2521,24 @@ export default function App() {
 
               {/* Emergency Dispatch Form */}
               <form onSubmit={handleEmergencySubmit} className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
-                <div>
-                  <h3 className="text-base font-bold text-slate-900">
-                    Broadcast Urgent Hazard Beacon to Ward 42 Rapid Response
-                  </h3>
-                  <p className="text-xs text-slate-500 mt-1">
-                    Emergency reports immediately page the municipal disaster control room and the on-duty executive engineer.
-                  </p>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h3 className="text-base font-bold text-slate-900">
+                      Broadcast Urgent Hazard Beacon to Ward 42 Rapid Response
+                    </h3>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      Emergency reports immediately page the municipal disaster control room and the on-duty engineer.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    disabled={isDetectingGps}
+                    onClick={() => detectLiveGps('emergency')}
+                    className="px-3 py-1.5 bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold rounded-xl border border-red-200 transition flex items-center gap-1 shrink-0 ml-2"
+                  >
+                    <Navigation className="w-3.5 h-3.5" />
+                    <span>{isDetectingGps ? 'Locating...' : 'GPS Auto-Detect'}</span>
+                  </button>
                 </div>
 
                 <div>
@@ -1737,9 +2637,13 @@ export default function App() {
                     {currentLang === 'hi' ? 'नागरिक एआई सहायक से पूछें' : 'Ask Civic AI Assistant'}
                   </h2>
                 </div>
-                <div className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                  Active Assistant
+                
+                {/* Engine Mode Status Badge */}
+                <div className="flex items-center gap-2">
+                  <div className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>Deterministic Civic Engine (Online)</span>
+                  </div>
                 </div>
               </div>
 
@@ -1911,6 +2815,62 @@ export default function App() {
                 </div>
               )}
 
+              {/* Official Action Taken Report (ATR) Card */}
+              {selectedComplaint.atr && (
+                <div className="p-4 bg-emerald-50/80 border-2 border-emerald-300 rounded-2xl space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <div className="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-bold">
+                        <FileCheck className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <h4 className="text-xs font-extrabold uppercase tracking-wider text-emerald-900">
+                          Official Action Taken Report (ATR)
+                        </h4>
+                        <p className="text-[11px] text-emerald-700">Signed & certified by Field Investigation Officer</p>
+                      </div>
+                    </div>
+                    <span className="text-[10px] font-mono font-bold text-emerald-800 bg-emerald-200/60 px-2 py-0.5 rounded">
+                      {selectedComplaint.atr.completionDate}
+                    </span>
+                  </div>
+
+                  <div className="space-y-2 text-xs">
+                    <div>
+                      <span className="font-bold text-slate-700">Action Summary:</span>
+                      <p className="text-slate-800 bg-white p-2.5 rounded-lg border border-emerald-200 mt-0.5 leading-relaxed">
+                        {selectedComplaint.atr.summary}
+                      </p>
+                    </div>
+
+                    {selectedComplaint.atr.resolutionDetails && (
+                      <div>
+                        <span className="font-bold text-slate-700">Remedial Work Executed:</span>
+                        <p className="text-slate-800 bg-white p-2.5 rounded-lg border border-emerald-200 mt-0.5 leading-relaxed">
+                          {selectedComplaint.atr.resolutionDetails}
+                        </p>
+                      </div>
+                    )}
+
+                    {selectedComplaint.atr.evidencePhotos && selectedComplaint.atr.evidencePhotos.length > 0 && (
+                      <div>
+                        <span className="font-bold text-slate-700">Field Resolution Evidence:</span>
+                        <div className="grid grid-cols-2 gap-2 mt-1">
+                          {selectedComplaint.atr.evidencePhotos.map((url, i) => (
+                            <img key={i} src={url} alt="ATR Evidence" className="w-full h-24 object-cover rounded-lg border border-emerald-200" />
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="pt-2 border-t border-emerald-200 flex items-center justify-between text-[11px] text-emerald-900 font-medium">
+                      <span>Signing Officer: <strong>{selectedComplaint.atr.officerName}</strong> ({selectedComplaint.atr.officerDesignation})</span>
+                      <span className="text-emerald-700 font-bold">✓ Redressal Verified</span>
+                    </div>
+                  </div>
+                </div>
+              )}
+
               {/* Official Timeline Audit */}
               <div className="space-y-2">
                 <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wide">
@@ -1925,7 +2885,9 @@ export default function App() {
                       timestamp: selectedComplaint.createdAt,
                       actor: 'Citizen'
                     }
-                  ]).map((t, idx) => (
+                  ])
+                    .filter(t => !t.isInternal) // Keep confidential internal officer notes hidden from citizens
+                    .map((t, idx) => (
                     <div key={idx} className="relative">
                       <div className="absolute -left-[23px] top-1 w-3 h-3 rounded-full bg-blue-600 ring-4 ring-white" />
                       <div className="text-xs font-bold text-slate-900">{t.title}</div>
@@ -2077,4 +3039,3 @@ export default function App() {
     </div>
   );
 }
-

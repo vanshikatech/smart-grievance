@@ -17,7 +17,8 @@ export default function Header({
   onToggleLang, 
   onSelectNav,
   searchTerm,
-  onSearchChange
+  onSearchChange,
+  onSwitchPortal
 }) {
   const [showNotifications, setShowNotifications] = useState(false);
 
@@ -87,6 +88,19 @@ export default function Header({
           {/* Actions & Utilities */}
           <div className="flex items-center gap-2.5 sm:gap-3">
             
+            {/* Officer Portal Switcher Button */}
+            {onSwitchPortal && (
+              <button
+                onClick={onSwitchPortal}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0B2545] text-white hover:bg-[#133E6E] border border-blue-900 transition shadow-2xs"
+                title="Switch to Municipal Officer Investigation Desk"
+              >
+                <ShieldCheck className="w-3.5 h-3.5 text-blue-300" />
+                <span className="hidden sm:inline">Officer Portal</span>
+                <span className="sm:hidden">Officer</span>
+              </button>
+            )}
+
             {/* Direct 112 Hotline Button */}
             <button
               onClick={() => onSelectNav('emergency')}

@@ -94,7 +94,7 @@
       "departmentName": "Delhi Jal Board (Water & Sewage)",
       "assignedOfficer": "Er. Sunil Sharma (Senior Executive Engg, Ward 42)",
       "priority": "Critical",
-      "status": "In Progress",
+      "status": "Resolved",
       "state": "Delhi",
       "district": "South Delhi",
       "city": "New Delhi",
@@ -113,10 +113,34 @@
       "slaDays": 2,
       "slaDeadline": "2026-11-04T16:13:18.922Z",
       "createdAt": "2026-11-02T16:13:18.922Z",
-      "updatedAt": "2026-11-03T04:13:18.922Z",
-      "resolvedAt": null,
+      "updatedAt": "2026-11-15T09:39:07.694Z",
+      "resolvedAt": "2026-11-15T09:39:07.694Z",
       "feedback": null,
-      "escalationReason": null
+      "escalationReason": null,
+      "investigationLogs": [
+        {
+          "id": "INV-1794735547690",
+          "officerName": "Er. Sunil Sharma",
+          "remarks": "Excavation completed",
+          "inspectionDetails": "",
+          "evidenceUrls": [],
+          "internalNotes": "",
+          "actionTaken": "",
+          "createdAt": "2026-11-15T09:39:07.690Z"
+        }
+      ],
+      "atr": {
+        "id": "ATR-GRV-2026-1042",
+        "complaintId": "GRV-2026-1042",
+        "summary": "Sewer pipeline repaired",
+        "findings": "Broken 12 inch RCC pipe replaced with HDPE",
+        "supportingImages": [],
+        "completionDate": "2026-11-15",
+        "officerName": "Er. Sunil Sharma",
+        "officerDesignation": "Senior Executive Engineer",
+        "additionalRemarks": "",
+        "submittedAt": "2026-11-15T09:39:07.694Z"
+      }
     },
     {
       "id": "GRV-2026-1038",
@@ -438,6 +462,26 @@
       "description": "Footpath obstruction report logged with GPS coordinates.",
       "timestamp": "2026-11-03T13:49:18.922Z",
       "actor": "Smart Grievance Triage"
+    },
+    {
+      "id": "TL-GRV-2026-1042-1794735547683",
+      "complaintId": "GRV-2026-1042",
+      "status": "Action Taken",
+      "title": "Status Updated to \"Action Taken\"",
+      "description": "Er. Sunil Sharma",
+      "timestamp": "2026-11-15T09:39:07.683Z",
+      "actor": "Dewatering completed, trench repair in progress"
+    },
+    {
+      "id": "TL-ATR-GRV-2026-1042-1794735547694",
+      "complaintId": "GRV-2026-1042",
+      "status": "Resolved",
+      "title": "Official Action Taken Report (ATR) Submitted",
+      "description": "Official ATR submitted by Er. Sunil Sharma. Summary: \"Sewer pipeline repaired\". Resolution: undefined",
+      "timestamp": "2026-11-15T09:39:07.694Z",
+      "actor": "Er. Sunil Sharma",
+      "isATR": true,
+      "atrId": "ATR-GRV-2026-1042"
     }
   ],
   "communityIssues": [
@@ -546,6 +590,60 @@
       "officialNotice": "Feeder sub-station tripped remotely at 21:14. Ground crew on site isolating line.",
       "photoUrl": "https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?w=800&auto=format&fit=crop&q=60",
       "createdAt": "2026-11-03T15:01:18.922Z"
+    }
+  ],
+  "officers": [
+    {
+      "id": "OFF-DJB-01",
+      "name": "Er. Sunil Sharma",
+      "fullName": "Er. Sunil Sharma (Senior Executive Engg, Ward 42)",
+      "designation": "Senior Executive Engineer (Drainage & Water)",
+      "departmentId": "DEP-DJB",
+      "departmentName": "Delhi Jal Board (Water & Sewage)",
+      "ward": "Ward 42 - Greater Kailash / Kalkaji",
+      "email": "sunil.sharma@djb.delhi.gov.in",
+      "phone": "+91 98112 34567",
+      "avatar": "SS",
+      "activeJurisdiction": "Ward 42, South Delhi"
+    },
+    {
+      "id": "OFF-PWD-01",
+      "name": "Er. Rameshwar Meena",
+      "fullName": "Er. Rameshwar Meena, Chief Engineer",
+      "designation": "Chief Engineer (Civic Infra)",
+      "departmentId": "DEP-PWD",
+      "departmentName": "Public Works Department (PWD)",
+      "ward": "Ward 42 - Greater Kailash / Kalkaji",
+      "email": "rameshwar.meena@pwd.delhi.gov.in",
+      "phone": "+91 98223 45678",
+      "avatar": "RM",
+      "activeJurisdiction": "South Delhi Circle"
+    },
+    {
+      "id": "OFF-MCD-01",
+      "name": "Inspector Vinod Rawat",
+      "fullName": "Inspector Vinod Rawat (Sanitation Circle 9)",
+      "designation": "Sanitation Inspector (Circle 9)",
+      "departmentId": "DEP-MCD-SWM",
+      "departmentName": "Municipal Solid Waste & Sanitation",
+      "ward": "Ward 42 - Greater Kailash / Kalkaji",
+      "email": "vinod.rawat@mcd.delhi.gov.in",
+      "phone": "+91 98334 56789",
+      "avatar": "VR",
+      "activeJurisdiction": "Ward 42, Circle 9"
+    },
+    {
+      "id": "OFF-POWER-01",
+      "name": "Junior Engineer Manoj Verma",
+      "fullName": "Junior Engineer Manoj Verma",
+      "designation": "Junior Engineer (Feeder & Relays)",
+      "departmentId": "DEP-POWER",
+      "departmentName": "State Electricity Distribution Board",
+      "ward": "Ward 42 - Greater Kailash / Kalkaji",
+      "email": "manoj.verma@bsesdelhi.com",
+      "phone": "+91 98445 67890",
+      "avatar": "MV",
+      "activeJurisdiction": "Ward 42, South Feeder"
     }
   ]
 }
