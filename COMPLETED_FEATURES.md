@@ -68,6 +68,16 @@
 
 ---
 
+### Maintenance & Bug Fixes (2026-11-15)
+- [x] **Officer Dashboard React Runtime Object Child Error Fix**:
+  - Resolved `Uncaught Error: Objects are not valid as a React child (found: object with keys {lat, lng, landmark, address})` when switching to the Officer Portal.
+  - Replaced direct object interpolations in `OfficerDashboard.jsx` (Module A Recent Assignments and Module B Assigned Queue Table) with safe fallback rendering: `item.location?.landmark || item.location?.address || "Location unavailable"`.
+  - Added safe `formatLocation` helper function and safeguarded search filtering to avoid calling `.toLowerCase()` on an object.
+  - Added safe fallback location rendering and individual `lat`/`lng` GPS coordinate formatting in `OfficerInvestigationModal.jsx` and `ActionTakenReportModal.jsx`.
+  - Fully verified via production build (`npm --prefix client run build`) and React render tests with realistic database records.
+
+---
+
 ### Verification Summary
 - **Frontend Build**: `vite build` completed with 0 errors (1604 modules transformed).
 - **Backend Node Syntax**: Passed with code 0 (`node -c`).

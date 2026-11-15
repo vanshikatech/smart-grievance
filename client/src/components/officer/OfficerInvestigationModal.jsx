@@ -279,9 +279,16 @@ export default function OfficerInvestigationModal({
                 <div className="flex items-start gap-2 text-slate-700">
                   <MapPin className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-medium text-slate-900">{complaint.location || 'Near Main Market, Ward 42, South Delhi'}</p>
+                    <p className="font-medium text-slate-900">
+                      {complaint.location?.landmark || complaint.location?.address || (typeof complaint.location === 'string' ? complaint.location : "Location unavailable")}
+                    </p>
                     <p className="text-[11px] text-slate-500">
                       Ward: <span className="font-semibold text-slate-700">{complaint.ward || 'Ward 42'}</span> • Zone: South Delhi
+                      {complaint.location?.lat != null && complaint.location?.lng != null && (
+                        <span className="ml-1 text-slate-400 font-mono">
+                          (GPS: {typeof complaint.location.lat === 'number' ? complaint.location.lat.toFixed(4) : complaint.location.lat}, {typeof complaint.location.lng === 'number' ? complaint.location.lng.toFixed(4) : complaint.location.lng})
+                        </span>
+                      )}
                     </p>
                   </div>
                 </div>

@@ -63,7 +63,10 @@ export default function OfficerDashboard({
         const matchesId = item.id?.toLowerCase().includes(query);
         const matchesTitle = item.title?.toLowerCase().includes(query);
         const matchesCitizen = item.citizenName?.toLowerCase().includes(query);
-        const matchesLocation = item.location?.toLowerCase().includes(query);
+        const locationText = typeof item.location === 'string'
+          ? item.location
+          : `${item.location?.landmark || ''} ${item.location?.address || ''}`;
+        const matchesLocation = locationText.toLowerCase().includes(query);
         const matchesCategory = item.category?.toLowerCase().includes(query);
         if (!matchesId && !matchesTitle && !matchesCitizen && !matchesLocation && !matchesCategory) {
           return false;
@@ -109,6 +112,12 @@ export default function OfficerDashboard({
   }, [filteredComplaints, currentPage, itemsPerPage]);
 
   // Helpers
+  const formatLocation = (loc) => {
+    if (!loc) return "Location unavailable";
+    if (typeof loc === 'string') return loc;
+    return loc.landmark || loc.address || "Location unavailable";
+  };
+
   const handleOpenInvestigation = (item) => {
     setSelectedComplaint(item);
     setIsInvestigationOpen(true);
@@ -465,7 +474,9 @@ export default function OfficerDashboard({
                           </span>
                         </div>
                         <p className="text-xs font-bold text-slate-900 truncate mt-1">{item.title}</p>
-                        <p className="text-[11px] text-slate-500 truncate">{item.location}</p>
+                        <p className="text-[11px] text-slate-500 truncate">
+                          {item.location?.landmark || item.location?.address || (typeof item.location === 'string' ? item.location : "Location unavailable")}
+                        </p>
                       </div>
 
                       <div className="text-right shrink-0">
@@ -639,7 +650,9 @@ export default function OfficerDashboard({
                         {/* Citizen / Location */}
                         <td className="py-3.5 px-4 max-w-xs">
                           <p className="font-semibold text-slate-800 truncate">{item.citizenName || 'Verified Citizen'}</p>
-                          <p className="text-[11px] text-slate-500 truncate">{item.location || 'Ward 42'}</p>
+                          <p className="text-[11px] text-slate-500 truncate">
+                            {item.location?.landmark || item.location?.address || (typeof item.location === 'string' ? item.location : "Location unavailable")}
+                          </p>
                         </td>
 
                         {/* Priority */}

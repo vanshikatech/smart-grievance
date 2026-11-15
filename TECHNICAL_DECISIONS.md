@@ -56,3 +56,25 @@ When an officer resolves a grievance, they file an ATR containing:
 - Time remaining is dynamically computed in hours.
 - If remaining hours $\le 24$, an urgent warning chip is displayed.
 - If deadline is breached, the case is flagged as Overdue and automatically queued for Level-1 Escalation.
+
+---
+
+### 3. Location Schema & Safe React Rendering Standards
+Complaint location in PostgreSQL / JSON database is structured as:
+```json
+{
+  "landmark": "Near Block B Community Hall, Opp House 42-B",
+  "address": "Lane 4, B-Block, Greater Kailash 1, New Delhi",
+  "lat": 28.5355,
+  "lng": 77.2410
+}
+```
+**Strict Rendering Guidelines**:
+1. **Never render `complaint.location` directly in JSX**: React rejects objects as children (`Objects are not valid as a React child`).
+2. **Standard Fallback Pattern**:
+   Always use:
+   `complaint.location?.landmark || complaint.location?.address || (typeof complaint.location === 'string' ? complaint.location : "Location unavailable")`
+3. **Coordinates Access**:
+   Access `lat` and `lng` as individual numerical/string properties (e.g. `complaint.location.lat`, `complaint.location.lng`) rather than serializing the whole object.
+4. **Search Filtering**:
+   Location search queries must extract text representations before executing `.toLowerCase().includes(query)`.

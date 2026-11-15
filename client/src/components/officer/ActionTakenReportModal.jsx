@@ -185,7 +185,9 @@ export default function ActionTakenReportModal({
                 </div>
                 <div>
                   <span className="text-slate-500 font-medium">Site Location / Landmark:</span>
-                  <p className="font-medium text-slate-900">{complaint.location || 'Ward 42 Zone'}</p>
+                  <p className="font-medium text-slate-900">
+                    {complaint.location?.landmark || complaint.location?.address || (typeof complaint.location === 'string' ? complaint.location : "Location unavailable")}
+                  </p>
                 </div>
               </div>
 
@@ -302,7 +304,9 @@ export default function ActionTakenReportModal({
                 <div>
                   <span className="text-blue-600 font-bold uppercase tracking-wider text-[10px]">Case In-Hand:</span>
                   <p className="font-bold text-slate-900 text-sm">{complaint.title}</p>
-                  <p className="text-slate-600 text-[11px] mt-0.5">{complaint.location} • Priority: <span className="font-semibold text-blue-800">{complaint.priority}</span></p>
+                  <p className="text-slate-600 text-[11px] mt-0.5">
+                    {complaint.location?.landmark || complaint.location?.address || (typeof complaint.location === 'string' ? complaint.location : "Location unavailable")} • Priority: <span className="font-semibold text-blue-800">{complaint.priority}</span>
+                  </p>
                 </div>
                 <div className="text-right">
                   <span className="text-slate-500 text-[10px]">Action Officer</span>
