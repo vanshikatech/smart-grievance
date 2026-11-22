@@ -4,48 +4,52 @@ This project is executed strictly phase by phase to maintain architectural disci
 
 ---
 
-### Phase 1: Citizen Dashboard (CURRENT ACTIVE PHASE)
-- **Status**: IN ARCHITECTURE ALIGNMENT / SPECIFICATION
-- **Backend Stack**: Supabase (PostgreSQL, Supabase Auth, Supabase Storage, Supabase Realtime, Row Level Security)
-- **Frontend Stack**: React.js, Tailwind CSS, React Router, Axios, Lucide React, Leaflet
-- **AI Stack**: Python AI/NLP microservice & direct AI API integration
-- **Scope**:
-  - Module 1: Citizen Overview & Complaint Management Table (Live computed statistics from Supabase PostgreSQL, multi-filter search, sort, details drawer, lifecycle audit timeline, downloadable official PDF-formatted receipt).
-  - Module 2A: Smart Complaint Registration (Multi-step wizard, voice-to-text, GPS auto-detect, Supabase Storage photo/video upload, AI category/department triage, AI Completeness Assistant with missing info detector, preview & confirmation, atomic PostgreSQL insert).
-  - Module 2B: Join Community Issue (Neighborhood map, cluster detection, "I am also affected" support, Supabase Realtime live counter, follow updates, recurring problem alerts).
-  - Module 2C: Emergency Civic Issue Reporting (High-visibility rapid reporting, emergency priority classification, official 112 guidance, emergency dispatch tracking ID).
-  - Module 2D: Ask AI Assistant (Bilingual English/Hindi civic conversational agent, FAQ guidance, escalation rules, offline/online fallback indicator).
-  - Supabase Database Schema, Migrations, RLS Policies, and Storage Buckets.
+### Phase 1: Citizen Dashboard
+- **Status**: COMPLETED & AUDITED
+- **Backend Stack**: Supabase (PostgreSQL 15+, Row Level Security, Triggers, BaaS REST API)
+- **Frontend Stack**: React.js 18, Tailwind CSS (Civic Palette), Lucide React, Leaflet
+- **Deliverables**:
+  - Module 1: Citizen Overview & Complaint Management Table with live KPI metrics, search, filtering, and printable official receipts.
+  - Module 2A: Smart Complaint Registration 3-step wizard with AI Completeness Assistant, voice dictation, GPS auto-detect, photo upload, and duplicate detection.
+  - Module 2B: Community Issue Hub with Ward 42 clusters, "I am also affected" support, and interactive Leaflet map.
+  - Module 2C: Emergency Civic Reporting with high-hazard triage and direct 112 guidance.
+  - Module 2D: Bilingual Civic AI Assistant in English and Hindi.
+  - Production Supabase schema (`supabase/schema.sql`).
 
 ---
 
 ### Phase 2: Officer Dashboard
-- **Status**: PLANNED (Do not start until Phase 1 is verified and approved)
-- **Scope**:
-  - Field officer Supabase Auth role & ward assignment.
-  - Active grievance task queue sorted by SLA deadline.
-  - On-site inspection logs, GPS-verified resolution photo upload to Supabase Storage.
-  - Status transitions (Assigned -> In Progress -> Resolved / Extension Requested).
-  - Citizen feedback verification response.
+- **Status**: COMPLETED & VERIFIED
+- **Backend Stack**: Supabase PostgreSQL schema extensions (`officers`, `action_taken_reports`, `is_internal` timeline flag) & REST API endpoints
+- **Frontend Stack**: React.js 18, Tailwind CSS, Lucide React
+- **Deliverables**:
+  - Module A: Officer Overview Dashboard with 6 real-time KPI cards, SLA compliance gauge, priority distribution, category breakdown, and queue refresh.
+  - Module B: Assigned Complaints Table with multi-filter search, status, category, priority, sorting, pagination, and inspection/resolve actions.
+  - Module C: Complaint Details & Field Investigation with photo evidence, GPS landmark, site inspection logger, and confidential internal notes separated from citizen view.
+  - Module D: Complaint Status Management with validated state machine transitions (`Assigned` → `Acknowledged` → `In Progress` → `Action Taken` → `Resolved`, etc.).
+  - Module E: Action Taken Report (ATR) module with official Government of NCT letterhead preview, seal, digital signature, and citizen portal visibility.
+  - Module F: SLA Monitoring with real-time countdown meters and < 24h urgency warning badges.
+  - Module G: Level-1 Escalation Management for SLA breaches.
+  - Officer Profile Switcher (DJB, PWD, MCD, BSES) and 1-click seamless toggle between Citizen and Officer portals.
 
 ---
 
-### Phase 3: Admin / Nodal Officer Dashboard
-- **Status**: PLANNED
+### Phase 3: Admin & Nodal Officer Dashboard
+- **Status**: NEXT ACTIVE PHASE
 - **Scope**:
-  - Department-wide SLA monitoring & breach alerts.
-  - Automatic & manual escalation routing via Supabase Database Webhooks / Edge Functions.
-  - Officer workload re-balancing and performance metrics.
-  - Grievance verification auditing and reopening arbitration.
+  - Department-wide SLA monitoring, aggregated compliance scorecards, and breach audits.
+  - Automated & manual escalation arbitration via Database Webhooks and Edge Functions.
+  - Officer workload re-balancing and inter-departmental grievance routing.
+  - Citizen satisfaction analytics and reopening dispute resolution.
 
 ---
 
-### Phase 4: Government Authority & Transparency Dashboard
+### Phase 4: Government Authority & Public Transparency Dashboard
 - **Status**: PLANNED
 - **Scope**:
-  - City / Municipal district heatmaps.
-  - Departmental performance scorecards.
-  - Citizen satisfaction indexes and public transparency portal.
+  - City / Municipal district heatmaps and geospatial density analysis.
+  - Inter-departmental benchmarking and accountability scorecards.
+  - Public transparency portal and citizen satisfaction indexes.
   - Budget & maintenance correlation analytics.
 
 ---
@@ -54,6 +58,6 @@ This project is executed strictly phase by phase to maintain architectural disci
 - **Status**: PLANNED
 - **Scope**:
   - Python-powered sentiment analysis and complaint clustering embeddings.
-  - WhatsApp & SMS grievance bot integration.
-  - Computer vision verification for road repair and sanitation before/after photos.
+  - WhatsApp & SMS automated grievance bots.
+  - Computer vision verification for before/after road and sanitation repair evidence.
   - Predictive civic failure alerts (e.g., monsoon drainage overload forecasting).

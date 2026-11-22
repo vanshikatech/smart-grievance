@@ -8,10 +8,11 @@ import {
   MapPin, 
   ShieldCheck, 
   CheckCircle,
-  FileText
+  FileText,
+  ArrowRightLeft
 } from 'lucide-react';
 
-export default function Sidebar({ activeTab, onSelectTab, currentLang, isOpen, onClose }) {
+export default function Sidebar({ activeTab, onSelectTab, currentLang, isOpen, onClose, onSwitchPortal }) {
   const navItems = [
     {
       id: 'overview',
@@ -156,10 +157,21 @@ export default function Sidebar({ activeTab, onSelectTab, currentLang, isOpen, o
 
         </div>
 
-        {/* Footer info */}
-        <div className="p-4 border-t border-slate-100 text-[10px] text-slate-400 flex items-center justify-between bg-slate-50/50">
-          <span>Smart Grievance v1.0</span>
-          <span className="font-semibold text-slate-500">Government of NCT</span>
+        {/* Officer Desk Switcher & Footer info */}
+        <div className="p-4 border-t border-slate-200 bg-slate-50/70 space-y-2">
+          {onSwitchPortal && (
+            <button
+              onClick={onSwitchPortal}
+              className="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-bold text-white bg-[#0B2545] hover:bg-[#133E6E] rounded-xl transition shadow-xs"
+            >
+              <ArrowRightLeft className="w-3.5 h-3.5 text-blue-300" />
+              <span>Switch to Officer Portal</span>
+            </button>
+          )}
+          <div className="text-[10px] text-slate-400 flex items-center justify-between pt-1">
+            <span>Smart Grievance v2.0</span>
+            <span className="font-semibold text-slate-500">Government of NCT</span>
+          </div>
         </div>
       </aside>
     </>

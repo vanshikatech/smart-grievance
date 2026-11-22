@@ -425,7 +425,7 @@
       "assignedOfficer": "Er. Sunil Sharma",
       "assignedOfficerId": "OFF-DJB-02",
       "priority": "Critical",
-      "status": "In Progress",
+      "status": "Resolved",
       "state": "Delhi",
       "district": "South Delhi",
       "city": "New Delhi",
@@ -441,6 +441,7 @@
       ],
       "videoUrl": null,
       "language": "en",
+<<<<<<< HEAD
       "slaDays": 1,
       "slaDeadline": "2026-11-23T18:16:54.094Z",
       "isOverdue": false,
@@ -452,6 +453,39 @@
       "feedback": null,
       "escalationReason": null,
       "notes": "Priority elevated by Chief Nodal Officer after hazard inspection"
+=======
+      "slaDays": 2,
+      "slaDeadline": "2026-11-04T16:13:18.922Z",
+      "createdAt": "2026-11-02T16:13:18.922Z",
+      "updatedAt": "2026-11-15T09:39:07.694Z",
+      "resolvedAt": "2026-11-15T09:39:07.694Z",
+      "feedback": null,
+      "escalationReason": null,
+      "investigationLogs": [
+        {
+          "id": "INV-1794735547690",
+          "officerName": "Er. Sunil Sharma",
+          "remarks": "Excavation completed",
+          "inspectionDetails": "",
+          "evidenceUrls": [],
+          "internalNotes": "",
+          "actionTaken": "",
+          "createdAt": "2026-11-15T09:39:07.690Z"
+        }
+      ],
+      "atr": {
+        "id": "ATR-GRV-2026-1042",
+        "complaintId": "GRV-2026-1042",
+        "summary": "Sewer pipeline repaired",
+        "findings": "Broken 12 inch RCC pipe replaced with HDPE",
+        "supportingImages": [],
+        "completionDate": "2026-11-15",
+        "officerName": "Er. Sunil Sharma",
+        "officerDesignation": "Senior Executive Engineer",
+        "additionalRemarks": "",
+        "submittedAt": "2026-11-15T09:39:07.694Z"
+      }
+>>>>>>> 61dd83faff5507ae97e23bda4052a77a5ea2bb99
     },
     {
       "id": "GRV-2026-1038",
@@ -936,6 +970,7 @@
       "actionTaken": "Automated notice dispatched to District Magistrate & Deputy Municipal Commissioner. Direct review order generated."
     },
     {
+<<<<<<< HEAD
       "id": "ESC-1038-01",
       "complaintId": "GRV-2026-1038",
       "complaintTitle": "Deep hazardous pothole on arterial road junction",
@@ -1034,6 +1069,35 @@
       },
       "notes": "SLA breached by 48 hours without site repair report.",
       "timestamp": "2026-11-22T18:16:54.153Z"
+=======
+      "id": "TL-1051-1",
+      "complaintId": "GRV-2026-1051",
+      "status": "Pending",
+      "title": "Complaint Received and Queued for Ward Officer Triage",
+      "description": "Footpath obstruction report logged with GPS coordinates.",
+      "timestamp": "2026-11-03T13:49:18.922Z",
+      "actor": "Smart Grievance Triage"
+    },
+    {
+      "id": "TL-GRV-2026-1042-1794735547683",
+      "complaintId": "GRV-2026-1042",
+      "status": "Action Taken",
+      "title": "Status Updated to \"Action Taken\"",
+      "description": "Er. Sunil Sharma",
+      "timestamp": "2026-11-15T09:39:07.683Z",
+      "actor": "Dewatering completed, trench repair in progress"
+    },
+    {
+      "id": "TL-ATR-GRV-2026-1042-1794735547694",
+      "complaintId": "GRV-2026-1042",
+      "status": "Resolved",
+      "title": "Official Action Taken Report (ATR) Submitted",
+      "description": "Official ATR submitted by Er. Sunil Sharma. Summary: \"Sewer pipeline repaired\". Resolution: undefined",
+      "timestamp": "2026-11-15T09:39:07.694Z",
+      "actor": "Er. Sunil Sharma",
+      "isATR": true,
+      "atrId": "ATR-GRV-2026-1042"
+>>>>>>> 61dd83faff5507ae97e23bda4052a77a5ea2bb99
     }
   ],
   "communityIssues": [
@@ -1145,6 +1209,60 @@
       "photoUrl": "https://images.unsplash.com/photo-1541888946425-d0fbb1861593?w=800&auto=format&fit=crop&q=60",
       "videoUrl": null,
       "createdAt": "2026-11-20T17:50:48.897Z"
+    }
+  ],
+  "officers": [
+    {
+      "id": "OFF-DJB-01",
+      "name": "Er. Sunil Sharma",
+      "fullName": "Er. Sunil Sharma (Senior Executive Engg, Ward 42)",
+      "designation": "Senior Executive Engineer (Drainage & Water)",
+      "departmentId": "DEP-DJB",
+      "departmentName": "Delhi Jal Board (Water & Sewage)",
+      "ward": "Ward 42 - Greater Kailash / Kalkaji",
+      "email": "sunil.sharma@djb.delhi.gov.in",
+      "phone": "+91 98112 34567",
+      "avatar": "SS",
+      "activeJurisdiction": "Ward 42, South Delhi"
+    },
+    {
+      "id": "OFF-PWD-01",
+      "name": "Er. Rameshwar Meena",
+      "fullName": "Er. Rameshwar Meena, Chief Engineer",
+      "designation": "Chief Engineer (Civic Infra)",
+      "departmentId": "DEP-PWD",
+      "departmentName": "Public Works Department (PWD)",
+      "ward": "Ward 42 - Greater Kailash / Kalkaji",
+      "email": "rameshwar.meena@pwd.delhi.gov.in",
+      "phone": "+91 98223 45678",
+      "avatar": "RM",
+      "activeJurisdiction": "South Delhi Circle"
+    },
+    {
+      "id": "OFF-MCD-01",
+      "name": "Inspector Vinod Rawat",
+      "fullName": "Inspector Vinod Rawat (Sanitation Circle 9)",
+      "designation": "Sanitation Inspector (Circle 9)",
+      "departmentId": "DEP-MCD-SWM",
+      "departmentName": "Municipal Solid Waste & Sanitation",
+      "ward": "Ward 42 - Greater Kailash / Kalkaji",
+      "email": "vinod.rawat@mcd.delhi.gov.in",
+      "phone": "+91 98334 56789",
+      "avatar": "VR",
+      "activeJurisdiction": "Ward 42, Circle 9"
+    },
+    {
+      "id": "OFF-POWER-01",
+      "name": "Junior Engineer Manoj Verma",
+      "fullName": "Junior Engineer Manoj Verma",
+      "designation": "Junior Engineer (Feeder & Relays)",
+      "departmentId": "DEP-POWER",
+      "departmentName": "State Electricity Distribution Board",
+      "ward": "Ward 42 - Greater Kailash / Kalkaji",
+      "email": "manoj.verma@bsesdelhi.com",
+      "phone": "+91 98445 67890",
+      "avatar": "MV",
+      "activeJurisdiction": "Ward 42, South Feeder"
     }
   ]
 }

@@ -18,7 +18,11 @@ export default function Header({
   onSelectNav,
   searchTerm,
   onSearchChange,
+<<<<<<< HEAD
   onSwitchToAdminPortal
+=======
+  onSwitchPortal
+>>>>>>> 61dd83faff5507ae97e23bda4052a77a5ea2bb99
 }) {
   const [showNotifications, setShowNotifications] = useState(false);
 
@@ -88,6 +92,7 @@ export default function Header({
           {/* Actions & Utilities */}
           <div className="flex items-center gap-2.5 sm:gap-3">
             
+<<<<<<< HEAD
             {/* Phase 3 Admin / Nodal Officer Portal Switcher */}
             {onSwitchToAdminPortal && (
               <button
@@ -98,6 +103,18 @@ export default function Header({
                 <ShieldCheck className="w-3.5 h-3.5 text-amber-400 group-hover:scale-110 transition duration-200" />
                 <span className="hidden sm:inline">Admin / Nodal Portal</span>
                 <span className="sm:hidden">Admin</span>
+=======
+            {/* Officer Portal Switcher Button */}
+            {onSwitchPortal && (
+              <button
+                onClick={onSwitchPortal}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0B2545] text-white hover:bg-[#133E6E] border border-blue-900 transition shadow-2xs"
+                title="Switch to Municipal Officer Investigation Desk"
+              >
+                <ShieldCheck className="w-3.5 h-3.5 text-blue-300" />
+                <span className="hidden sm:inline">Officer Portal</span>
+                <span className="sm:hidden">Officer</span>
+>>>>>>> 61dd83faff5507ae97e23bda4052a77a5ea2bb99
               </button>
             )}
 
