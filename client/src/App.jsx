@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import Header from './components/layout/Header.jsx';
 import Sidebar from './components/layout/Sidebar.jsx';
+import AdminDashboard from './components/admin/AdminDashboard.jsx';
 import ConfirmationModal from './components/common/ConfirmationModal.jsx';
 import { useToast } from './components/common/Toast.jsx';
 import {
@@ -399,6 +400,7 @@ export default function App() {
   const [activeTab, setActiveTab] = useState('overview');
   const [currentLang, setCurrentLang] = useState('en');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [currentPortal, setCurrentPortal] = useState('citizen'); // 'citizen' (default) | 'admin'
 
   // Search & Filtering
   const [searchTerm, setSearchTerm] = useState('');
@@ -838,6 +840,12 @@ export default function App() {
     }
   };
 
+  if (currentPortal === 'admin') {
+    return (
+      <AdminDashboard onSwitchToCitizenPortal={() => setCurrentPortal('citizen')} />
+    );
+  }
+
   return (
     <div className="min-h-screen bg-[#F8FAFC] flex flex-col font-sans">
       {/* 1. Official Civic Header */}
@@ -847,6 +855,7 @@ export default function App() {
         onSelectNav={(navId) => setActiveTab(navId)}
         searchTerm={searchTerm}
         onSearchChange={setSearchTerm}
+        onSwitchToAdminPortal={() => setCurrentPortal('admin')}
       />
 
       {/* Mobile Top Navigation & Menu Toggle */}
@@ -858,9 +867,14 @@ export default function App() {
           <Menu className="w-4 h-4 text-[#0B2545]" />
           <span>{currentLang === 'hi' ? 'नागरिक मेनू' : 'Navigation Menu'}</span>
         </button>
-        <span className="text-[11px] font-bold text-slate-600 flex items-center gap-1">
-          <MapPin className="w-3.5 h-3.5 text-blue-600" /> Ward 42, South Delhi
-        </span>
+        <button
+          onClick={() => setCurrentPortal('admin')}
+          className="flex items-center gap-1 text-[11px] font-bold text-white bg-[#0B2545] px-2.5 py-1 rounded-lg shadow-2xs"
+          title="Switch to Admin & Nodal Officer Portal"
+        >
+          <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
+          <span>Admin Portal</span>
+        </button>
       </div>
 
       <div className="flex-1 flex max-w-7xl w-full mx-auto">

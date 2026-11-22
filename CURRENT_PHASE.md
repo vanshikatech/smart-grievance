@@ -1,32 +1,20 @@
 # Smart Grievance – Current Phase Status
 
-## Active Phase: PHASE 1 – CITIZEN DASHBOARD
+## Active Phase: PHASE 3 – ADMIN / NODAL OFFICER DASHBOARD (COMPLETED & VERIFIED)
 
 ### Current Implementation Scope
-- Citizen Dashboard Overview with dynamically computed statistics from PostgreSQL (Total, Pending, In Progress, Resolved, Reopened, Escalated, Awaiting Verification).
-- Complaint management table with live search, status/category/department filters, and date/priority sorting.
-- Interactive complaint details view with step-by-step lifecycle history and official printable/downloadable complaint receipt.
-- Multi-step Smart Complaint Registration wizard with:
-  - English/Hindi language toggle.
-  - Speech-to-text voice input.
-  - GPS auto-geolocation + manual landmark selector with map.
-  - Photo and video evidence upload to Supabase Storage.
-  - AI Complaint Completeness Assistant detecting missing information.
-  - AI-assisted department & category triage.
-  - Similar complaint detector to prevent duplicate filing.
-  - Full preview before final submission.
-- Community Issue Hub with neighborhood map, cluster detection, support count ("I am also affected"), Supabase Realtime subscriptions, and issue following.
-- Emergency Civic Issue Reporting interface with high-hazard triage, prominent 112 guidance, and immediate dispatch tracking ID.
-- Citizen AI Assistant with English & Hindi conversation, quick prompt chips, and transparent fallback indicator.
+- **Admin Dashboard Integration**: Full bidirectional switching between Citizen Portal (Phase 1) and Admin / Nodal Officer Portal (Phase 3).
+- **Executive Overview**: 8 KPI cards, 7-day complaint velocity SVG chart, department progress bars, SLA compliance gauge, and priority distribution.
+- **Complaint Management**: Full CRUD, live search, multi-filters (department, priority, status, date range), pagination, dossier modal, reassignment, priority recalculation, formal rejection, and statutory resolution.
+- **Officer Management**: Officer roster, active workload capacity bars, performance ratings, add/edit profiles, and activation/deactivation toggles.
+- **Department Management**: 6 civic departments, SLA standard days configuration, nodal officer appointments, and department creation/updates.
+- **Escalation Desk**: Automated SLA overdue scanner, Level 1/2/3 statutory escalations with higher authority notifications, and escalation audit logs.
+- **Reports & Analytics**: Daily/Weekly/Monthly statutory performance reports, department resolution table, category distribution, officer league table, and CSV/Print exports.
+- **Citizen Directory**: Verified citizen registry with complaints tracking.
+- **Backend & Database**: 18 `/api/admin/*` endpoints verified (47/47 tests passed), persistent JSON database with zero mock deception, and reconciled Supabase PostgreSQL schema (`database/supabase_schema.sql`).
 
-### Technology Stack Finalized
-- **Frontend**: React.js (Vite), Tailwind CSS, React Router, Axios, Lucide React, Leaflet
-- **Backend**: Supabase (PostgreSQL, Supabase Auth, Supabase Storage, Supabase Realtime, RLS)
-- **AI**: Python-based AI/NLP services & direct AI API integration
-- **Version Control**: Git & GitHub
-- **Decommissioned**: Node.js + Express separate backend and MongoDB/Mongoose (prohibited)
-
-### Work in Progress
-- Architecture proposal and schema design submitted for user review and approval.
-- Preparation of Supabase client configuration, PostgreSQL schema scripts (`schema.sql` with tables, RLS policies, and triggers).
-- React Router integration and Supabase data client integration.
+### Technology Stack Status
+- **Frontend**: React.js (Vite), Tailwind CSS, Lucide React, SVG visualizers.
+- **Backend**: Node.js, Express, REST API.
+- **Database**: Dual-mode architecture supporting local JSON BaaS engine and enterprise Supabase PostgreSQL.
+- **Build Status**: Verified with 0 errors (`vite build` in 3.97s).

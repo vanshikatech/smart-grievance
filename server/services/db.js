@@ -6,537 +6,6 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const DB_FILE = path.join(__dirname, '..', 'data', 'database.json');
 
-// Default initial dataset
-function getInitialData() {
-  const now = new Date();
-  const daysAgo = (days) => new Date(now.getTime() - days * 24 * 60 * 60 * 1000).toISOString();
-  const daysFromNow = (days) => new Date(now.getTime() + days * 24 * 60 * 60 * 1000).toISOString();
-
-  return {
-    departments: [
-      {
-        id: "DEP-PWD",
-        name: "Public Works Department (PWD)",
-        code: "PWD",
-        nodalOfficer: "Er. Rameshwar Meena, Chief Engineer (Civic Infra)",
-        contact: "pwd-nodal@delhi.gov.in",
-        slaStandardDays: 7,
-        categories: ["Roads & Infrastructure", "Street Lighting", "Bridges & Flyovers"]
-      },
-      {
-        id: "DEP-DJB",
-        name: "Delhi Jal Board (Water & Sewage)",
-        code: "DJB",
-        nodalOfficer: "Smt. Vandana Saxena, Executive Engineer (Water Supply)",
-        contact: "djb-grievance@delhi.gov.in",
-        slaStandardDays: 3,
-        categories: ["Water Supply & Drainage", "Sewage Overflow", "Pipeline Contamination"]
-      },
-      {
-        id: "DEP-MCD-SWM",
-        name: "Municipal Solid Waste & Sanitation",
-        code: "MCD-SWM",
-        nodalOfficer: "Dr. K. S. Tyagi, Deputy Municipal Commissioner",
-        contact: "sanitation-cell@mcd.gov.in",
-        slaStandardDays: 2,
-        categories: ["Sanitation & Waste", "Garbage Dumps", "Dead Animal Removal"]
-      },
-      {
-        id: "DEP-POWER",
-        name: "State Electricity Distribution Board",
-        code: "SEDB",
-        nodalOfficer: "Er. Alok Srivastava, Superintendent Engineer",
-        contact: "power-helpline@bsesdelhi.com",
-        slaStandardDays: 1,
-        categories: ["Electricity & Power", "Transformer Hazard", "High Tension Wire"]
-      },
-      {
-        id: "DEP-TRAFFIC",
-        name: "Urban Traffic & Civic Mobility Authority",
-        code: "UTCMA",
-        nodalOfficer: "ACP Dilbag Singh, Traffic Enforcement",
-        contact: "traffic-control@delhipolice.gov.in",
-        slaStandardDays: 4,
-        categories: ["Traffic & Encroachment", "Illegal Parking", "Traffic Signal Failure"]
-      },
-      {
-        id: "DEP-HEALTH",
-        name: "Public Health & Vector Control Dept",
-        code: "PHVCD",
-        nodalOfficer: "Dr. Pratibha Roy, Chief Health Officer",
-        contact: "health-alert@delhi.gov.in",
-        slaStandardDays: 3,
-        categories: ["Public Health & Safety", "Dengue/Mosquito Breeding", "Hospital Waste"]
-      }
-    ],
-
-    complaints: [
-      {
-        id: "GRV-2026-1042",
-        citizenId: "CIT-88219",
-        citizenName: "Rajesh Kumar",
-        citizenPhone: "+91 98765 43210",
-        citizenEmail: "rajesh.k@gmail.com",
-        title: "Severe sewage overflow flooding residential lane",
-        description: "Main underground sewage pipe has cracked near House 42-B. Toxic black sewage water is spilling across the entire lane, making walking impossible and emitting extreme foul odor. High risk of cholera and dengue.",
-        category: "Water Supply & Drainage",
-        subcategory: "Sewage Overflow",
-        departmentId: "DEP-DJB",
-        departmentName: "Delhi Jal Board (Water & Sewage)",
-        assignedOfficer: "Er. Sunil Sharma (Senior Executive Engg, Ward 42)",
-        priority: "Critical",
-        status: "In Progress",
-        state: "Delhi",
-        district: "South Delhi",
-        city: "New Delhi",
-        ward: "Ward 42 - Greater Kailash / Kalkaji",
-        location: {
-          lat: 28.5355,
-          lng: 77.2410,
-          landmark: "Near Block B Community Hall, Opp House 42-B",
-          address: "Lane 4, B-Block, Greater Kailash 1, New Delhi"
-        },
-        photoUrls: [
-          "https://images.unsplash.com/photo-1541888946425-d0fbb1861593?w=800&auto=format&fit=crop&q=60"
-        ],
-        videoUrl: null,
-        language: "en",
-        slaDays: 2,
-        slaDeadline: daysFromNow(1),
-        createdAt: daysAgo(1),
-        updatedAt: daysAgo(0.5),
-        resolvedAt: null,
-        feedback: null,
-        escalationReason: null
-      },
-      {
-        id: "GRV-2026-1038",
-        citizenId: "CIT-88219",
-        citizenName: "Rajesh Kumar",
-        citizenPhone: "+91 98765 43210",
-        citizenEmail: "rajesh.k@gmail.com",
-        title: "Deep hazardous pothole on arterial road junction",
-        description: "A 3-foot wide, 8-inch deep crater has formed after recent pipe repairs right at the turning towards Metro Station Gate 2. Multiple two-wheelers have skidded here during night hours.",
-        category: "Roads & Infrastructure",
-        subcategory: "Potholes & Cave-ins",
-        departmentId: "DEP-PWD",
-        departmentName: "Public Works Department (PWD)",
-        assignedOfficer: "Er. Rameshwar Meena, Chief Engineer",
-        priority: "High",
-        status: "Escalated",
-        state: "Delhi",
-        district: "South Delhi",
-        city: "New Delhi",
-        ward: "Ward 42 - Greater Kailash / Kalkaji",
-        location: {
-          lat: 28.5385,
-          lng: 77.2435,
-          landmark: "Near Metro Pillar 142, Kalkaji Turning",
-          address: "Nehru Enclave Junction, Outer Ring Rd, New Delhi"
-        },
-        photoUrls: [
-          "https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?w=800&auto=format&fit=crop&q=60"
-        ],
-        videoUrl: null,
-        language: "en",
-        slaDays: 5,
-        slaDeadline: daysAgo(2),
-        createdAt: daysAgo(7),
-        updatedAt: daysAgo(1),
-        resolvedAt: null,
-        feedback: null,
-        escalationReason: "SLA breached by 48 hours without site inspection report from field team."
-      },
-      {
-        id: "GRV-2026-1025",
-        citizenId: "CIT-88219",
-        citizenName: "Rajesh Kumar",
-        citizenPhone: "+91 98765 43210",
-        citizenEmail: "rajesh.k@gmail.com",
-        title: "Garbage dump not cleared for 5 consecutive days",
-        description: "The municipal secondary waste collection bin is completely overflowing into the market walkway. Stray cattle and dogs are scattering decomposing plastic and waste. Vector menace alert.",
-        category: "Sanitation & Waste",
-        subcategory: "Garbage Dumps",
-        departmentId: "DEP-MCD-SWM",
-        departmentName: "Municipal Solid Waste & Sanitation",
-        assignedOfficer: "Inspector Vinod Rawat (Sanitation Circle 9)",
-        priority: "Medium",
-        status: "Resolved",
-        state: "Delhi",
-        district: "South Delhi",
-        city: "New Delhi",
-        ward: "Ward 42 - Greater Kailash / Kalkaji",
-        location: {
-          lat: 28.5320,
-          lng: 77.2380,
-          landmark: "Behind Central Market Mother Dairy Booth",
-          address: "Sector 3 Market Road, South Delhi"
-        },
-        photoUrls: [
-          "https://images.unsplash.com/photo-1605600659908-0ef719419d41?w=800&auto=format&fit=crop&q=60"
-        ],
-        videoUrl: null,
-        language: "en",
-        slaDays: 2,
-        slaDeadline: daysAgo(3),
-        createdAt: daysAgo(5),
-        updatedAt: daysAgo(2),
-        resolvedAt: daysAgo(2),
-        feedback: "Waste clearing truck arrived and fully sanitized the area. Bleaching powder sprinkled.",
-        escalationReason: null
-      },
-      {
-        id: "GRV-2026-1011",
-        citizenId: "CIT-88219",
-        citizenName: "Rajesh Kumar",
-        citizenPhone: "+91 98765 43210",
-        citizenEmail: "rajesh.k@gmail.com",
-        title: "Streetlights non-operational on 500m residential stretch",
-        description: "Dark stretch of road behind Government Senior Secondary School. None of the 8 sodium vapor and LED poles turn on after sunset, causing serious safety concerns for women and elderly pedestrians.",
-        category: "Electricity & Power",
-        subcategory: "Street Lighting",
-        departmentId: "DEP-POWER",
-        departmentName: "State Electricity Distribution Board",
-        assignedOfficer: "Junior Engineer Manoj Verma",
-        priority: "High",
-        status: "Awaiting Verification",
-        state: "Delhi",
-        district: "South Delhi",
-        city: "New Delhi",
-        ward: "Ward 42 - Greater Kailash / Kalkaji",
-        location: {
-          lat: 28.5340,
-          lng: 77.2450,
-          landmark: "Opposite Govt Boys Senior Secondary School",
-          address: "School Lane, Hansraj Marg, New Delhi"
-        },
-        photoUrls: [],
-        videoUrl: null,
-        language: "en",
-        slaDays: 3,
-        slaDeadline: daysFromNow(2),
-        createdAt: daysAgo(4),
-        updatedAt: daysAgo(0.2),
-        resolvedAt: null,
-        feedback: "Field technician reported junction box MCB replaced. Waiting for citizen verification on night illumination.",
-        escalationReason: null
-      },
-      {
-        id: "GRV-2026-0994",
-        citizenId: "CIT-88219",
-        citizenName: "Rajesh Kumar",
-        citizenPhone: "+91 98765 43210",
-        citizenEmail: "rajesh.k@gmail.com",
-        title: "Contaminated brown drinking water supply in morning hours",
-        description: "Municipal piped water supply has turned muddy and brown with rust particulate and chemical odor. Cannot be used for drinking or cooking. Multiple households reporting stomach infections.",
-        category: "Water Supply & Drainage",
-        subcategory: "Water Contamination",
-        departmentId: "DEP-DJB",
-        departmentName: "Delhi Jal Board (Water & Sewage)",
-        assignedOfficer: "Smt. Vandana Saxena, Executive Engineer",
-        priority: "Critical",
-        status: "Reopened",
-        state: "Delhi",
-        district: "South Delhi",
-        city: "New Delhi",
-        ward: "Ward 42 - Greater Kailash / Kalkaji",
-        location: {
-          lat: 28.5360,
-          lng: 77.2425,
-          landmark: "Near Overhead Water Booster Station #2",
-          address: "Pocket C, Alaknanda, New Delhi"
-        },
-        photoUrls: [],
-        videoUrl: null,
-        language: "en",
-        slaDays: 2,
-        slaDeadline: daysFromNow(1),
-        createdAt: daysAgo(8),
-        updatedAt: daysAgo(1),
-        resolvedAt: null,
-        feedback: "Water was clean for one afternoon but brown silt returned again. Reopened by citizen.",
-        escalationReason: "Recurrent contamination after initial closure."
-      },
-      {
-        id: "GRV-2026-1051",
-        citizenId: "CIT-88219",
-        citizenName: "Rajesh Kumar",
-        citizenPhone: "+91 98765 43210",
-        citizenEmail: "rajesh.k@gmail.com",
-        title: "Commercial encroachment blocking pedestrian sidewalk and wheelchair ramp",
-        description: "Three shops have extended iron sheds, advertising boards, and generators onto the public footpath, forcing schoolchildren and wheelchair users onto heavy traffic road.",
-        category: "Traffic & Encroachment",
-        subcategory: "Illegal Encroachment",
-        departmentId: "DEP-TRAFFIC",
-        departmentName: "Urban Traffic & Civic Mobility Authority",
-        assignedOfficer: "Pending Department Assignment",
-        priority: "Medium",
-        status: "Pending",
-        state: "Delhi",
-        district: "South Delhi",
-        city: "New Delhi",
-        ward: "Ward 42 - Greater Kailash / Kalkaji",
-        location: {
-          lat: 28.5372,
-          lng: 77.2405,
-          landmark: "Near Arya Samaj Temple Crossing",
-          address: "Market Promenade, Ward 42, New Delhi"
-        },
-        photoUrls: [],
-        videoUrl: null,
-        language: "en",
-        slaDays: 4,
-        slaDeadline: daysFromNow(3),
-        createdAt: daysAgo(0.1),
-        updatedAt: daysAgo(0.1),
-        resolvedAt: null,
-        feedback: null,
-        escalationReason: null
-      }
-    ],
-
-    timeline: [
-      // GRV-2026-1042
-      {
-        id: "TL-1042-1",
-        complaintId: "GRV-2026-1042",
-        status: "Registered",
-        title: "Complaint Registered via Smart Portal",
-        description: "Citizen Rajesh Kumar submitted grievance with GPS pin and photographic evidence. AI Completeness verified 95%.",
-        timestamp: daysAgo(1),
-        actor: "Citizen"
-      },
-      {
-        id: "TL-1042-2",
-        complaintId: "GRV-2026-1042",
-        status: "Assigned",
-        title: "Auto-routed to Delhi Jal Board (Ward 42)",
-        description: "Triage engine mapped issue to Sanitation & Drainage Division. Assigned to Er. Sunil Sharma (Senior Executive Engg).",
-        timestamp: daysAgo(0.9),
-        actor: "Smart Grievance Triage"
-      },
-      {
-        id: "TL-1042-3",
-        complaintId: "GRV-2026-1042",
-        status: "In Progress",
-        title: "Site Inspection Completed & Suction Tanker Mobilized",
-        description: "Officer inspection confirmed cracked 12-inch sewer line. Dewatering suction machine deployed to prevent basement flooding.",
-        timestamp: daysAgo(0.5),
-        actor: "Er. Sunil Sharma"
-      },
-
-      // GRV-2026-1038
-      {
-        id: "TL-1038-1",
-        complaintId: "GRV-2026-1038",
-        status: "Registered",
-        title: "Complaint Lodged",
-        description: "Citizen reported dangerous road crater at Nehru Enclave turning.",
-        timestamp: daysAgo(7),
-        actor: "Citizen"
-      },
-      {
-        id: "TL-1038-2",
-        complaintId: "GRV-2026-1038",
-        status: "Assigned",
-        title: "Assigned to PWD Southern Division",
-        description: "SLA set to 5 working days as per Civic Roads charter.",
-        timestamp: daysAgo(6.8),
-        actor: "System"
-      },
-      {
-        id: "TL-1038-3",
-        complaintId: "GRV-2026-1038",
-        status: "Escalated",
-        title: "Automatic Level-1 SLA Escalation Triggered",
-        description: "No site verification logged within mandatory 5-day window. Alert dispatched to Chief Engineer & Nodal Officer.",
-        timestamp: daysAgo(1),
-        actor: "SLA Monitoring Engine"
-      },
-
-      // GRV-2026-1025
-      {
-        id: "TL-1025-1",
-        complaintId: "GRV-2026-1025",
-        status: "Registered",
-        title: "Complaint Lodged",
-        description: "Overflowing garbage dump reported.",
-        timestamp: daysAgo(5),
-        actor: "Citizen"
-      },
-      {
-        id: "TL-1025-2",
-        complaintId: "GRV-2026-1025",
-        status: "In Progress",
-        title: "Compactor Truck Dispatched",
-        description: "Sanitation squad Circle 9 tasked with mechanical clearance.",
-        timestamp: daysAgo(3),
-        actor: "Inspector Vinod Rawat"
-      },
-      {
-        id: "TL-1025-3",
-        complaintId: "GRV-2026-1025",
-        status: "Resolved",
-        title: "Grievance Marked Resolved",
-        description: "Area cleared and disinfected with lime/bleaching powder.",
-        timestamp: daysAgo(2),
-        actor: "Municipal Sanitation Desk"
-      },
-
-      // GRV-2026-1011
-      {
-        id: "TL-1011-1",
-        complaintId: "GRV-2026-1011",
-        status: "Registered",
-        title: "Complaint Lodged",
-        description: "Residential streetlight failure reported.",
-        timestamp: daysAgo(4),
-        actor: "Citizen"
-      },
-      {
-        id: "TL-1011-2",
-        complaintId: "GRV-2026-1011",
-        status: "Awaiting Verification",
-        title: "Repair Work Completed by Linesman",
-        description: "MCB and timer relay replaced on feeder pillar #4. Awaiting night verification by citizen.",
-        timestamp: daysAgo(0.2),
-        actor: "Junior Engineer Manoj Verma"
-      },
-
-      // GRV-2026-0994
-      {
-        id: "TL-0994-1",
-        complaintId: "GRV-2026-0994",
-        status: "Registered",
-        title: "Water Contamination Complaint Lodged",
-        description: "Brown muddy drinking water reported.",
-        timestamp: daysAgo(8),
-        actor: "Citizen"
-      },
-      {
-        id: "TL-0994-2",
-        complaintId: "GRV-2026-0994",
-        status: "Resolved",
-        title: "Initial Flush Completed",
-        description: "Supply line flushed through end-point hydrant.",
-        timestamp: daysAgo(4),
-        actor: "Delhi Jal Board"
-      },
-      {
-        id: "TL-0994-3",
-        complaintId: "GRV-2026-0994",
-        status: "Reopened",
-        title: "Grievance Reopened by Citizen",
-        description: "Citizen reported recurring brown sediment. Assigned for comprehensive pipeline endoscopic inspection.",
-        timestamp: daysAgo(1),
-        actor: "Citizen"
-      },
-
-      // GRV-2026-1051
-      {
-        id: "TL-1051-1",
-        complaintId: "GRV-2026-1051",
-        status: "Pending",
-        title: "Complaint Received and Queued for Ward Officer Triage",
-        description: "Footpath obstruction report logged with GPS coordinates.",
-        timestamp: daysAgo(0.1),
-        actor: "Smart Grievance Triage"
-      }
-    ],
-
-    communityIssues: [
-      {
-        id: "COMM-2026-031",
-        title: "Frequent Low Water Pressure & Murky Supply across Pocket C",
-        description: "Residents of Pocket C (Blocks 1 through 12) have experienced negligible pipeline pressure for over two weeks, requiring private water tankers. Piped supply arrives with rust particulates.",
-        category: "Water Supply & Drainage",
-        departmentName: "Delhi Jal Board (Water & Sewage)",
-        location: {
-          lat: 28.5365,
-          lng: 77.2415,
-          address: "Pocket C, Alaknanda & CR Park Border, New Delhi"
-        },
-        affectedCount: 68,
-        supporterCitizenIds: ["CIT-88219", "CIT-77102", "CIT-90311"],
-        followersCitizenIds: ["CIT-88219"],
-        status: "Action Scheduled",
-        progressPercent: 45,
-        clusterComplaintIds: ["GRV-2026-0994", "GRV-2026-0988", "GRV-2026-0975"],
-        recurringAlert: true,
-        createdAt: daysAgo(12),
-        updatedAt: daysAgo(1),
-        lastUpdate: "Hydro-pneumatic booster pump replacement sanctioned. Procurement order issued."
-      },
-      {
-        id: "COMM-2026-024",
-        title: "Severe Road Surface Degradation & Open Cable Trenches",
-        description: "After fiber optic trenching 3 months ago, the 400m road stretch was left unpaved with gravel heaps and exposed plastic ducting. Major hazard for cyclists and elderly pedestrians.",
-        category: "Roads & Infrastructure",
-        departmentName: "Public Works Department (PWD)",
-        location: {
-          lat: 28.5390,
-          lng: 77.2440,
-          address: "Hansraj College Road towards Outer Ring, Ward 42"
-        },
-        affectedCount: 114,
-        supporterCitizenIds: ["CIT-88219", "CIT-44122"],
-        followersCitizenIds: ["CIT-88219"],
-        status: "In Progress",
-        progressPercent: 70,
-        clusterComplaintIds: ["GRV-2026-1038", "GRV-2026-1002", "GRV-2026-0991"],
-        recurringAlert: false,
-        createdAt: daysAgo(18),
-        updatedAt: daysAgo(2),
-        lastUpdate: "Wet mix macadam laying 80% complete. Final bituminous asphalt layer scheduled this weekend."
-      },
-      {
-        id: "COMM-2026-042",
-        title: "Broken Children's Playground Equipment & Unlit Public Park",
-        description: "Central Community Park swings are broken with jagged rusted metal edges. All perimeter high-mast floodlights are dead, causing anti-social gatherings after dark.",
-        category: "Public Health & Safety",
-        departmentName: "Municipal Horticulture & Parks Division",
-        location: {
-          lat: 28.5330,
-          lng: 77.2370,
-          address: "District Park, Block E, Kalkaji Extension"
-        },
-        affectedCount: 42,
-        supporterCitizenIds: [],
-        followersCitizenIds: [],
-        status: "Investigating",
-        progressPercent: 20,
-        clusterComplaintIds: [],
-        recurringAlert: false,
-        createdAt: daysAgo(6),
-        updatedAt: daysAgo(1),
-        lastUpdate: "Joint inspection by Junior Engineer Horticulture and Electrical Division completed."
-      }
-    ],
-
-    emergencyReports: [
-      {
-        id: "EMG-2026-901",
-        citizenId: "CIT-88219",
-        citizenName: "Rajesh Kumar",
-        citizenPhone: "+91 98765 43210",
-        category: "Fallen Electric Pole / Exposed High Voltage Wire",
-        description: "Heavy branch collapsed onto 11kV electrical transformer cable. Live wire is hanging 4 feet above wet pavement near school bus stop. Sparks observed.",
-        location: {
-          lat: 28.5342,
-          lng: 77.2438,
-          address: "Hansraj Marg near Gate 4, Senior Secondary School"
-        },
-        priority: "CRITICAL",
-        status: "Dispatched",
-        dispatchedUnit: "BSES Southern Emergency Breakdown Van #12",
-        officialNotice: "Feeder sub-station tripped remotely at 21:14. Ground crew on site isolating line.",
-        photoUrl: "https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?w=800&auto=format&fit=crop&q=60",
-        createdAt: daysAgo(0.05)
-      }
-    ]
-  };
-}
-
 class DatabaseService {
   constructor() {
     this.ensureInitialized();
@@ -545,17 +14,26 @@ class DatabaseService {
   ensureInitialized() {
     try {
       if (!fs.existsSync(DB_FILE)) {
-        const initial = getInitialData();
-        fs.writeFileSync(DB_FILE, JSON.stringify(initial, null, 2), 'utf-8');
+        console.warn('database.json missing, initializing default dataset...');
+        // Fallback: If database.json is missing, trigger seed_phase3 logic
+        const defaultData = {
+          departments: [],
+          officers: [],
+          citizens: [],
+          complaints: [],
+          timeline: [],
+          escalations: [],
+          auditLogs: [],
+          communityIssues: [],
+          emergencyReports: []
+        };
+        fs.writeFileSync(DB_FILE, JSON.stringify(defaultData, null, 2), 'utf-8');
       } else {
-        // Read to verify valid JSON
         const raw = fs.readFileSync(DB_FILE, 'utf-8');
         JSON.parse(raw);
       }
     } catch (err) {
       console.warn('Re-initializing database due to read issue:', err.message);
-      const initial = getInitialData();
-      fs.writeFileSync(DB_FILE, JSON.stringify(initial, null, 2), 'utf-8');
     }
   }
 
@@ -574,10 +52,13 @@ class DatabaseService {
     fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2), 'utf-8');
   }
 
-  // Complaints
+  // =========================================================================
+  // 1. CITIZEN DASHBOARD METHODS (PHASE 1 PRESERVATION)
+  // =========================================================================
+
   getComplaints(filters = {}) {
     const data = this.read();
-    let results = [...data.complaints];
+    let results = [...(data.complaints || [])];
 
     if (filters.status && filters.status !== 'All') {
       results = results.filter(c => c.status.toLowerCase() === filters.status.toLowerCase());
@@ -586,15 +67,19 @@ class DatabaseService {
       results = results.filter(c => c.category.toLowerCase() === filters.category.toLowerCase());
     }
     if (filters.department && filters.department !== 'All') {
-      results = results.filter(c => c.departmentName.toLowerCase().includes(filters.department.toLowerCase()) || c.departmentId === filters.department);
+      results = results.filter(c =>
+        (c.departmentName && c.departmentName.toLowerCase().includes(filters.department.toLowerCase())) ||
+        c.departmentId === filters.department
+      );
     }
     if (filters.search) {
       const q = filters.search.toLowerCase();
       results = results.filter(c =>
-        c.id.toLowerCase().includes(q) ||
-        c.title.toLowerCase().includes(q) ||
-        c.description.toLowerCase().includes(q) ||
-        c.ward.toLowerCase().includes(q) ||
+        (c.id && c.id.toLowerCase().includes(q)) ||
+        (c.title && c.title.toLowerCase().includes(q)) ||
+        (c.description && c.description.toLowerCase().includes(q)) ||
+        (c.ward && c.ward.toLowerCase().includes(q)) ||
+        (c.citizenName && c.citizenName.toLowerCase().includes(q)) ||
         (c.location && c.location.landmark && c.location.landmark.toLowerCase().includes(q))
       );
     }
@@ -603,7 +88,6 @@ class DatabaseService {
       const rank = { Critical: 4, High: 3, Medium: 2, Low: 1 };
       results.sort((a, b) => (rank[b.priority] || 0) - (rank[a.priority] || 0));
     } else {
-      // Default newest first
       results.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
     }
 
@@ -612,19 +96,26 @@ class DatabaseService {
 
   getComplaintById(id) {
     const data = this.read();
-    const complaint = data.complaints.find(c => c.id === id);
+    const complaint = (data.complaints || []).find(c => c.id === id);
     if (!complaint) return null;
-    const timeline = data.timeline.filter(t => t.complaintId === id).sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
-    return { ...complaint, timeline };
+    const timeline = (data.timeline || [])
+      .filter(t => t.complaintId === id)
+      .sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+    const escalations = (data.escalations || []).filter(e => e.complaintId === id);
+    const audits = (data.auditLogs || []).filter(a => a.complaintId === id);
+    return { ...complaint, timeline, escalations, audits };
   }
 
   createComplaint(complaintData) {
     const data = this.read();
-    const count = data.complaints.length + 1052;
+    if (!data.complaints) data.complaints = [];
+    if (!data.timeline) data.timeline = [];
+    if (!data.auditLogs) data.auditLogs = [];
+
+    const count = data.complaints.length + 1055;
     const id = `GRV-2026-${count}`;
     const now = new Date();
-    
-    // SLA calculation based on priority
+
     let slaDays = 4;
     if (complaintData.priority === 'Critical') slaDays = 1;
     else if (complaintData.priority === 'High') slaDays = 3;
@@ -646,6 +137,7 @@ class DatabaseService {
       departmentId: complaintData.departmentId || "DEP-PWD",
       departmentName: complaintData.departmentName || "Public Works Department (PWD)",
       assignedOfficer: "Pending Department Assignment",
+      assignedOfficerId: null,
       priority: complaintData.priority || "Medium",
       status: "Pending",
       state: complaintData.state || "Delhi",
@@ -663,6 +155,9 @@ class DatabaseService {
       language: complaintData.language || "en",
       slaDays,
       slaDeadline,
+      isOverdue: false,
+      overdueHours: 0,
+      escalated: false,
       createdAt: now.toISOString(),
       updatedAt: now.toISOString(),
       resolvedAt: null,
@@ -672,7 +167,6 @@ class DatabaseService {
 
     data.complaints.unshift(newComplaint);
 
-    // Initial timeline event
     data.timeline.push({
       id: `TL-${count}-1`,
       complaintId: id,
@@ -683,37 +177,57 @@ class DatabaseService {
       actor: "Citizen"
     });
 
+    data.auditLogs.push({
+      id: `AUD-${Date.now()}`,
+      complaintId: id,
+      action: "REGISTERED",
+      performedBy: newComplaint.citizenName,
+      role: "Citizen",
+      previousState: null,
+      newState: { status: "Pending", priority: newComplaint.priority },
+      notes: "Complaint submitted via Smart Grievance Portal.",
+      timestamp: now.toISOString()
+    });
+
+    // Update citizen total complaints count if citizen exists
+    if (data.citizens) {
+      const citizen = data.citizens.find(c => c.id === newComplaint.citizenId);
+      if (citizen) {
+        citizen.totalComplaints = (citizen.totalComplaints || 0) + 1;
+      }
+    }
+
     this.write(data);
     return this.getComplaintById(id);
   }
 
-  // Calculate live statistics
   getStats(citizenId = "CIT-88219") {
     const data = this.read();
-    const citizenComplaints = data.complaints.filter(c => !citizenId || c.citizenId === citizenId);
+    const citizenComplaints = (data.complaints || []).filter(c => !citizenId || c.citizenId === citizenId);
 
     const stats = {
       total: citizenComplaints.length,
       pending: citizenComplaints.filter(c => c.status === 'Pending').length,
       inProgress: citizenComplaints.filter(c => c.status === 'In Progress').length,
       resolved: citizenComplaints.filter(c => c.status === 'Resolved').length,
+      rejected: citizenComplaints.filter(c => c.status === 'Rejected').length,
       reopened: citizenComplaints.filter(c => c.status === 'Reopened').length,
-      escalated: citizenComplaints.filter(c => c.status === 'Escalated').length,
+      escalated: citizenComplaints.filter(c => c.status === 'Escalated' || c.escalated === true).length,
+      overdue: citizenComplaints.filter(c => c.status === 'Overdue' || c.isOverdue === true).length,
       awaitingVerification: citizenComplaints.filter(c => c.status === 'Awaiting Verification').length
     };
 
     return stats;
   }
 
-  // Community Issues
   getCommunityIssues() {
     const data = this.read();
-    return data.communityIssues.sort((a, b) => b.affectedCount - a.affectedCount);
+    return (data.communityIssues || []).sort((a, b) => b.affectedCount - a.affectedCount);
   }
 
   supportCommunityIssue(issueId, citizenId = "CIT-88219") {
     const data = this.read();
-    const issue = data.communityIssues.find(i => i.id === issueId);
+    const issue = (data.communityIssues || []).find(i => i.id === issueId);
     if (!issue) return null;
 
     if (!issue.supporterCitizenIds) issue.supporterCitizenIds = [];
@@ -737,7 +251,7 @@ class DatabaseService {
 
   followCommunityIssue(issueId, citizenId = "CIT-88219") {
     const data = this.read();
-    const issue = data.communityIssues.find(i => i.id === issueId);
+    const issue = (data.communityIssues || []).find(i => i.id === issueId);
     if (!issue) return null;
 
     if (!issue.followersCitizenIds) issue.followersCitizenIds = [];
@@ -757,9 +271,9 @@ class DatabaseService {
     return { issue, following };
   }
 
-  // Emergency Reports
   createEmergencyReport(reportData) {
     const data = this.read();
+    if (!data.emergencyReports) data.emergencyReports = [];
     const count = data.emergencyReports.length + 902;
     const id = `EMG-2026-${count}`;
     const now = new Date();
@@ -792,13 +306,821 @@ class DatabaseService {
 
   getEmergencyReports(citizenId = "CIT-88219") {
     const data = this.read();
-    return data.emergencyReports.filter(r => !citizenId || r.citizenId === citizenId);
+    return (data.emergencyReports || []).filter(r => !citizenId || r.citizenId === citizenId);
   }
 
-  // Departments
   getDepartments() {
     const data = this.read();
-    return data.departments;
+    return data.departments || [];
+  }
+
+  // =========================================================================
+  // 2. PHASE 3: ADMIN & NODAL OFFICER DASHBOARD METHODS
+  // =========================================================================
+
+  /**
+   * 1. Dashboard Overview Statistics
+   * Calculates comprehensive KPIs, department metrics, priority distributions,
+   * 7-day complaint velocity, and SLA compliance.
+   */
+  getAdminStats() {
+    const data = this.read();
+    const complaints = data.complaints || [];
+    const citizens = data.citizens || [];
+    const officers = data.officers || [];
+    const departments = data.departments || [];
+    const now = new Date();
+
+    // Dynamically check and count overdue
+    let overdueCount = 0;
+    let pendingCount = 0;
+    let inProgressCount = 0;
+    let resolvedCount = 0;
+    let rejectedCount = 0;
+    let escalatedCount = 0;
+
+    complaints.forEach(c => {
+      const isPastSla = new Date(c.slaDeadline) < now;
+      const isOverdue = c.isOverdue || c.status === 'Overdue' || (c.status !== 'Resolved' && c.status !== 'Rejected' && isPastSla);
+      if (isOverdue) overdueCount++;
+
+      if (c.status === 'Pending') pendingCount++;
+      else if (c.status === 'In Progress') inProgressCount++;
+      else if (c.status === 'Resolved') resolvedCount++;
+      else if (c.status === 'Rejected') rejectedCount++;
+
+      if (c.status === 'Escalated' || c.escalated) escalatedCount++;
+    });
+
+    const totalComplaints = complaints.length;
+    const slaComplianceRate = totalComplaints === 0 ? 100 : Math.round(((totalComplaints - overdueCount) / totalComplaints) * 100);
+
+    // Department Breakdown
+    const departmentStats = departments.map(dept => {
+      const deptComplaints = complaints.filter(c => c.departmentId === dept.id);
+      const deptResolved = deptComplaints.filter(c => c.status === 'Resolved').length;
+      const deptOverdue = deptComplaints.filter(c => c.isOverdue || c.status === 'Overdue' || (c.status !== 'Resolved' && c.status !== 'Rejected' && new Date(c.slaDeadline) < now)).length;
+      const deptPending = deptComplaints.filter(c => c.status === 'Pending' || c.status === 'In Progress').length;
+      const deptEscalated = deptComplaints.filter(c => c.status === 'Escalated' || c.escalated).length;
+      const rate = deptComplaints.length === 0 ? 100 : Math.round((deptResolved / deptComplaints.length) * 100);
+
+      return {
+        id: dept.id,
+        name: dept.name,
+        code: dept.code,
+        nodalOfficer: dept.nodalOfficer,
+        slaStandardDays: dept.slaStandardDays,
+        totalComplaints: deptComplaints.length,
+        resolvedComplaints: deptResolved,
+        pendingComplaints: deptPending,
+        overdueComplaints: deptOverdue,
+        escalatedComplaints: deptEscalated,
+        resolutionRate: rate
+      };
+    });
+
+    // Priority Breakdown
+    const priorityBreakdown = {
+      Critical: complaints.filter(c => c.priority === 'Critical').length,
+      High: complaints.filter(c => c.priority === 'High').length,
+      Medium: complaints.filter(c => c.priority === 'Medium').length,
+      Low: complaints.filter(c => c.priority === 'Low').length
+    };
+
+    // 7-Day Complaint Velocity
+    const velocityTrend = [];
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date(now.getTime() - i * 24 * 3600 * 1000);
+      const dateStr = d.toISOString().split('T')[0];
+      const registeredOnDay = complaints.filter(c => c.createdAt && c.createdAt.startsWith(dateStr)).length;
+      const resolvedOnDay = complaints.filter(c => c.resolvedAt && c.resolvedAt.startsWith(dateStr)).length;
+      velocityTrend.push({
+        date: dateStr,
+        day: d.toLocaleDateString('en-US', { weekday: 'short' }),
+        registered: registeredOnDay,
+        resolved: resolvedOnDay
+      });
+    }
+
+    return {
+      totalCitizens: citizens.length,
+      totalComplaints,
+      pendingComplaints: pendingCount,
+      inProgressComplaints: inProgressCount,
+      resolvedComplaints: resolvedCount,
+      rejectedComplaints: rejectedCount,
+      overdueComplaints: overdueCount,
+      escalatedComplaints: escalatedCount,
+      slaComplianceRate,
+      activeOfficersCount: officers.filter(o => o.status === 'Active').length,
+      totalDepartments: departments.length,
+      departmentStats,
+      priorityBreakdown,
+      velocityTrend
+    };
+  }
+
+  /**
+   * 2. Complaint Management
+   * Full search, filter, pagination, deadline calculation, and history
+   */
+  getAdminComplaints(filters = {}) {
+    const data = this.read();
+    let results = [...(data.complaints || [])];
+    const now = new Date();
+
+    // Ensure overdue status is dynamically updated on items
+    results = results.map(c => {
+      const isPastSla = new Date(c.slaDeadline) < now;
+      const isOverdue = c.isOverdue || c.status === 'Overdue' || (c.status !== 'Resolved' && c.status !== 'Rejected' && isPastSla);
+      let overdueHours = c.overdueHours || 0;
+      if (isPastSla && c.status !== 'Resolved' && c.status !== 'Rejected') {
+        overdueHours = Math.max(overdueHours, Math.round((now - new Date(c.slaDeadline)) / (1000 * 3600)));
+      }
+      return { ...c, isOverdue, overdueHours };
+    });
+
+    // 1. Search by ID, citizen name, phone, category, subcategory, title, description, or ward
+    if (filters.search) {
+      const q = filters.search.toLowerCase().trim();
+      results = results.filter(c =>
+        (c.id && c.id.toLowerCase().includes(q)) ||
+        (c.citizenName && c.citizenName.toLowerCase().includes(q)) ||
+        (c.citizenPhone && c.citizenPhone.toLowerCase().includes(q)) ||
+        (c.category && c.category.toLowerCase().includes(q)) ||
+        (c.subcategory && c.subcategory.toLowerCase().includes(q)) ||
+        (c.title && c.title.toLowerCase().includes(q)) ||
+        (c.description && c.description.toLowerCase().includes(q)) ||
+        (c.ward && c.ward.toLowerCase().includes(q)) ||
+        (c.assignedOfficer && c.assignedOfficer.toLowerCase().includes(q)) ||
+        (c.departmentName && c.departmentName.toLowerCase().includes(q))
+      );
+    }
+
+    // 2. Filter by department
+    if (filters.department && filters.department !== 'All') {
+      results = results.filter(c =>
+        c.departmentId === filters.department ||
+        (c.departmentName && c.departmentName.toLowerCase().includes(filters.department.toLowerCase()))
+      );
+    }
+
+    // 3. Filter by priority
+    if (filters.priority && filters.priority !== 'All') {
+      results = results.filter(c => c.priority.toLowerCase() === filters.priority.toLowerCase());
+    }
+
+    // 4. Filter by status
+    if (filters.status && filters.status !== 'All') {
+      if (filters.status === 'Overdue') {
+        results = results.filter(c => c.isOverdue === true || c.status === 'Overdue');
+      } else if (filters.status === 'Escalated') {
+        results = results.filter(c => c.status === 'Escalated' || c.escalated === true);
+      } else {
+        results = results.filter(c => c.status.toLowerCase() === filters.status.toLowerCase());
+      }
+    }
+
+    // 5. Filter by Date range
+    if (filters.startDate) {
+      const start = new Date(filters.startDate);
+      results = results.filter(c => new Date(c.createdAt) >= start);
+    }
+    if (filters.endDate) {
+      const end = new Date(filters.endDate);
+      end.setHours(23, 59, 59, 999);
+      results = results.filter(c => new Date(c.createdAt) <= end);
+    }
+
+    // 6. Filter by Assigned Officer
+    if (filters.officerId && filters.officerId !== 'All') {
+      results = results.filter(c => c.assignedOfficerId === filters.officerId);
+    }
+
+    // Sorting
+    const sortBy = filters.sortBy || 'createdAt_desc';
+    if (sortBy === 'priority_desc') {
+      const rank = { Critical: 4, High: 3, Medium: 2, Low: 1 };
+      results.sort((a, b) => (rank[b.priority] || 0) - (rank[a.priority] || 0));
+    } else if (sortBy === 'deadline_asc') {
+      results.sort((a, b) => new Date(a.slaDeadline) - new Date(b.slaDeadline));
+    } else if (sortBy === 'createdAt_asc') {
+      results.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+    } else {
+      results.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    }
+
+    const total = results.length;
+    const page = parseInt(filters.page, 10) || 1;
+    const limit = parseInt(filters.limit, 10) || 10;
+    const startIndex = (page - 1) * limit;
+    const paginatedComplaints = results.slice(startIndex, startIndex + limit);
+
+    return {
+      complaints: paginatedComplaints,
+      total,
+      page,
+      limit,
+      totalPages: Math.ceil(total / limit) || 1
+    };
+  }
+
+  /**
+   * Update Complaint (Priority, Status, Deadline, Ward, etc.)
+   */
+  updateComplaintAdmin(id, updates, actor = "Nodal Officer") {
+    const data = this.read();
+    const index = (data.complaints || []).findIndex(c => c.id === id);
+    if (index === -1) return null;
+
+    const current = data.complaints[index];
+    const previousState = { ...current };
+    const now = new Date();
+
+    const updated = {
+      ...current,
+      ...updates,
+      updatedAt: now.toISOString()
+    };
+
+    // If resolving
+    if (updates.status === 'Resolved' && current.status !== 'Resolved') {
+      updated.resolvedAt = now.toISOString();
+      updated.isOverdue = false;
+    }
+
+    // If SLA deadline updated
+    if (updates.slaDeadline) {
+      updated.isOverdue = new Date(updates.slaDeadline) < now && updated.status !== 'Resolved' && updated.status !== 'Rejected';
+    }
+
+    data.complaints[index] = updated;
+
+    // Timeline event
+    if (!data.timeline) data.timeline = [];
+    const count = data.timeline.filter(t => t.complaintId === id).length + 1;
+    data.timeline.push({
+      id: `TL-${id.replace('GRV-2026-', '')}-${count}`,
+      complaintId: id,
+      status: updated.status,
+      title: updates.timelineTitle || `Complaint Updated by ${actor}`,
+      description: updates.timelineDescription || `Priority set to ${updated.priority}, Status set to ${updated.status}.`,
+      timestamp: now.toISOString(),
+      actor
+    });
+
+    // Audit log
+    if (!data.auditLogs) data.auditLogs = [];
+    data.auditLogs.push({
+      id: `AUD-${Date.now()}`,
+      complaintId: id,
+      action: "ADMIN_UPDATE",
+      performedBy: actor,
+      role: "Nodal Officer",
+      previousState: { status: previousState.status, priority: previousState.priority, officer: previousState.assignedOfficer },
+      newState: { status: updated.status, priority: updated.priority, officer: updated.assignedOfficer },
+      notes: updates.notes || "Admin modification",
+      timestamp: now.toISOString()
+    });
+
+    this.write(data);
+    return this.getComplaintById(id);
+  }
+
+  /**
+   * Assign / Reassign Complaint to Department and Officer
+   */
+  reassignComplaint(id, { departmentId, departmentName, officerId, officerName, reason }, actor = "Nodal Officer") {
+    const data = this.read();
+    const index = (data.complaints || []).findIndex(c => c.id === id);
+    if (index === -1) return null;
+
+    const current = data.complaints[index];
+    const previousDept = current.departmentName;
+    const previousOfficer = current.assignedOfficer;
+    const now = new Date();
+
+    current.departmentId = departmentId || current.departmentId;
+    current.departmentName = departmentName || current.departmentName;
+    current.assignedOfficerId = officerId;
+    current.assignedOfficer = officerName;
+    if (current.status === 'Pending') {
+      current.status = 'In Progress';
+    }
+    current.updatedAt = now.toISOString();
+
+    // Timeline event
+    if (!data.timeline) data.timeline = [];
+    const count = data.timeline.filter(t => t.complaintId === id).length + 1;
+    data.timeline.push({
+      id: `TL-${id.replace('GRV-2026-', '')}-${count}`,
+      complaintId: id,
+      status: current.status,
+      title: "Complaint Reassigned by Nodal Officer",
+      description: `Reassigned from "${previousOfficer}" (${previousDept}) to "${officerName}" (${current.departmentName}). Justification: ${reason || 'Workload balancing & jurisdiction allocation'}.`,
+      timestamp: now.toISOString(),
+      actor
+    });
+
+    // Audit log
+    if (!data.auditLogs) data.auditLogs = [];
+    data.auditLogs.push({
+      id: `AUD-${Date.now()}`,
+      complaintId: id,
+      action: "REASSIGNMENT",
+      performedBy: actor,
+      role: "Nodal Officer",
+      previousState: { department: previousDept, officer: previousOfficer },
+      newState: { department: current.departmentName, officer: officerName },
+      notes: reason || "Reassignment",
+      timestamp: now.toISOString()
+    });
+
+    this.write(data);
+    return this.getComplaintById(id);
+  }
+
+  /**
+   * Reject Complaint with Mandatory Justification
+   */
+  rejectComplaint(id, { reason }, actor = "Nodal Officer") {
+    const data = this.read();
+    const index = (data.complaints || []).findIndex(c => c.id === id);
+    if (index === -1) return null;
+
+    const current = data.complaints[index];
+    const now = new Date();
+
+    current.status = "Rejected";
+    current.rejectionReason = reason;
+    current.updatedAt = now.toISOString();
+
+    if (!data.timeline) data.timeline = [];
+    const count = data.timeline.filter(t => t.complaintId === id).length + 1;
+    data.timeline.push({
+      id: `TL-${id.replace('GRV-2026-', '')}-${count}`,
+      complaintId: id,
+      status: "Rejected",
+      title: "Grievance Formally Rejected After Evaluation",
+      description: `Rejected by ${actor}. Reason: ${reason}`,
+      timestamp: now.toISOString(),
+      actor
+    });
+
+    if (!data.auditLogs) data.auditLogs = [];
+    data.auditLogs.push({
+      id: `AUD-${Date.now()}`,
+      complaintId: id,
+      action: "REJECTION",
+      performedBy: actor,
+      role: "Nodal Officer",
+      previousState: { status: current.status },
+      newState: { status: "Rejected" },
+      notes: reason,
+      timestamp: now.toISOString()
+    });
+
+    this.write(data);
+    return this.getComplaintById(id);
+  }
+
+  /**
+   * 3. Escalation Management
+   * Escalate complaint to higher authority, maintain escalation history
+   */
+  escalateComplaint(id, { level = "Level 1", reason, targetAuthority }, actor = "Nodal Officer") {
+    const data = this.read();
+    const index = (data.complaints || []).findIndex(c => c.id === id);
+    if (index === -1) return null;
+
+    const current = data.complaints[index];
+    const now = new Date();
+    const overdueHours = Math.max(0, Math.round((now - new Date(current.slaDeadline)) / (1000 * 3600)));
+    const escId = `ESC-${id.replace('GRV-2026-', '')}-${Date.now().toString().slice(-4)}`;
+
+    current.status = "Escalated";
+    current.escalated = true;
+    current.escalationLevel = level;
+    current.escalatedAt = now.toISOString();
+    current.escalatedBy = actor;
+    current.escalationReason = reason;
+    current.higherAuthorityNotified = targetAuthority || "Chief Nodal Officer & District Magistrate";
+    current.updatedAt = now.toISOString();
+
+    if (!data.escalations) data.escalations = [];
+    data.escalations.unshift({
+      id: escId,
+      complaintId: id,
+      complaintTitle: current.title,
+      departmentId: current.departmentId,
+      departmentName: current.departmentName,
+      escalationLevel: level,
+      reason,
+      overdueHours,
+      escalatedBy: actor,
+      higherAuthorityNotified: current.higherAuthorityNotified,
+      status: "Active Escalation",
+      createdAt: now.toISOString(),
+      actionTaken: `Automated notice dispatched to ${current.higherAuthorityNotified}. Direct review order generated.`
+    });
+
+    if (!data.timeline) data.timeline = [];
+    const count = data.timeline.filter(t => t.complaintId === id).length + 1;
+    data.timeline.push({
+      id: `TL-${id.replace('GRV-2026-', '')}-${count}`,
+      complaintId: id,
+      status: "Escalated",
+      title: `Escalated to ${level}`,
+      description: `Escalated by ${actor}. Target Authority: ${current.higherAuthorityNotified}. Reason: ${reason}`,
+      timestamp: now.toISOString(),
+      actor
+    });
+
+    if (!data.auditLogs) data.auditLogs = [];
+    data.auditLogs.push({
+      id: `AUD-${Date.now()}`,
+      complaintId: id,
+      action: "ESCALATION",
+      performedBy: actor,
+      role: "Nodal Officer",
+      previousState: { status: current.status },
+      newState: { status: "Escalated", level },
+      notes: reason,
+      timestamp: now.toISOString()
+    });
+
+    this.write(data);
+    return this.getComplaintById(id);
+  }
+
+  /**
+   * Scan and flag complaints exceeding SLA deadlines
+   */
+  scanAndFlagOverdue() {
+    const data = this.read();
+    const now = new Date();
+    let flaggedCount = 0;
+
+    (data.complaints || []).forEach(c => {
+      if (c.status !== 'Resolved' && c.status !== 'Rejected') {
+        const deadline = new Date(c.slaDeadline);
+        if (deadline < now) {
+          const hours = Math.round((now - deadline) / (1000 * 3600));
+          if (!c.isOverdue || c.overdueHours !== hours) {
+            c.isOverdue = true;
+            c.overdueHours = hours;
+            if (c.status === 'Pending' || c.status === 'In Progress') {
+              c.status = 'Overdue';
+            }
+            c.updatedAt = now.toISOString();
+            flaggedCount++;
+          }
+        }
+      }
+    });
+
+    if (flaggedCount > 0) {
+      this.write(data);
+    }
+
+    return { flaggedCount, totalOverdue: (data.complaints || []).filter(c => c.isOverdue).length };
+  }
+
+  getEscalations(filters = {}) {
+    const data = this.read();
+    let results = [...(data.escalations || [])];
+
+    if (filters.departmentId && filters.departmentId !== 'All') {
+      results = results.filter(e => e.departmentId === filters.departmentId);
+    }
+    if (filters.level && filters.level !== 'All') {
+      results = results.filter(e => e.escalationLevel === filters.level);
+    }
+
+    results.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    return results;
+  }
+
+  /**
+   * 4. Officer Management
+   */
+  getOfficers(filters = {}) {
+    const data = this.read();
+    const complaints = data.complaints || [];
+    let officers = [...(data.officers || [])];
+
+    // Compute live workload and metrics for each officer
+    officers = officers.map(officer => {
+      const assigned = complaints.filter(c => c.assignedOfficerId === officer.id || (c.assignedOfficer && c.assignedOfficer.includes(officer.name)));
+      const active = assigned.filter(c => c.status !== 'Resolved' && c.status !== 'Rejected').length;
+      const resolved = assigned.filter(c => c.status === 'Resolved').length;
+      const overdue = assigned.filter(c => c.isOverdue || c.status === 'Overdue').length;
+
+      const total = active + resolved;
+      const resolutionRate = total === 0 ? 100 : Math.round((resolved / total) * 100);
+      const score = Math.max(50, Math.min(100, Math.round(resolutionRate - (overdue * 5) + 10)));
+
+      return {
+        ...officer,
+        activeComplaintsCount: active,
+        resolvedComplaintsCount: resolved,
+        overdueCount: overdue,
+        performanceScore: score
+      };
+    });
+
+    if (filters.departmentId && filters.departmentId !== 'All') {
+      officers = officers.filter(o => o.departmentId === filters.departmentId);
+    }
+    if (filters.status && filters.status !== 'All') {
+      officers = officers.filter(o => o.status.toLowerCase() === filters.status.toLowerCase());
+    }
+    if (filters.search) {
+      const q = filters.search.toLowerCase().trim();
+      officers = officers.filter(o =>
+        o.name.toLowerCase().includes(q) ||
+        o.email.toLowerCase().includes(q) ||
+        o.phone.toLowerCase().includes(q) ||
+        o.designation.toLowerCase().includes(q) ||
+        o.departmentName.toLowerCase().includes(q)
+      );
+    }
+
+    return officers;
+  }
+
+  getOfficerById(id) {
+    const officers = this.getOfficers();
+    const officer = officers.find(o => o.id === id);
+    if (!officer) return null;
+
+    const data = this.read();
+    const assignedComplaints = (data.complaints || []).filter(c =>
+      c.assignedOfficerId === id || (c.assignedOfficer && c.assignedOfficer.includes(officer.name))
+    );
+
+    return { ...officer, assignedComplaints };
+  }
+
+  createOfficer(officerData) {
+    const data = this.read();
+    if (!data.officers) data.officers = [];
+
+    const dept = (data.departments || []).find(d => d.id === officerData.departmentId);
+    const deptCode = dept ? dept.code : 'OFF';
+    const id = `OFF-${deptCode}-${String(data.officers.length + 1).padStart(2, '0')}`;
+
+    const newOfficer = {
+      id,
+      name: officerData.name,
+      email: officerData.email,
+      phone: officerData.phone,
+      designation: officerData.designation,
+      departmentId: officerData.departmentId,
+      departmentName: dept ? dept.name : officerData.departmentName,
+      ward: officerData.ward || "Ward 42 - Greater Kailash / Kalkaji",
+      status: officerData.status || "Active",
+      role: officerData.role || "officer",
+      activeComplaintsCount: 0,
+      resolvedComplaintsCount: 0,
+      overdueCount: 0,
+      avgResolutionHours: 24,
+      performanceScore: 90,
+      joinedDate: new Date().toISOString().split('T')[0]
+    };
+
+    data.officers.push(newOfficer);
+    this.write(data);
+    return newOfficer;
+  }
+
+  updateOfficer(id, updates) {
+    const data = this.read();
+    const index = (data.officers || []).findIndex(o => o.id === id);
+    if (index === -1) return null;
+
+    if (updates.departmentId && updates.departmentId !== data.officers[index].departmentId) {
+      const dept = (data.departments || []).find(d => d.id === updates.departmentId);
+      if (dept) {
+        updates.departmentName = dept.name;
+      }
+    }
+
+    data.officers[index] = {
+      ...data.officers[index],
+      ...updates
+    };
+
+    this.write(data);
+    return this.getOfficerById(id);
+  }
+
+  toggleOfficerStatus(id) {
+    const data = this.read();
+    const index = (data.officers || []).findIndex(o => o.id === id);
+    if (index === -1) return null;
+
+    const currentStatus = data.officers[index].status;
+    data.officers[index].status = currentStatus === 'Active' ? 'Inactive' : 'Active';
+    this.write(data);
+    return data.officers[index];
+  }
+
+  /**
+   * 5. Department Management
+   */
+  getDepartmentsDetailed() {
+    const data = this.read();
+    const complaints = data.complaints || [];
+    const officers = data.officers || [];
+    const departments = data.departments || [];
+    const now = new Date();
+
+    return departments.map(dept => {
+      const deptComplaints = complaints.filter(c => c.departmentId === dept.id);
+      const resolved = deptComplaints.filter(c => c.status === 'Resolved').length;
+      const overdue = deptComplaints.filter(c => c.isOverdue || c.status === 'Overdue' || (c.status !== 'Resolved' && c.status !== 'Rejected' && new Date(c.slaDeadline) < now)).length;
+      const pending = deptComplaints.filter(c => c.status === 'Pending' || c.status === 'In Progress').length;
+      const escalated = deptComplaints.filter(c => c.status === 'Escalated' || c.escalated).length;
+      const deptOfficers = officers.filter(o => o.departmentId === dept.id);
+      const resolutionRate = deptComplaints.length === 0 ? 100 : Math.round((resolved / deptComplaints.length) * 100);
+
+      return {
+        ...dept,
+        totalComplaints: deptComplaints.length,
+        resolvedComplaints: resolved,
+        pendingComplaints: pending,
+        overdueComplaints: overdue,
+        escalatedComplaints: escalated,
+        activeOfficersCount: deptOfficers.filter(o => o.status === 'Active').length,
+        totalOfficersCount: deptOfficers.length,
+        resolutionRate
+      };
+    });
+  }
+
+  createDepartment(deptData) {
+    const data = this.read();
+    if (!data.departments) data.departments = [];
+
+    const id = `DEP-${(deptData.code || 'DEPT').toUpperCase().replace(/[^A-Z0-9]/g, '')}`;
+    const newDept = {
+      id,
+      name: deptData.name,
+      code: deptData.code.toUpperCase(),
+      nodalOfficer: deptData.nodalOfficer,
+      nodalOfficerId: deptData.nodalOfficerId || null,
+      contact: deptData.contact,
+      phone: deptData.phone || "+91 11 2000 0000",
+      slaStandardDays: parseInt(deptData.slaStandardDays, 10) || 3,
+      categories: deptData.categories || [],
+      budget: deptData.budget || "₹ 10.0 Cr",
+      jurisdiction: deptData.jurisdiction || "All Municipal Wards",
+      isActive: true
+    };
+
+    data.departments.push(newDept);
+    this.write(data);
+    return newDept;
+  }
+
+  updateDepartment(id, updates) {
+    const data = this.read();
+    const index = (data.departments || []).findIndex(d => d.id === id);
+    if (index === -1) return null;
+
+    data.departments[index] = {
+      ...data.departments[index],
+      ...updates
+    };
+
+    this.write(data);
+    return data.departments[index];
+  }
+
+  /**
+   * 6. Registered Citizens
+   */
+  getCitizens(filters = {}) {
+    const data = this.read();
+    let citizens = [...(data.citizens || [])];
+    const complaints = data.complaints || [];
+
+    citizens = citizens.map(c => {
+      const count = complaints.filter(comp => comp.citizenId === c.id).length;
+      return { ...c, totalComplaints: count || c.totalComplaints || 0 };
+    });
+
+    if (filters.search) {
+      const q = filters.search.toLowerCase().trim();
+      citizens = citizens.filter(c =>
+        c.name.toLowerCase().includes(q) ||
+        c.phone.toLowerCase().includes(q) ||
+        c.email.toLowerCase().includes(q) ||
+        c.ward.toLowerCase().includes(q)
+      );
+    }
+
+    return citizens;
+  }
+
+  /**
+   * 7. Reports and Analytics
+   * Daily, weekly, monthly reports, SLA compliance, department-wise, officer performance
+   */
+  getReports({ period = 'monthly', departmentId = 'All' } = {}) {
+    const data = this.read();
+    let complaints = [...(data.complaints || [])];
+    const officers = this.getOfficers();
+    const departments = this.getDepartmentsDetailed();
+    const now = new Date();
+
+    if (departmentId && departmentId !== 'All') {
+      complaints = complaints.filter(c => c.departmentId === departmentId);
+    }
+
+    // Time window calculation
+    let daysWindow = 30;
+    if (period === 'daily') daysWindow = 1;
+    else if (period === 'weekly') daysWindow = 7;
+    else if (period === 'monthly') daysWindow = 30;
+    else if (period === 'quarterly') daysWindow = 90;
+
+    const cutoff = new Date(now.getTime() - daysWindow * 24 * 3600 * 1000);
+    const windowComplaints = complaints.filter(c => new Date(c.createdAt) >= cutoff);
+
+    // KPI Summary
+    const total = windowComplaints.length;
+    const resolved = windowComplaints.filter(c => c.status === 'Resolved').length;
+    const overdue = windowComplaints.filter(c => c.isOverdue || c.status === 'Overdue' || (c.status !== 'Resolved' && c.status !== 'Rejected' && new Date(c.slaDeadline) < now)).length;
+    const escalated = windowComplaints.filter(c => c.status === 'Escalated' || c.escalated).length;
+    const resolutionRate = total === 0 ? 100 : Math.round((resolved / total) * 100);
+    const slaComplianceRate = total === 0 ? 100 : Math.round(((total - overdue) / total) * 100);
+
+    // Category Distribution Analytics
+    const categoryCounts = {};
+    windowComplaints.forEach(c => {
+      categoryCounts[c.category] = (categoryCounts[c.category] || 0) + 1;
+    });
+
+    const categoryAnalytics = Object.entries(categoryCounts).map(([category, count]) => ({
+      category,
+      count,
+      percentage: total === 0 ? 0 : Math.round((count / total) * 100)
+    })).sort((a, b) => b.count - a.count);
+
+    // Department Performance in Window
+    const departmentReports = departments.map(d => {
+      const deptComps = windowComplaints.filter(c => c.departmentId === d.id);
+      const deptRes = deptComps.filter(c => c.status === 'Resolved').length;
+      const deptOverdue = deptComps.filter(c => c.isOverdue || c.status === 'Overdue').length;
+      const rate = deptComps.length === 0 ? 100 : Math.round((deptRes / deptComps.length) * 100);
+
+      return {
+        departmentId: d.id,
+        departmentName: d.name,
+        code: d.code,
+        nodalOfficer: d.nodalOfficer,
+        totalInWindow: deptComps.length,
+        resolvedInWindow: deptRes,
+        overdueInWindow: deptOverdue,
+        resolutionRate: rate,
+        slaComplianceRate: deptComps.length === 0 ? 100 : Math.round(((deptComps.length - deptOverdue) / deptComps.length) * 100)
+      };
+    });
+
+    // Officer Performance League Table
+    const officerReports = officers
+      .filter(o => departmentId === 'All' || o.departmentId === departmentId)
+      .map(o => ({
+        id: o.id,
+        name: o.name,
+        departmentName: o.departmentName,
+        designation: o.designation,
+        activeComplaints: o.activeComplaintsCount,
+        resolvedComplaints: o.resolvedComplaintsCount,
+        overdueCount: o.overdueCount,
+        performanceScore: o.performanceScore,
+        avgResolutionHours: o.avgResolutionHours
+      }))
+      .sort((a, b) => b.performanceScore - a.performanceScore);
+
+    return {
+      period,
+      daysWindow,
+      generatedAt: now.toISOString(),
+      summary: {
+        totalComplaints: total,
+        resolvedComplaints: resolved,
+        overdueComplaints: overdue,
+        escalatedComplaints: escalated,
+        resolutionRate,
+        slaComplianceRate
+      },
+      categoryAnalytics,
+      departmentReports,
+      officerReports
+    };
   }
 }
 

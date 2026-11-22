@@ -5,78 +5,408 @@
       "name": "Public Works Department (PWD)",
       "code": "PWD",
       "nodalOfficer": "Er. Rameshwar Meena, Chief Engineer (Civic Infra)",
+      "nodalOfficerId": "OFF-PWD-01",
       "contact": "pwd-nodal@delhi.gov.in",
+      "phone": "+91 11 2349 8100",
       "slaStandardDays": 7,
       "categories": [
         "Roads & Infrastructure",
         "Street Lighting",
-        "Bridges & Flyovers"
-      ]
+        "Bridges & Flyovers",
+        "Drainage & Culverts"
+      ],
+      "budget": "₹ 42.5 Cr",
+      "jurisdiction": "South & South-East Zones",
+      "isActive": true
     },
     {
       "id": "DEP-DJB",
       "name": "Delhi Jal Board (Water & Sewage)",
       "code": "DJB",
       "nodalOfficer": "Smt. Vandana Saxena, Executive Engineer (Water Supply)",
+      "nodalOfficerId": "OFF-DJB-01",
       "contact": "djb-grievance@delhi.gov.in",
+      "phone": "+91 11 2351 9000",
       "slaStandardDays": 3,
       "categories": [
         "Water Supply & Drainage",
         "Sewage Overflow",
-        "Pipeline Contamination"
-      ]
+        "Pipeline Contamination",
+        "Low Water Pressure"
+      ],
+      "budget": "₹ 68.2 Cr",
+      "jurisdiction": "All Municipal Wards",
+      "isActive": true
     },
     {
       "id": "DEP-MCD-SWM",
       "name": "Municipal Solid Waste & Sanitation",
       "code": "MCD-SWM",
       "nodalOfficer": "Dr. K. S. Tyagi, Deputy Municipal Commissioner",
+      "nodalOfficerId": "OFF-MCD-01",
       "contact": "sanitation-cell@mcd.gov.in",
+      "phone": "+91 11 2322 7100",
       "slaStandardDays": 2,
       "categories": [
         "Sanitation & Waste",
         "Garbage Dumps",
-        "Dead Animal Removal"
-      ]
+        "Dead Animal Removal",
+        "Street Sweeping"
+      ],
+      "budget": "₹ 35.0 Cr",
+      "jurisdiction": "South Delhi Municipal Corporation",
+      "isActive": true
     },
     {
       "id": "DEP-POWER",
       "name": "State Electricity Distribution Board",
       "code": "SEDB",
       "nodalOfficer": "Er. Alok Srivastava, Superintendent Engineer",
+      "nodalOfficerId": "OFF-POWER-01",
       "contact": "power-helpline@bsesdelhi.com",
+      "phone": "+91 11 3999 9707",
       "slaStandardDays": 1,
       "categories": [
         "Electricity & Power",
         "Transformer Hazard",
-        "High Tension Wire"
-      ]
+        "High Tension Wire",
+        "Power Outage"
+      ],
+      "budget": "₹ 55.4 Cr",
+      "jurisdiction": "South Circle Grid",
+      "isActive": true
     },
     {
       "id": "DEP-TRAFFIC",
       "name": "Urban Traffic & Civic Mobility Authority",
       "code": "UTCMA",
       "nodalOfficer": "ACP Dilbag Singh, Traffic Enforcement",
+      "nodalOfficerId": "OFF-TRAFFIC-01",
       "contact": "traffic-control@delhipolice.gov.in",
+      "phone": "+91 11 2584 4444",
       "slaStandardDays": 4,
       "categories": [
         "Traffic & Encroachment",
         "Illegal Parking",
-        "Traffic Signal Failure"
-      ]
+        "Traffic Signal Failure",
+        "Speed Breakers"
+      ],
+      "budget": "₹ 18.0 Cr",
+      "jurisdiction": "Traffic District South",
+      "isActive": true
     },
     {
       "id": "DEP-HEALTH",
       "name": "Public Health & Vector Control Dept",
       "code": "PHVCD",
       "nodalOfficer": "Dr. Pratibha Roy, Chief Health Officer",
+      "nodalOfficerId": "OFF-HEALTH-01",
       "contact": "health-alert@delhi.gov.in",
+      "phone": "+91 11 2230 1000",
       "slaStandardDays": 3,
       "categories": [
         "Public Health & Safety",
         "Dengue/Mosquito Breeding",
-        "Hospital Waste"
-      ]
+        "Hospital Waste",
+        "Food Adulteration"
+      ],
+      "budget": "₹ 24.8 Cr",
+      "jurisdiction": "Vector Surveillance Cell",
+      "isActive": true
+    },
+    {
+      "id": "DEP-DUGF",
+      "name": "Department of Urban Greenery & Forestry",
+      "code": "DUGF",
+      "nodalOfficer": "Dr. Anita Desai, Director of Horticulture",
+      "nodalOfficerId": null,
+      "contact": "horticulture-grievance@delhi.gov.in",
+      "phone": "+91 11 2000 0000",
+      "slaStandardDays": 5,
+      "categories": [],
+      "budget": "₹ 10.0 Cr",
+      "jurisdiction": "All Municipal Wards",
+      "isActive": true
+    }
+  ],
+  "officers": [
+    {
+      "id": "OFF-PWD-01",
+      "name": "Er. Rameshwar Meena",
+      "email": "rameshwar.meena@pwd.delhi.gov.in",
+      "phone": "+91 98101 23456",
+      "designation": "Chief Engineer (Civic Infrastructure)",
+      "departmentId": "DEP-PWD",
+      "departmentName": "Public Works Department (PWD)",
+      "ward": "Ward 42 - Greater Kailash / Kalkaji",
+      "status": "Active",
+      "role": "nodal_officer",
+      "activeComplaintsCount": 3,
+      "resolvedComplaintsCount": 28,
+      "overdueCount": 1,
+      "avgResolutionHours": 42,
+      "performanceScore": 92,
+      "joinedDate": "2023-04-15"
+    },
+    {
+      "id": "OFF-PWD-02",
+      "name": "Er. Harish Chander",
+      "email": "harish.c@pwd.delhi.gov.in",
+      "phone": "+91 98102 34567",
+      "designation": "Assistant Engineer (Roads Division)",
+      "departmentId": "DEP-PWD",
+      "departmentName": "Public Works Department (PWD)",
+      "ward": "Ward 42 - Greater Kailash / Kalkaji",
+      "status": "Active",
+      "role": "officer",
+      "activeComplaintsCount": 2,
+      "resolvedComplaintsCount": 19,
+      "overdueCount": 0,
+      "avgResolutionHours": 36,
+      "performanceScore": 94,
+      "joinedDate": "2024-01-10"
+    },
+    {
+      "id": "OFF-DJB-01",
+      "name": "Smt. Vandana Saxena",
+      "email": "vandana.saxena@djb.gov.in",
+      "phone": "+91 98103 45678",
+      "designation": "Executive Engineer (Water Supply)",
+      "departmentId": "DEP-DJB",
+      "departmentName": "Delhi Jal Board (Water & Sewage)",
+      "ward": "Ward 42 - Greater Kailash / Kalkaji",
+      "status": "Active",
+      "role": "nodal_officer",
+      "activeComplaintsCount": 4,
+      "resolvedComplaintsCount": 34,
+      "overdueCount": 0,
+      "avgResolutionHours": 28,
+      "performanceScore": 96,
+      "joinedDate": "2022-09-01"
+    },
+    {
+      "id": "OFF-DJB-02",
+      "name": "Er. Sunil Sharma",
+      "email": "sunil.sharma@djb.gov.in",
+      "phone": "+91 98104 56789",
+      "designation": "Senior Executive Engineer (Sewerage & Dewatering)",
+      "departmentId": "DEP-DJB",
+      "departmentName": "Delhi Jal Board (Water & Sewage)",
+      "ward": "Ward 42 - Greater Kailash / Kalkaji",
+      "status": "Active",
+      "role": "officer",
+      "activeComplaintsCount": 5,
+      "resolvedComplaintsCount": 41,
+      "overdueCount": 1,
+      "avgResolutionHours": 24,
+      "performanceScore": 89,
+      "joinedDate": "2023-02-20"
+    },
+    {
+      "id": "OFF-MCD-01",
+      "name": "Dr. K. S. Tyagi",
+      "email": "ks.tyagi@mcd.gov.in",
+      "phone": "+91 98105 67890",
+      "designation": "Deputy Municipal Commissioner",
+      "departmentId": "DEP-MCD-SWM",
+      "departmentName": "Municipal Solid Waste & Sanitation",
+      "ward": "South Delhi Municipal Zone",
+      "status": "Active",
+      "role": "nodal_officer",
+      "activeComplaintsCount": 2,
+      "resolvedComplaintsCount": 52,
+      "overdueCount": 0,
+      "avgResolutionHours": 18,
+      "performanceScore": 98,
+      "joinedDate": "2021-06-15"
+    },
+    {
+      "id": "OFF-MCD-02",
+      "name": "Inspector Vinod Rawat",
+      "email": "vinod.rawat@mcd.gov.in",
+      "phone": "+91 98106 78901",
+      "designation": "Sanitation Circle 9 Officer",
+      "departmentId": "DEP-MCD-SWM",
+      "departmentName": "Municipal Solid Waste & Sanitation",
+      "ward": "Ward 42 - Greater Kailash / Kalkaji",
+      "status": "Active",
+      "role": "officer",
+      "activeComplaintsCount": 3,
+      "resolvedComplaintsCount": 47,
+      "overdueCount": 0,
+      "avgResolutionHours": 16,
+      "performanceScore": 95,
+      "joinedDate": "2023-11-05"
+    },
+    {
+      "id": "OFF-POWER-01",
+      "name": "Er. Alok Srivastava",
+      "email": "alok.srivastava@bsesdelhi.com",
+      "phone": "+91 98107 89012",
+      "designation": "Superintendent Engineer (South Grid)",
+      "departmentId": "DEP-POWER",
+      "departmentName": "State Electricity Distribution Board",
+      "ward": "Ward 42 - Greater Kailash / Kalkaji",
+      "status": "Active",
+      "role": "nodal_officer",
+      "activeComplaintsCount": 1,
+      "resolvedComplaintsCount": 31,
+      "overdueCount": 0,
+      "avgResolutionHours": 12,
+      "performanceScore": 97,
+      "joinedDate": "2022-03-12"
+    },
+    {
+      "id": "OFF-POWER-02",
+      "name": "Junior Engineer Manoj Verma",
+      "email": "manoj.verma@bsesdelhi.com",
+      "phone": "+91 98108 90123",
+      "designation": "Junior Engineer (Distribution)",
+      "departmentId": "DEP-POWER",
+      "departmentName": "State Electricity Distribution Board",
+      "ward": "Ward 42 - Greater Kailash / Kalkaji",
+      "status": "Active",
+      "role": "officer",
+      "activeComplaintsCount": 2,
+      "resolvedComplaintsCount": 26,
+      "overdueCount": 0,
+      "avgResolutionHours": 14,
+      "performanceScore": 91,
+      "joinedDate": "2024-03-01"
+    },
+    {
+      "id": "OFF-TRAFFIC-01",
+      "name": "ACP Dilbag Singh",
+      "email": "dilbag.singh@delhipolice.gov.in",
+      "phone": "+91 98109 01234",
+      "designation": "Assistant Commissioner of Police (Traffic)",
+      "departmentId": "DEP-TRAFFIC",
+      "departmentName": "Urban Traffic & Civic Mobility Authority",
+      "ward": "South Traffic Range",
+      "status": "Active",
+      "role": "nodal_officer",
+      "activeComplaintsCount": 3,
+      "resolvedComplaintsCount": 22,
+      "overdueCount": 1,
+      "avgResolutionHours": 32,
+      "performanceScore": 88,
+      "joinedDate": "2023-08-18"
+    },
+    {
+      "id": "OFF-HEALTH-01",
+      "name": "Dr. Pratibha Roy",
+      "email": "pratibha.roy@delhi.gov.in",
+      "phone": "+91 98110 12345",
+      "designation": "Chief Health Officer (Vector Control)",
+      "departmentId": "DEP-HEALTH",
+      "departmentName": "Public Health & Vector Control Dept",
+      "ward": "South Zone Public Health",
+      "status": "Inactive",
+      "role": "nodal_officer",
+      "activeComplaintsCount": 0,
+      "resolvedComplaintsCount": 18,
+      "overdueCount": 0,
+      "avgResolutionHours": 22,
+      "performanceScore": 86,
+      "joinedDate": "2022-12-05"
+    },
+    {
+      "id": "OFF-PWD-11",
+      "name": "Er. Test Kumar",
+      "email": "test.kumar@delhi.gov.in",
+      "phone": "+91 99999 88888",
+      "designation": "Senior Executive Engineer (Promoted)",
+      "departmentId": "DEP-PWD",
+      "departmentName": "Public Works Department (PWD)",
+      "ward": "Ward 42 - Greater Kailash / Kalkaji",
+      "status": "Inactive",
+      "role": "officer",
+      "activeComplaintsCount": 0,
+      "resolvedComplaintsCount": 0,
+      "overdueCount": 0,
+      "avgResolutionHours": 24,
+      "performanceScore": 90,
+      "joinedDate": "2026-11-22"
+    }
+  ],
+  "citizens": [
+    {
+      "id": "CIT-88219",
+      "name": "Rajesh Kumar",
+      "phone": "+91 98765 43210",
+      "email": "rajesh.k@gmail.com",
+      "ward": "Ward 42 - Greater Kailash / Kalkaji",
+      "district": "South Delhi",
+      "state": "Delhi",
+      "address": "Lane 4, B-Block, Greater Kailash 1, New Delhi",
+      "isVerified": true,
+      "totalComplaints": 6,
+      "registeredAt": "2025-10-12T10:00:00.000Z"
+    },
+    {
+      "id": "CIT-88220",
+      "name": "Sunita Sharma",
+      "phone": "+91 98111 22334",
+      "email": "sunita.sharma@yahoo.com",
+      "ward": "Ward 42 - Greater Kailash / Kalkaji",
+      "district": "South Delhi",
+      "state": "Delhi",
+      "address": "Pocket B, Kalkaji DDA Flats, New Delhi",
+      "isVerified": true,
+      "totalComplaints": 2,
+      "registeredAt": "2025-11-04T14:30:00.000Z"
+    },
+    {
+      "id": "CIT-88221",
+      "name": "Amit Patel",
+      "phone": "+91 98222 33445",
+      "email": "amit.patel@outlook.com",
+      "ward": "Ward 38 - CR Park",
+      "district": "South Delhi",
+      "state": "Delhi",
+      "address": "Block K, Chittaranjan Park, New Delhi",
+      "isVerified": true,
+      "totalComplaints": 1,
+      "registeredAt": "2026-01-15T09:15:00.000Z"
+    },
+    {
+      "id": "CIT-88222",
+      "name": "Meenakshi Sundaram",
+      "phone": "+91 98333 44556",
+      "email": "m.sundaram@gmail.com",
+      "ward": "Ward 42 - Greater Kailash / Kalkaji",
+      "district": "South Delhi",
+      "state": "Delhi",
+      "address": "Nilgiri Apartments, Alaknanda, New Delhi",
+      "isVerified": true,
+      "totalComplaints": 3,
+      "registeredAt": "2025-08-20T11:45:00.000Z"
+    },
+    {
+      "id": "CIT-88223",
+      "name": "Mohammed Rizwan",
+      "phone": "+91 98444 55667",
+      "email": "rizwan.m@rediffmail.com",
+      "ward": "Ward 41 - Nehru Place",
+      "district": "South Delhi",
+      "state": "Delhi",
+      "address": "Astha Kunj Road, Nehru Place, New Delhi",
+      "isVerified": true,
+      "totalComplaints": 1,
+      "registeredAt": "2026-02-02T16:20:00.000Z"
+    },
+    {
+      "id": "CIT-88224",
+      "name": "Gurpreet Kaur",
+      "phone": "+91 98555 66778",
+      "email": "gurpreet.k@gmail.com",
+      "ward": "Ward 42 - Greater Kailash / Kalkaji",
+      "district": "South Delhi",
+      "state": "Delhi",
+      "address": "C-Block, East of Kailash, New Delhi",
+      "isVerified": true,
+      "totalComplaints": 2,
+      "registeredAt": "2026-03-10T12:00:00.000Z"
     }
   ],
   "complaints": [
@@ -92,7 +422,8 @@
       "subcategory": "Sewage Overflow",
       "departmentId": "DEP-DJB",
       "departmentName": "Delhi Jal Board (Water & Sewage)",
-      "assignedOfficer": "Er. Sunil Sharma (Senior Executive Engg, Ward 42)",
+      "assignedOfficer": "Er. Sunil Sharma",
+      "assignedOfficerId": "OFF-DJB-02",
       "priority": "Critical",
       "status": "In Progress",
       "state": "Delhi",
@@ -100,23 +431,27 @@
       "city": "New Delhi",
       "ward": "Ward 42 - Greater Kailash / Kalkaji",
       "location": {
-        "lat": 28.5355,
-        "lng": 77.241,
         "landmark": "Near Block B Community Hall, Opp House 42-B",
-        "address": "Lane 4, B-Block, Greater Kailash 1, New Delhi"
+        "address": "Lane 4, B-Block, Greater Kailash 1, New Delhi",
+        "lat": 28.5355,
+        "lng": 77.241
       },
       "photoUrls": [
         "https://images.unsplash.com/photo-1541888946425-d0fbb1861593?w=800&auto=format&fit=crop&q=60"
       ],
       "videoUrl": null,
       "language": "en",
-      "slaDays": 2,
-      "slaDeadline": "2026-11-04T16:13:18.922Z",
-      "createdAt": "2026-11-02T16:13:18.922Z",
-      "updatedAt": "2026-11-03T04:13:18.922Z",
+      "slaDays": 1,
+      "slaDeadline": "2026-11-23T18:16:54.094Z",
+      "isOverdue": false,
+      "overdueHours": 0,
+      "escalated": false,
+      "createdAt": "2026-11-21T17:50:48.897Z",
+      "updatedAt": "2026-11-22T18:16:54.147Z",
       "resolvedAt": null,
       "feedback": null,
-      "escalationReason": null
+      "escalationReason": null,
+      "notes": "Priority elevated by Chief Nodal Officer after hazard inspection"
     },
     {
       "id": "GRV-2026-1038",
@@ -131,6 +466,7 @@
       "departmentId": "DEP-PWD",
       "departmentName": "Public Works Department (PWD)",
       "assignedOfficer": "Er. Rameshwar Meena, Chief Engineer",
+      "assignedOfficerId": "OFF-PWD-01",
       "priority": "High",
       "status": "Escalated",
       "state": "Delhi",
@@ -138,10 +474,10 @@
       "city": "New Delhi",
       "ward": "Ward 42 - Greater Kailash / Kalkaji",
       "location": {
-        "lat": 28.5385,
-        "lng": 77.2435,
         "landmark": "Near Metro Pillar 142, Kalkaji Turning",
-        "address": "Nehru Enclave Junction, Outer Ring Rd, New Delhi"
+        "address": "Nehru Enclave Junction, Outer Ring Rd, New Delhi",
+        "lat": 28.5385,
+        "lng": 77.2435
       },
       "photoUrls": [
         "https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?w=800&auto=format&fit=crop&q=60"
@@ -149,12 +485,58 @@
       "videoUrl": null,
       "language": "en",
       "slaDays": 5,
-      "slaDeadline": "2026-11-01T16:13:18.922Z",
-      "createdAt": "2026-10-27T16:13:18.922Z",
-      "updatedAt": "2026-11-02T16:13:18.922Z",
-      "resolvedAt": null,
-      "feedback": null,
-      "escalationReason": "SLA breached by 48 hours without site inspection report from field team."
+      "slaDeadline": "2026-11-20T17:50:48.897Z",
+      "isOverdue": true,
+      "overdueHours": 48,
+      "escalated": true,
+      "escalationLevel": "Level 2",
+      "escalatedAt": "2026-11-22T18:16:54.153Z",
+      "escalatedBy": "Nodal Officer",
+      "escalationReason": "SLA breached by 48 hours without site repair report.",
+      "higherAuthorityNotified": "District Magistrate & Deputy Municipal Commissioner",
+      "createdAt": "2026-11-15T17:50:48.897Z",
+      "updatedAt": "2026-11-22T18:16:54.153Z",
+      "resolvedAt": null
+    },
+    {
+      "id": "GRV-2026-1033",
+      "citizenId": "CIT-88220",
+      "citizenName": "Sunita Sharma",
+      "citizenPhone": "+91 98111 22334",
+      "citizenEmail": "sunita.sharma@yahoo.com",
+      "title": "Stormwater drain silt choking before monsoon",
+      "description": "The primary roadside stormwater culvert along Outer Ring Service Lane is completely clogged with construction debris and solid silt. Any heavy rain will flood surrounding ground floor apartments.",
+      "category": "Roads & Infrastructure",
+      "subcategory": "Drainage & Culverts",
+      "departmentId": "DEP-PWD",
+      "departmentName": "Public Works Department (PWD)",
+      "assignedOfficer": "Er. Harish Chander",
+      "assignedOfficerId": "OFF-PWD-02",
+      "priority": "High",
+      "status": "Overdue",
+      "state": "Delhi",
+      "district": "South Delhi",
+      "city": "New Delhi",
+      "ward": "Ward 42 - Greater Kailash / Kalkaji",
+      "location": {
+        "landmark": "Opposite Kalkaji DDA Market Gate 3",
+        "address": "Kalkaji Ring Service Rd, New Delhi",
+        "lat": 28.541,
+        "lng": 77.248
+      },
+      "photoUrls": [
+        "https://images.unsplash.com/photo-1541888946425-d0fbb1861593?w=800&auto=format&fit=crop&q=60"
+      ],
+      "videoUrl": null,
+      "language": "en",
+      "slaDays": 3,
+      "slaDeadline": "2026-11-20T17:50:48.897Z",
+      "isOverdue": true,
+      "overdueHours": 48,
+      "escalated": false,
+      "createdAt": "2026-11-17T17:50:48.897Z",
+      "updatedAt": "2026-11-22T18:16:54.161Z",
+      "resolvedAt": null
     },
     {
       "id": "GRV-2026-1025",
@@ -163,12 +545,13 @@
       "citizenPhone": "+91 98765 43210",
       "citizenEmail": "rajesh.k@gmail.com",
       "title": "Garbage dump not cleared for 5 consecutive days",
-      "description": "The municipal secondary waste collection bin is completely overflowing into the market walkway. Stray cattle and dogs are scattering decomposing plastic and waste. Vector menace alert.",
+      "description": "The municipal secondary waste collection bin is completely overflowing into the market walkway. Stray cattle and dogs are scattering decomposing plastic and waste.",
       "category": "Sanitation & Waste",
       "subcategory": "Garbage Dumps",
       "departmentId": "DEP-MCD-SWM",
       "departmentName": "Municipal Solid Waste & Sanitation",
       "assignedOfficer": "Inspector Vinod Rawat (Sanitation Circle 9)",
+      "assignedOfficerId": "OFF-MCD-02",
       "priority": "Medium",
       "status": "Resolved",
       "state": "Delhi",
@@ -176,10 +559,10 @@
       "city": "New Delhi",
       "ward": "Ward 42 - Greater Kailash / Kalkaji",
       "location": {
-        "lat": 28.532,
-        "lng": 77.238,
         "landmark": "Behind Central Market Mother Dairy Booth",
-        "address": "Sector 3 Market Road, South Delhi"
+        "address": "Sector 3 Market Road, South Delhi",
+        "lat": 28.537,
+        "lng": 77.24
       },
       "photoUrls": [
         "https://images.unsplash.com/photo-1605600659908-0ef719419d41?w=800&auto=format&fit=crop&q=60"
@@ -187,12 +570,14 @@
       "videoUrl": null,
       "language": "en",
       "slaDays": 2,
-      "slaDeadline": "2026-10-31T16:13:18.922Z",
-      "createdAt": "2026-10-29T16:13:18.922Z",
-      "updatedAt": "2026-11-01T16:13:18.922Z",
-      "resolvedAt": "2026-11-01T16:13:18.922Z",
-      "feedback": "Waste clearing truck arrived and fully sanitized the area. Bleaching powder sprinkled.",
-      "escalationReason": null
+      "slaDeadline": "2026-11-19T17:50:48.897Z",
+      "isOverdue": false,
+      "overdueHours": 0,
+      "escalated": false,
+      "createdAt": "2026-11-17T17:50:48.897Z",
+      "updatedAt": "2026-11-20T17:50:48.897Z",
+      "resolvedAt": "2026-11-20T17:50:48.897Z",
+      "feedback": "Waste clearing truck arrived and fully sanitized the area. Bleaching powder sprinkled."
     },
     {
       "id": "GRV-2026-1011",
@@ -201,12 +586,13 @@
       "citizenPhone": "+91 98765 43210",
       "citizenEmail": "rajesh.k@gmail.com",
       "title": "Streetlights non-operational on 500m residential stretch",
-      "description": "Dark stretch of road behind Government Senior Secondary School. None of the 8 sodium vapor and LED poles turn on after sunset, causing serious safety concerns for women and elderly pedestrians.",
+      "description": "Dark stretch of road behind Government Senior Secondary School. None of the 8 sodium vapor and LED poles turn on after sunset, causing serious safety concerns.",
       "category": "Electricity & Power",
       "subcategory": "Street Lighting",
       "departmentId": "DEP-POWER",
       "departmentName": "State Electricity Distribution Board",
       "assignedOfficer": "Junior Engineer Manoj Verma",
+      "assignedOfficerId": "OFF-POWER-02",
       "priority": "High",
       "status": "Awaiting Verification",
       "state": "Delhi",
@@ -214,21 +600,62 @@
       "city": "New Delhi",
       "ward": "Ward 42 - Greater Kailash / Kalkaji",
       "location": {
-        "lat": 28.534,
-        "lng": 77.245,
         "landmark": "Opposite Govt Boys Senior Secondary School",
-        "address": "School Lane, Hansraj Marg, New Delhi"
+        "address": "School Lane, Hansraj Marg, New Delhi",
+        "lat": 28.533,
+        "lng": 77.245
       },
       "photoUrls": [],
       "videoUrl": null,
       "language": "en",
       "slaDays": 3,
-      "slaDeadline": "2026-11-05T16:13:18.922Z",
-      "createdAt": "2026-10-30T16:13:18.922Z",
-      "updatedAt": "2026-11-03T11:25:18.922Z",
+      "slaDeadline": "2026-11-24T17:50:48.897Z",
+      "isOverdue": false,
+      "overdueHours": 0,
+      "escalated": false,
+      "createdAt": "2026-11-18T17:50:48.897Z",
+      "updatedAt": "2026-11-22T07:50:48.897Z",
       "resolvedAt": null,
-      "feedback": "Field technician reported junction box MCB replaced. Waiting for citizen verification on night illumination.",
-      "escalationReason": null
+      "feedback": "Field technician reported junction box MCB replaced. Waiting for citizen verification on night illumination."
+    },
+    {
+      "id": "GRV-2026-1002",
+      "citizenId": "CIT-88221",
+      "citizenName": "Amit Patel",
+      "citizenPhone": "+91 98222 33445",
+      "citizenEmail": "amit.patel@outlook.com",
+      "title": "Commercial hoarding erected on private residential compound wall",
+      "description": "Private advertising banner fixed across private boundary without permission. Requesting municipal penal action.",
+      "category": "Traffic & Encroachment",
+      "subcategory": "Illegal Hoarding",
+      "departmentId": "DEP-TRAFFIC",
+      "departmentName": "Urban Traffic & Civic Mobility Authority",
+      "assignedOfficer": "ACP Dilbag Singh, Traffic Enforcement",
+      "assignedOfficerId": "OFF-TRAFFIC-01",
+      "priority": "Low",
+      "status": "Rejected",
+      "state": "Delhi",
+      "district": "South Delhi",
+      "city": "New Delhi",
+      "ward": "Ward 38 - CR Park",
+      "location": {
+        "landmark": "Near Market 2 Gate, CR Park",
+        "address": "Block K, Chittaranjan Park, New Delhi",
+        "lat": 28.539,
+        "lng": 77.251
+      },
+      "photoUrls": [],
+      "videoUrl": null,
+      "language": "en",
+      "slaDays": 4,
+      "slaDeadline": "2026-11-21T17:50:48.897Z",
+      "isOverdue": false,
+      "overdueHours": 0,
+      "escalated": false,
+      "rejectionReason": "Matter relates to a private property civil dispute between co-owners without municipal right-of-way encroachment. Citizen advised to register grievance with Sub-Divisional Magistrate (Revenue) or local RWA arbitration.",
+      "createdAt": "2026-11-18T17:50:48.897Z",
+      "updatedAt": "2026-11-21T17:50:48.897Z",
+      "resolvedAt": null
     },
     {
       "id": "GRV-2026-0994",
@@ -236,13 +663,14 @@
       "citizenName": "Rajesh Kumar",
       "citizenPhone": "+91 98765 43210",
       "citizenEmail": "rajesh.k@gmail.com",
-      "title": "Contaminated brown drinking water supply in morning hours",
-      "description": "Municipal piped water supply has turned muddy and brown with rust particulate and chemical odor. Cannot be used for drinking or cooking. Multiple households reporting stomach infections.",
+      "title": "Drinking water pipeline supplying foul-smelling yellow water",
+      "description": "Every morning municipal tap water comes with brownish turbidity and severe chemical odor. Suspected sewage cross-contamination with broken feeder line.",
       "category": "Water Supply & Drainage",
-      "subcategory": "Water Contamination",
+      "subcategory": "Pipeline Contamination",
       "departmentId": "DEP-DJB",
       "departmentName": "Delhi Jal Board (Water & Sewage)",
       "assignedOfficer": "Smt. Vandana Saxena, Executive Engineer",
+      "assignedOfficerId": "OFF-DJB-01",
       "priority": "Critical",
       "status": "Reopened",
       "state": "Delhi",
@@ -250,35 +678,38 @@
       "city": "New Delhi",
       "ward": "Ward 42 - Greater Kailash / Kalkaji",
       "location": {
+        "landmark": "Near Gurudwara Sahib, Main Road",
+        "address": "Pocket 40, Chittaranjan Park, New Delhi",
         "lat": 28.536,
-        "lng": 77.2425,
-        "landmark": "Near Overhead Water Booster Station #2",
-        "address": "Pocket C, Alaknanda, New Delhi"
+        "lng": 77.246
       },
       "photoUrls": [],
       "videoUrl": null,
       "language": "en",
       "slaDays": 2,
-      "slaDeadline": "2026-11-04T16:13:18.922Z",
-      "createdAt": "2026-10-26T16:13:18.922Z",
-      "updatedAt": "2026-11-02T16:13:18.922Z",
+      "slaDeadline": "2026-11-23T17:50:48.897Z",
+      "isOverdue": false,
+      "overdueHours": 0,
+      "escalated": false,
+      "createdAt": "2026-11-14T17:50:48.897Z",
+      "updatedAt": "2026-11-21T23:50:48.897Z",
       "resolvedAt": null,
-      "feedback": "Water was clean for one afternoon but brown silt returned again. Reopened by citizen.",
-      "escalationReason": "Recurrent contamination after initial closure."
+      "feedback": "Flushing done 3 days ago but contamination recurred today. Reopened with priority escalation."
     },
     {
       "id": "GRV-2026-1051",
-      "citizenId": "CIT-88219",
-      "citizenName": "Rajesh Kumar",
-      "citizenPhone": "+91 98765 43210",
-      "citizenEmail": "rajesh.k@gmail.com",
-      "title": "Commercial encroachment blocking pedestrian sidewalk and wheelchair ramp",
-      "description": "Three shops have extended iron sheds, advertising boards, and generators onto the public footpath, forcing schoolchildren and wheelchair users onto heavy traffic road.",
+      "citizenId": "CIT-88222",
+      "citizenName": "Meenakshi Sundaram",
+      "citizenPhone": "+91 98333 44556",
+      "citizenEmail": "m.sundaram@gmail.com",
+      "title": "Illegal commercial truck parking blocking residential gate",
+      "description": "Commercial logistics trailers continuously park directly in front of residential driveways overnight. Vehicles block ambulance entry and pedestrian footpath.",
       "category": "Traffic & Encroachment",
-      "subcategory": "Illegal Encroachment",
+      "subcategory": "Illegal Parking",
       "departmentId": "DEP-TRAFFIC",
       "departmentName": "Urban Traffic & Civic Mobility Authority",
       "assignedOfficer": "Pending Department Assignment",
+      "assignedOfficerId": null,
       "priority": "Medium",
       "status": "Pending",
       "state": "Delhi",
@@ -286,21 +717,60 @@
       "city": "New Delhi",
       "ward": "Ward 42 - Greater Kailash / Kalkaji",
       "location": {
-        "lat": 28.5372,
-        "lng": 77.2405,
-        "landmark": "Near Arya Samaj Temple Crossing",
-        "address": "Market Promenade, Ward 42, New Delhi"
+        "landmark": "Outside Nilgiri Apartments Gate 2",
+        "address": "Alaknanda Road, New Delhi",
+        "lat": 28.532,
+        "lng": 77.249
       },
       "photoUrls": [],
       "videoUrl": null,
       "language": "en",
       "slaDays": 4,
-      "slaDeadline": "2026-11-06T16:13:18.922Z",
-      "createdAt": "2026-11-03T13:49:18.922Z",
-      "updatedAt": "2026-11-03T13:49:18.922Z",
-      "resolvedAt": null,
-      "feedback": null,
-      "escalationReason": null
+      "slaDeadline": "2026-11-25T17:50:48.897Z",
+      "isOverdue": false,
+      "overdueHours": 0,
+      "escalated": false,
+      "createdAt": "2026-11-22T09:50:48.897Z",
+      "updatedAt": "2026-11-22T09:50:48.897Z",
+      "resolvedAt": null
+    },
+    {
+      "id": "GRV-2026-1052",
+      "citizenId": "CIT-88224",
+      "citizenName": "Gurpreet Kaur",
+      "citizenPhone": "+91 98555 66778",
+      "citizenEmail": "gurpreet.k@gmail.com",
+      "title": "Water stagnation & mosquito breeding site near community park",
+      "description": "Unmaintained vacant municipal plot has 2-foot stagnant rain pool with heavy larval breeding. Multiple dengue cases reported in surrounding residential blocks.",
+      "category": "Public Health & Safety",
+      "subcategory": "Dengue/Mosquito Breeding",
+      "departmentId": "DEP-HEALTH",
+      "departmentName": "Public Health & Vector Control Dept",
+      "assignedOfficer": "Pending Department Assignment",
+      "assignedOfficerId": null,
+      "priority": "High",
+      "status": "Pending",
+      "state": "Delhi",
+      "district": "South Delhi",
+      "city": "New Delhi",
+      "ward": "Ward 42 - Greater Kailash / Kalkaji",
+      "location": {
+        "landmark": "Adjacent to C-Block DDA Children Park",
+        "address": "C-Block, East of Kailash, New Delhi",
+        "lat": 28.552,
+        "lng": 77.243
+      },
+      "photoUrls": [],
+      "videoUrl": null,
+      "language": "en",
+      "slaDays": 3,
+      "slaDeadline": "2026-11-24T17:50:48.897Z",
+      "isOverdue": false,
+      "overdueHours": 0,
+      "escalated": false,
+      "createdAt": "2026-11-22T13:50:48.897Z",
+      "updatedAt": "2026-11-22T13:50:48.897Z",
+      "resolvedAt": null
     }
   ],
   "timeline": [
@@ -309,8 +779,8 @@
       "complaintId": "GRV-2026-1042",
       "status": "Registered",
       "title": "Complaint Registered via Smart Portal",
-      "description": "Citizen Rajesh Kumar submitted grievance with GPS pin and photographic evidence. AI Completeness verified 95%.",
-      "timestamp": "2026-11-02T16:13:18.922Z",
+      "description": "Citizen Rajesh Kumar submitted grievance with GPS pin and photo. AI Completeness verified 95%.",
+      "timestamp": "2026-11-21T17:50:48.897Z",
       "actor": "Citizen"
     },
     {
@@ -318,8 +788,8 @@
       "complaintId": "GRV-2026-1042",
       "status": "Assigned",
       "title": "Auto-routed to Delhi Jal Board (Ward 42)",
-      "description": "Triage engine mapped issue to Sanitation & Drainage Division. Assigned to Er. Sunil Sharma (Senior Executive Engg).",
-      "timestamp": "2026-11-02T18:37:18.922Z",
+      "description": "Triage engine mapped issue to Sanitation & Drainage Division. Assigned to Er. Sunil Sharma.",
+      "timestamp": "2026-11-21T21:50:48.897Z",
       "actor": "Smart Grievance Triage"
     },
     {
@@ -328,7 +798,7 @@
       "status": "In Progress",
       "title": "Site Inspection Completed & Suction Tanker Mobilized",
       "description": "Officer inspection confirmed cracked 12-inch sewer line. Dewatering suction machine deployed to prevent basement flooding.",
-      "timestamp": "2026-11-03T04:13:18.922Z",
+      "timestamp": "2026-11-22T05:50:48.897Z",
       "actor": "Er. Sunil Sharma"
     },
     {
@@ -337,7 +807,7 @@
       "status": "Registered",
       "title": "Complaint Lodged",
       "description": "Citizen reported dangerous road crater at Nehru Enclave turning.",
-      "timestamp": "2026-10-27T16:13:18.922Z",
+      "timestamp": "2026-11-15T17:50:48.897Z",
       "actor": "Citizen"
     },
     {
@@ -346,7 +816,7 @@
       "status": "Assigned",
       "title": "Assigned to PWD Southern Division",
       "description": "SLA set to 5 working days as per Civic Roads charter.",
-      "timestamp": "2026-10-27T21:01:18.922Z",
+      "timestamp": "2026-11-16T17:50:48.897Z",
       "actor": "System"
     },
     {
@@ -355,8 +825,26 @@
       "status": "Escalated",
       "title": "Automatic Level-1 SLA Escalation Triggered",
       "description": "No site verification logged within mandatory 5-day window. Alert dispatched to Chief Engineer & Nodal Officer.",
-      "timestamp": "2026-11-02T16:13:18.922Z",
+      "timestamp": "2026-11-21T17:50:48.897Z",
       "actor": "SLA Monitoring Engine"
+    },
+    {
+      "id": "TL-1033-1",
+      "complaintId": "GRV-2026-1033",
+      "status": "Registered",
+      "title": "Grievance Lodged for Culvert Desilting",
+      "description": "Citizen registered alert regarding pre-monsoon road drain choke.",
+      "timestamp": "2026-11-17T17:50:48.897Z",
+      "actor": "Sunita Sharma"
+    },
+    {
+      "id": "TL-1033-2",
+      "complaintId": "GRV-2026-1033",
+      "status": "Overdue",
+      "title": "SLA Deadline Exceeded (52 Hours Overdue)",
+      "description": "3-day SLA expired without field desilting squad report. Flagged for Nodal Review.",
+      "timestamp": "2026-11-20T17:50:48.897Z",
+      "actor": "Automated SLA Monitor"
     },
     {
       "id": "TL-1025-1",
@@ -364,7 +852,7 @@
       "status": "Registered",
       "title": "Complaint Lodged",
       "description": "Overflowing garbage dump reported.",
-      "timestamp": "2026-10-29T16:13:18.922Z",
+      "timestamp": "2026-11-17T17:50:48.897Z",
       "actor": "Citizen"
     },
     {
@@ -373,7 +861,7 @@
       "status": "In Progress",
       "title": "Compactor Truck Dispatched",
       "description": "Sanitation squad Circle 9 tasked with mechanical clearance.",
-      "timestamp": "2026-10-31T16:13:18.922Z",
+      "timestamp": "2026-11-19T17:50:48.897Z",
       "actor": "Inspector Vinod Rawat"
     },
     {
@@ -382,149 +870,259 @@
       "status": "Resolved",
       "title": "Grievance Marked Resolved",
       "description": "Area cleared and disinfected with lime/bleaching powder.",
-      "timestamp": "2026-11-01T16:13:18.922Z",
+      "timestamp": "2026-11-20T17:50:48.897Z",
       "actor": "Municipal Sanitation Desk"
     },
     {
-      "id": "TL-1011-1",
-      "complaintId": "GRV-2026-1011",
+      "id": "TL-1002-1",
+      "complaintId": "GRV-2026-1002",
       "status": "Registered",
-      "title": "Complaint Lodged",
-      "description": "Residential streetlight failure reported.",
-      "timestamp": "2026-10-30T16:13:18.922Z",
-      "actor": "Citizen"
+      "title": "Grievance Registered",
+      "description": "Citizen complained against banner on residential wall.",
+      "timestamp": "2026-11-18T17:50:48.897Z",
+      "actor": "Amit Patel"
     },
     {
-      "id": "TL-1011-2",
-      "complaintId": "GRV-2026-1011",
-      "status": "Awaiting Verification",
-      "title": "Repair Work Completed by Linesman",
-      "description": "MCB and timer relay replaced on feeder pillar #4. Awaiting night verification by citizen.",
-      "timestamp": "2026-11-03T11:25:18.922Z",
-      "actor": "Junior Engineer Manoj Verma"
+      "id": "TL-1002-2",
+      "complaintId": "GRV-2026-1002",
+      "status": "Rejected",
+      "title": "Complaint Formally Rejected After Jurisdiction Triage",
+      "description": "Matter relates to a private property civil dispute between co-owners without municipal right-of-way encroachment. Citizen advised to register grievance with Sub-Divisional Magistrate (Revenue) or local RWA arbitration.",
+      "timestamp": "2026-11-21T17:50:48.897Z",
+      "actor": "ACP Dilbag Singh"
     },
     {
-      "id": "TL-0994-1",
-      "complaintId": "GRV-2026-0994",
-      "status": "Registered",
-      "title": "Water Contamination Complaint Lodged",
-      "description": "Brown muddy drinking water reported.",
-      "timestamp": "2026-10-26T16:13:18.922Z",
-      "actor": "Citizen"
+      "id": "TL-1042-4",
+      "complaintId": "GRV-2026-1042",
+      "status": "In Progress",
+      "title": "Complaint Updated by Nodal Officer",
+      "description": "Priority set to Critical, Status set to In Progress.",
+      "timestamp": "2026-11-22T18:16:54.140Z",
+      "actor": "Nodal Officer"
     },
     {
-      "id": "TL-0994-2",
-      "complaintId": "GRV-2026-0994",
-      "status": "Resolved",
-      "title": "Initial Flush Completed",
-      "description": "Supply line flushed through end-point hydrant.",
-      "timestamp": "2026-10-30T16:13:18.922Z",
-      "actor": "Delhi Jal Board"
+      "id": "TL-1042-5",
+      "complaintId": "GRV-2026-1042",
+      "status": "In Progress",
+      "title": "Complaint Reassigned by Nodal Officer",
+      "description": "Reassigned from \"Er. Sunil Sharma (Senior Executive Engg, Ward 42)\" (Delhi Jal Board (Water & Sewage)) to \"Er. Sunil Sharma\" (Delhi Jal Board (Water & Sewage)). Justification: Emergency dewatering squad jurisdiction.",
+      "timestamp": "2026-11-22T18:16:54.147Z",
+      "actor": "Nodal Officer"
     },
     {
-      "id": "TL-0994-3",
-      "complaintId": "GRV-2026-0994",
-      "status": "Reopened",
-      "title": "Grievance Reopened by Citizen",
-      "description": "Citizen reported recurring brown sediment. Assigned for comprehensive pipeline endoscopic inspection.",
-      "timestamp": "2026-11-02T16:13:18.922Z",
-      "actor": "Citizen"
+      "id": "TL-1038-4",
+      "complaintId": "GRV-2026-1038",
+      "status": "Escalated",
+      "title": "Escalated to Level 2",
+      "description": "Escalated by Nodal Officer. Target Authority: District Magistrate & Deputy Municipal Commissioner. Reason: SLA breached by 48 hours without site repair report.",
+      "timestamp": "2026-11-22T18:16:54.153Z",
+      "actor": "Nodal Officer"
+    }
+  ],
+  "escalations": [
+    {
+      "id": "ESC-1038-4153",
+      "complaintId": "GRV-2026-1038",
+      "complaintTitle": "Deep hazardous pothole on arterial road junction",
+      "departmentId": "DEP-PWD",
+      "departmentName": "Public Works Department (PWD)",
+      "escalationLevel": "Level 2",
+      "reason": "SLA breached by 48 hours without site repair report.",
+      "overdueHours": 48,
+      "escalatedBy": "Nodal Officer",
+      "higherAuthorityNotified": "District Magistrate & Deputy Municipal Commissioner",
+      "status": "Active Escalation",
+      "createdAt": "2026-11-22T18:16:54.153Z",
+      "actionTaken": "Automated notice dispatched to District Magistrate & Deputy Municipal Commissioner. Direct review order generated."
     },
     {
-      "id": "TL-1051-1",
-      "complaintId": "GRV-2026-1051",
-      "status": "Pending",
-      "title": "Complaint Received and Queued for Ward Officer Triage",
-      "description": "Footpath obstruction report logged with GPS coordinates.",
-      "timestamp": "2026-11-03T13:49:18.922Z",
-      "actor": "Smart Grievance Triage"
+      "id": "ESC-1038-01",
+      "complaintId": "GRV-2026-1038",
+      "complaintTitle": "Deep hazardous pothole on arterial road junction",
+      "departmentId": "DEP-PWD",
+      "departmentName": "Public Works Department (PWD)",
+      "escalationLevel": "Level 1",
+      "reason": "SLA breached by 48 hours without site inspection report from field team.",
+      "overdueHours": 48,
+      "escalatedBy": "Nodal SLA Watchdog",
+      "higherAuthorityNotified": "Chief Engineer & District Nodal Authority",
+      "status": "Active Escalation",
+      "createdAt": "2026-11-21T17:50:48.897Z",
+      "actionTaken": "Direct reprimand issued to Assistant Engineer; fast-track patch team scheduled for 24-hour repair."
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": "AUD-001",
+      "complaintId": "GRV-2026-1038",
+      "action": "STATUS_CHANGE",
+      "performedBy": "SLA Monitoring Engine",
+      "role": "System",
+      "previousState": {
+        "status": "In Progress"
+      },
+      "newState": {
+        "status": "Escalated",
+        "escalationLevel": "Level 1"
+      },
+      "notes": "Automated breach rule applied: SLA deadline lapsed +48h.",
+      "timestamp": "2026-11-21T17:50:48.897Z"
+    },
+    {
+      "id": "AUD-002",
+      "complaintId": "GRV-2026-1002",
+      "action": "REJECTION",
+      "performedBy": "ACP Dilbag Singh",
+      "role": "Nodal Officer",
+      "previousState": {
+        "status": "Pending"
+      },
+      "newState": {
+        "status": "Rejected"
+      },
+      "notes": "Rejected due to private property jurisdiction.",
+      "timestamp": "2026-11-21T17:50:48.897Z"
+    },
+    {
+      "id": "AUD-1795371414140",
+      "complaintId": "GRV-2026-1042",
+      "action": "ADMIN_UPDATE",
+      "performedBy": "Nodal Officer",
+      "role": "Nodal Officer",
+      "previousState": {
+        "status": "In Progress",
+        "priority": "Critical",
+        "officer": "Er. Sunil Sharma (Senior Executive Engg, Ward 42)"
+      },
+      "newState": {
+        "status": "In Progress",
+        "priority": "Critical",
+        "officer": "Er. Sunil Sharma (Senior Executive Engg, Ward 42)"
+      },
+      "notes": "Priority elevated by Chief Nodal Officer after hazard inspection",
+      "timestamp": "2026-11-22T18:16:54.140Z"
+    },
+    {
+      "id": "AUD-1795371414147",
+      "complaintId": "GRV-2026-1042",
+      "action": "REASSIGNMENT",
+      "performedBy": "Nodal Officer",
+      "role": "Nodal Officer",
+      "previousState": {
+        "department": "Delhi Jal Board (Water & Sewage)",
+        "officer": "Er. Sunil Sharma (Senior Executive Engg, Ward 42)"
+      },
+      "newState": {
+        "department": "Delhi Jal Board (Water & Sewage)",
+        "officer": "Er. Sunil Sharma"
+      },
+      "notes": "Emergency dewatering squad jurisdiction",
+      "timestamp": "2026-11-22T18:16:54.147Z"
+    },
+    {
+      "id": "AUD-1795371414153",
+      "complaintId": "GRV-2026-1038",
+      "action": "ESCALATION",
+      "performedBy": "Nodal Officer",
+      "role": "Nodal Officer",
+      "previousState": {
+        "status": "Escalated"
+      },
+      "newState": {
+        "status": "Escalated",
+        "level": "Level 2"
+      },
+      "notes": "SLA breached by 48 hours without site repair report.",
+      "timestamp": "2026-11-22T18:16:54.153Z"
     }
   ],
   "communityIssues": [
     {
-      "id": "COMM-2026-031",
-      "title": "Frequent Low Water Pressure & Murky Supply across Pocket C",
-      "description": "Residents of Pocket C (Blocks 1 through 12) have experienced negligible pipeline pressure for over two weeks, requiring private water tankers. Piped supply arrives with rust particulates.",
+      "id": "COMM-2026-081",
+      "title": "Low water pressure affecting Pocket C & D (350+ households)",
+      "description": "For past 10 days, tap water is supplied for barely 25 minutes with negligible pressure. Upper floors getting zero water.",
       "category": "Water Supply & Drainage",
+      "departmentId": "DEP-DJB",
       "departmentName": "Delhi Jal Board (Water & Sewage)",
       "location": {
+        "landmark": "Pocket C Park & Pump House",
+        "address": "Pocket C, Greater Kailash 1, New Delhi",
         "lat": 28.5365,
-        "lng": 77.2415,
-        "address": "Pocket C, Alaknanda & CR Park Border, New Delhi"
+        "lng": 77.2415
       },
-      "affectedCount": 68,
+      "ward": "Ward 42 - Greater Kailash / Kalkaji",
+      "affectedCount": 84,
       "supporterCitizenIds": [
         "CIT-88219",
-        "CIT-77102",
-        "CIT-90311"
+        "CIT-88220",
+        "CIT-88222"
       ],
       "followersCitizenIds": [
         "CIT-88219"
       ],
-      "status": "Action Scheduled",
+      "status": "Assigned for Pipeline Booster Procurement",
       "progressPercent": 45,
-      "clusterComplaintIds": [
-        "GRV-2026-0994",
-        "GRV-2026-0988",
-        "GRV-2026-0975"
-      ],
       "recurringAlert": true,
-      "createdAt": "2026-10-22T16:13:18.922Z",
-      "updatedAt": "2026-11-02T16:13:18.922Z",
-      "lastUpdate": "Hydro-pneumatic booster pump replacement sanctioned. Procurement order issued."
+      "lastUpdate": "Executive Engineer approved pipeline booster installation.",
+      "createdAt": "2026-11-12T17:50:48.897Z",
+      "updatedAt": "2026-11-22T12:50:48.897Z"
     },
     {
-      "id": "COMM-2026-024",
-      "title": "Severe Road Surface Degradation & Open Cable Trenches",
-      "description": "After fiber optic trenching 3 months ago, the 400m road stretch was left unpaved with gravel heaps and exposed plastic ducting. Major hazard for cyclists and elderly pedestrians.",
-      "category": "Roads & Infrastructure",
-      "departmentName": "Public Works Department (PWD)",
+      "id": "COMM-2026-074",
+      "title": "Recurring streetlight blackout across Outer Ring Road walkway",
+      "description": "Pedestrian jogging track and bus stand stretch plunged in darkness every night due to faulty feeder junction.",
+      "category": "Electricity & Power",
+      "departmentId": "DEP-POWER",
+      "departmentName": "State Electricity Distribution Board",
       "location": {
-        "lat": 28.539,
-        "lng": 77.244,
-        "address": "Hansraj College Road towards Outer Ring, Ward 42"
+        "landmark": "Near Savitri Cinema Bus Stand",
+        "address": "Outer Ring Road, GK-2 Flyover, New Delhi",
+        "lat": 28.534,
+        "lng": 77.245
       },
-      "affectedCount": 114,
+      "ward": "Ward 42 - Greater Kailash / Kalkaji",
+      "affectedCount": 62,
       "supporterCitizenIds": [
         "CIT-88219",
-        "CIT-44122"
+        "CIT-88224"
+      ],
+      "followersCitizenIds": [],
+      "status": "Field Crew Inspection Scheduled",
+      "progressPercent": 20,
+      "recurringAlert": false,
+      "lastUpdate": "Underground cable line tester squad mobilized.",
+      "createdAt": "2026-11-16T17:50:48.897Z",
+      "updatedAt": "2026-11-22T03:50:48.897Z"
+    },
+    {
+      "id": "COMM-2026-068",
+      "title": "Garbage sorting depot overflow into residential green belt",
+      "description": "Municipal waste compactor truck breakdown causing pileup of 4 tons of organic garbage adjacent to community park.",
+      "category": "Sanitation & Waste",
+      "departmentId": "DEP-MCD-SWM",
+      "departmentName": "Municipal Solid Waste & Sanitation",
+      "location": {
+        "landmark": "Adjacent to Block M District Park",
+        "address": "M-Block, Greater Kailash 2, New Delhi",
+        "lat": 28.531,
+        "lng": 77.243
+      },
+      "ward": "Ward 42 - Greater Kailash / Kalkaji",
+      "affectedCount": 119,
+      "supporterCitizenIds": [
+        "CIT-88220",
+        "CIT-88222",
+        "CIT-88223"
       ],
       "followersCitizenIds": [
         "CIT-88219"
       ],
-      "status": "In Progress",
-      "progressPercent": 70,
-      "clusterComplaintIds": [
-        "GRV-2026-1038",
-        "GRV-2026-1002",
-        "GRV-2026-0991"
-      ],
-      "recurringAlert": false,
-      "createdAt": "2026-10-16T16:13:18.922Z",
-      "updatedAt": "2026-11-01T16:13:18.922Z",
-      "lastUpdate": "Wet mix macadam laying 80% complete. Final bituminous asphalt layer scheduled this weekend."
-    },
-    {
-      "id": "COMM-2026-042",
-      "title": "Broken Children's Playground Equipment & Unlit Public Park",
-      "description": "Central Community Park swings are broken with jagged rusted metal edges. All perimeter high-mast floodlights are dead, causing anti-social gatherings after dark.",
-      "category": "Public Health & Safety",
-      "departmentName": "Municipal Horticulture & Parks Division",
-      "location": {
-        "lat": 28.533,
-        "lng": 77.237,
-        "address": "District Park, Block E, Kalkaji Extension"
-      },
-      "affectedCount": 42,
-      "supporterCitizenIds": [],
-      "followersCitizenIds": [],
-      "status": "Investigating",
-      "progressPercent": 20,
-      "clusterComplaintIds": [],
-      "recurringAlert": false,
-      "createdAt": "2026-10-28T16:13:18.922Z",
-      "updatedAt": "2026-11-02T16:13:18.922Z",
-      "lastUpdate": "Joint inspection by Junior Engineer Horticulture and Electrical Division completed."
+      "status": "Emergency Secondary Clearing Underway",
+      "progressPercent": 75,
+      "recurringAlert": true,
+      "lastUpdate": "Three mechanical backhoe loaders deployed.",
+      "createdAt": "2026-11-18T17:50:48.897Z",
+      "updatedAt": "2026-11-22T15:50:48.897Z"
     }
   ],
   "emergencyReports": [
@@ -533,19 +1131,20 @@
       "citizenId": "CIT-88219",
       "citizenName": "Rajesh Kumar",
       "citizenPhone": "+91 98765 43210",
-      "category": "Fallen Electric Pole / Exposed High Voltage Wire",
-      "description": "Heavy branch collapsed onto 11kV electrical transformer cable. Live wire is hanging 4 feet above wet pavement near school bus stop. Sparks observed.",
+      "category": "High Tension Power Line Snapped",
+      "description": "Live 11kV electrical wire snapped and sparked over pavement near metro entrance. Severe electrocution hazard.",
       "location": {
-        "lat": 28.5342,
-        "lng": 77.2438,
-        "address": "Hansraj Marg near Gate 4, Senior Secondary School"
+        "lat": 28.5385,
+        "lng": 77.2435,
+        "address": "Nehru Enclave Metro Gate 2, Outer Ring Road, New Delhi"
       },
       "priority": "CRITICAL",
-      "status": "Dispatched",
-      "dispatchedUnit": "BSES Southern Emergency Breakdown Van #12",
-      "officialNotice": "Feeder sub-station tripped remotely at 21:14. Ground crew on site isolating line.",
-      "photoUrl": "https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?w=800&auto=format&fit=crop&q=60",
-      "createdAt": "2026-11-03T15:01:18.922Z"
+      "status": "Secured",
+      "dispatchedUnit": "BSES Emergency Rapid Hazard Squad #12",
+      "officialNotice": "Power isolated via sub-station breaker at 14:12 hrs. Line cleared and re-routed safely.",
+      "photoUrl": "https://images.unsplash.com/photo-1541888946425-d0fbb1861593?w=800&auto=format&fit=crop&q=60",
+      "videoUrl": null,
+      "createdAt": "2026-11-20T17:50:48.897Z"
     }
   ]
 }

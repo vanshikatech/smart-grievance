@@ -4,7 +4,11 @@ import { aiService } from '../services/aiService.js';
 
 const router = express.Router();
 
-// 1. Dynamic Statistics
+// =========================================================================
+// PHASE 1: CITIZEN ROUTES (PRESERVED)
+// =========================================================================
+
+// 1. Dynamic Citizen Statistics
 router.get('/stats/citizen', (req, res) => {
   try {
     const stats = dbService.getStats(req.query.citizenId || 'CIT-88219');
@@ -14,7 +18,7 @@ router.get('/stats/citizen', (req, res) => {
   }
 });
 
-// 2. Complaints List & Filters
+// 2. Complaints List & Filters (Citizen)
 router.get('/complaints', (req, res) => {
   try {
     const filters = {
@@ -47,7 +51,7 @@ router.get('/complaints/:id', (req, res) => {
 // 4. Create New Complaint
 router.post('/complaints', (req, res) => {
   try {
-    const { title, description, category, departmentId, departmentName, location, priority, ward } = req.body;
+    const { title, description, category } = req.body;
 
     if (!title || !description || !category) {
       return res.status(400).json({
@@ -67,7 +71,7 @@ router.post('/complaints', (req, res) => {
   }
 });
 
-// 5. Departments
+// 5. Departments (General)
 router.get('/departments', (req, res) => {
   try {
     const departments = dbService.getDepartments();
@@ -87,7 +91,7 @@ router.get('/community-issues', (req, res) => {
   }
 });
 
-// 7. Support Community Issue ("I am also affected")
+// 7. Support Community Issue
 router.post('/community-issues/:id/support', (req, res) => {
   try {
     const citizenId = req.body.citizenId || 'CIT-88219';
@@ -128,7 +132,7 @@ router.post('/community-issues/:id/follow', (req, res) => {
 // 9. Emergency Reports
 router.post('/emergency-reports', (req, res) => {
   try {
-    const { category, description, location } = req.body;
+    const { category, description } = req.body;
     if (!category || !description) {
       return res.status(400).json({
         success: false,
@@ -190,6 +194,292 @@ router.post('/ai/chat', (req, res) => {
         model: aiService.hasExternalKey ? 'Cloud Neural LLM (Online)' : 'Smart Grievance Embedded Civic Knowledge Engine v1.0'
       }
     });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// =========================================================================
+// PHASE 3: ADMIN / NODAL OFFICER API ROUTES
+// =========================================================================
+
+// 13. Admin Dashboard Overview Statistics (KPIs, Charts, Trends)
+router.get('/admin/stats', (req, res) => {
+  try {
+    const stats = dbService.getAdminStats();
+    res.json({ success: true, data: stats });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// 14. Admin Complaint Management (Full listing, search, filters, pagination)
+router.get('/admin/complaints', (req, res) => {
+  try {
+    const result = dbService.getAdminComplaints(req.query);
+    res.json({ success: true, data: result });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// 15. Update Complaint (Priority, Status, Deadline, Ward, etc.)
+router.patch('/admin/complaints/:id', (req, res) => {
+  try {
+    const actor = req.body.actor || 'Nodal Officer';
+    const updated = dbService.updateComplaintAdmin(req.params.id, req.body, actor);
+    if (!updated) {
+      return res.status(404).json({ success: false, error: 'Complaint not found' });
+    }
+    res.json({
+      success: true,
+      message: 'Complaint record updated successfully.',
+      data: updated
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// 16. Reassign Complaint to Department and/or Officer
+router.post('/admin/complaints/:id/reassign', (req, res) => {
+  try {
+    const { departmentId, departmentName, officerId, officerName, reason, actor } = req.body;
+    if (!officerName) {
+      return res.status(400).json({ success: false, error: 'Target officer name is required for reassignment.' });
+    }
+    const updated = dbService.reassignComplaint(
+      req.params.id,
+      { departmentId, departmentName, officerId, officerName, reason },
+      actor || 'Nodal Officer'
+    );
+    if (!updated) {
+      return res.status(404).json({ success: false, error: 'Complaint not found' });
+    }
+    res.json({
+      success: true,
+      message: `Complaint successfully reassigned to ${officerName}.`,
+      data: updated
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// 17. Reject Complaint with Mandatory Justification
+router.post('/admin/complaints/:id/reject', (req, res) => {
+  try {
+    const { reason, actor } = req.body;
+    if (!reason || reason.trim().length < 10) {
+      return res.status(400).json({
+        success: false,
+        error: 'A detailed official rejection justification (minimum 10 characters) is required.'
+      });
+    }
+    const updated = dbService.rejectComplaint(req.params.id, { reason }, actor || 'Nodal Officer');
+    if (!updated) {
+      return res.status(404).json({ success: false, error: 'Complaint not found' });
+    }
+    res.json({
+      success: true,
+      message: 'Complaint formally rejected.',
+      data: updated
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// 18. Escalate Complaint to Higher Authority
+router.post('/admin/complaints/:id/escalate', (req, res) => {
+  try {
+    const { level, reason, targetAuthority, actor } = req.body;
+    if (!reason) {
+      return res.status(400).json({ success: false, error: 'Escalation reason is required.' });
+    }
+    const updated = dbService.escalateComplaint(
+      req.params.id,
+      { level, reason, targetAuthority },
+      actor || 'Nodal Officer'
+    );
+    if (!updated) {
+      return res.status(404).json({ success: false, error: 'Complaint not found' });
+    }
+    res.json({
+      success: true,
+      message: `Complaint escalated to ${level || 'Level 1'}. Notification dispatched to higher authority.`,
+      data: updated
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// 19. Scan & Auto-Flag Overdue Complaints
+router.post('/admin/escalations/scan-overdue', (req, res) => {
+  try {
+    const result = dbService.scanAndFlagOverdue();
+    res.json({
+      success: true,
+      message: `Overdue scan complete. ${result.flaggedCount} newly overdue complaint(s) flagged. Total overdue: ${result.totalOverdue}.`,
+      data: result
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// 20. Escalation Records & History
+router.get('/admin/escalations', (req, res) => {
+  try {
+    const escalations = dbService.getEscalations(req.query);
+    res.json({ success: true, data: escalations });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// 21. Officer Management: List Officers with Workload & Performance
+router.get('/admin/officers', (req, res) => {
+  try {
+    const officers = dbService.getOfficers(req.query);
+    res.json({ success: true, data: officers });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// 22. Get Single Officer Profile & Assigned Complaints
+router.get('/admin/officers/:id', (req, res) => {
+  try {
+    const officer = dbService.getOfficerById(req.params.id);
+    if (!officer) {
+      return res.status(404).json({ success: false, error: 'Officer not found' });
+    }
+    res.json({ success: true, data: officer });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// 23. Add New Officer
+router.post('/admin/officers', (req, res) => {
+  try {
+    const { name, email, phone, designation, departmentId } = req.body;
+    if (!name || !email || !phone || !designation || !departmentId) {
+      return res.status(400).json({
+        success: false,
+        error: 'Name, email, phone, designation, and department are mandatory.'
+      });
+    }
+    const created = dbService.createOfficer(req.body);
+    res.status(201).json({
+      success: true,
+      message: 'New officer profile registered successfully.',
+      data: created
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// 24. Update Officer Profile
+router.patch('/admin/officers/:id', (req, res) => {
+  try {
+    const updated = dbService.updateOfficer(req.params.id, req.body);
+    if (!updated) {
+      return res.status(404).json({ success: false, error: 'Officer not found' });
+    }
+    res.json({
+      success: true,
+      message: 'Officer profile updated successfully.',
+      data: updated
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// 25. Activate / Deactivate Officer Account
+router.patch('/admin/officers/:id/toggle-status', (req, res) => {
+  try {
+    const updated = dbService.toggleOfficerStatus(req.params.id);
+    if (!updated) {
+      return res.status(404).json({ success: false, error: 'Officer not found' });
+    }
+    res.json({
+      success: true,
+      message: `Officer account status toggled to ${updated.status}.`,
+      data: updated
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// 26. Department Management: List Departments with Performance
+router.get('/admin/departments', (req, res) => {
+  try {
+    const departments = dbService.getDepartmentsDetailed();
+    res.json({ success: true, data: departments });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// 27. Create New Department
+router.post('/admin/departments', (req, res) => {
+  try {
+    const { name, code, nodalOfficer, contact } = req.body;
+    if (!name || !code || !nodalOfficer || !contact) {
+      return res.status(400).json({
+        success: false,
+        error: 'Department name, code, nodal officer, and contact email are required.'
+      });
+    }
+    const created = dbService.createDepartment(req.body);
+    res.status(201).json({
+      success: true,
+      message: 'Department created successfully.',
+      data: created
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// 28. Update Department / Assign Nodal Officer
+router.patch('/admin/departments/:id', (req, res) => {
+  try {
+    const updated = dbService.updateDepartment(req.params.id, req.body);
+    if (!updated) {
+      return res.status(404).json({ success: false, error: 'Department not found' });
+    }
+    res.json({
+      success: true,
+      message: 'Department details updated successfully.',
+      data: updated
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// 29. List Registered Citizens
+router.get('/admin/citizens', (req, res) => {
+  try {
+    const citizens = dbService.getCitizens(req.query);
+    res.json({ success: true, data: citizens });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// 30. Reports and Analytics (Daily/Weekly/Monthly)
+router.get('/admin/reports', (req, res) => {
+  try {
+    const reports = dbService.getReports(req.query);
+    res.json({ success: true, data: reports });
   } catch (err) {
     res.status(500).json({ success: false, error: err.message });
   }

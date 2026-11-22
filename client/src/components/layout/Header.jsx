@@ -17,7 +17,8 @@ export default function Header({
   onToggleLang, 
   onSelectNav,
   searchTerm,
-  onSearchChange
+  onSearchChange,
+  onSwitchToAdminPortal
 }) {
   const [showNotifications, setShowNotifications] = useState(false);
 
@@ -87,6 +88,19 @@ export default function Header({
           {/* Actions & Utilities */}
           <div className="flex items-center gap-2.5 sm:gap-3">
             
+            {/* Phase 3 Admin / Nodal Officer Portal Switcher */}
+            {onSwitchToAdminPortal && (
+              <button
+                onClick={onSwitchToAdminPortal}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0B2545] text-white hover:bg-[#134074] transition shadow-xs border border-blue-900 group"
+                title="Switch to Admin & Nodal Officer Portal (Phase 3)"
+              >
+                <ShieldCheck className="w-3.5 h-3.5 text-amber-400 group-hover:scale-110 transition duration-200" />
+                <span className="hidden sm:inline">Admin / Nodal Portal</span>
+                <span className="sm:hidden">Admin</span>
+              </button>
+            )}
+
             {/* Direct 112 Hotline Button */}
             <button
               onClick={() => onSelectNav('emergency')}
