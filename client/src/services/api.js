@@ -132,18 +132,6 @@ export async function sendChatMessageToAI(message, language, history) {
   return json.data;
 }
 
-<<<<<<< HEAD
-// =========================================================================
-// PHASE 3: ADMIN & NODAL OFFICER SERVICE METHODS
-// =========================================================================
-
-/**
- * 1. Admin Dashboard Overview Statistics
- */
-export async function fetchAdminStats() {
-  const res = await fetch(`${API_BASE}/admin/stats`);
-  if (!res.ok) throw new Error('Failed to fetch admin overview statistics');
-=======
 // =============================================================================
 // PHASE 2: OFFICER DASHBOARD SERVICE FUNCTIONS
 // =============================================================================
@@ -151,25 +139,10 @@ export async function fetchAdminStats() {
 export async function fetchOfficers() {
   const res = await fetch(`${API_BASE}/officers`);
   if (!res.ok) throw new Error('Failed to fetch officers list');
->>>>>>> 61dd83faff5507ae97e23bda4052a77a5ea2bb99
   const json = await res.json();
   return json.data;
 }
 
-<<<<<<< HEAD
-/**
- * 2. Admin Complaint Management (Full listing, search, filters, pagination)
- */
-export async function fetchAdminComplaints(params = {}) {
-  const query = new URLSearchParams();
-  if (params.search) query.set('search', params.search);
-  if (params.department && params.department !== 'All') query.set('department', params.department);
-  if (params.priority && params.priority !== 'All') query.set('priority', params.priority);
-  if (params.status && params.status !== 'All') query.set('status', params.status);
-  if (params.startDate) query.set('startDate', params.startDate);
-  if (params.endDate) query.set('endDate', params.endDate);
-  if (params.officerId && params.officerId !== 'All') query.set('officerId', params.officerId);
-=======
 export async function fetchOfficerStats(officerName = 'Sunil Sharma', departmentId = 'DEP-DJB') {
   const query = new URLSearchParams({ officerName, departmentId });
   const res = await fetch(`${API_BASE}/officer/stats?${query.toString()}`);
@@ -186,29 +159,16 @@ export async function fetchOfficerComplaints(params = {}) {
   if (params.priority && params.priority !== 'All') query.set('priority', params.priority);
   if (params.departmentId && params.departmentId !== 'All') query.set('departmentId', params.departmentId);
   if (params.search) query.set('search', params.search);
->>>>>>> 61dd83faff5507ae97e23bda4052a77a5ea2bb99
   if (params.sortBy) query.set('sortBy', params.sortBy);
   if (params.page) query.set('page', params.page);
   if (params.limit) query.set('limit', params.limit);
 
-<<<<<<< HEAD
-  const res = await fetch(`${API_BASE}/admin/complaints?${query.toString()}`);
-  if (!res.ok) throw new Error('Failed to fetch admin complaint records');
-=======
   const res = await fetch(`${API_BASE}/officer/complaints?${query.toString()}`);
   if (!res.ok) throw new Error('Failed to fetch officer assigned complaints');
->>>>>>> 61dd83faff5507ae97e23bda4052a77a5ea2bb99
   const json = await res.json();
   return json.data;
 }
 
-<<<<<<< HEAD
-/**
- * Update complaint priority, status, deadline, or details
- */
-export async function updateComplaintAdmin(id, payload) {
-  const res = await fetch(`${API_BASE}/admin/complaints/${encodeURIComponent(id)}`, {
-=======
 export async function fetchOfficerNotifications(officerName = 'Sunil Sharma') {
   const query = new URLSearchParams({ officerName });
   const res = await fetch(`${API_BASE}/officer/notifications?${query.toString()}`);
@@ -219,64 +179,122 @@ export async function fetchOfficerNotifications(officerName = 'Sunil Sharma') {
 
 export async function updateComplaintStatus(id, payload) {
   const res = await fetch(`${API_BASE}/complaints/${encodeURIComponent(id)}/status`, {
->>>>>>> 61dd83faff5507ae97e23bda4052a77a5ea2bb99
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
   });
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));
-<<<<<<< HEAD
-    throw new Error(err.error || 'Failed to update complaint');
-=======
     throw new Error(err.error || 'Failed to update complaint status');
->>>>>>> 61dd83faff5507ae97e23bda4052a77a5ea2bb99
   }
   return await res.json();
 }
 
-<<<<<<< HEAD
+export async function submitInvestigationLog(id, payload) {
+  const res = await fetch(`${API_BASE}/complaints/${encodeURIComponent(id)}/investigate`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.error || 'Failed to submit investigation log');
+  }
+  return await res.json();
+}
+
+export async function submitActionTakenReport(id, payload) {
+  const res = await fetch(`${API_BASE}/complaints/${encodeURIComponent(id)}/atr`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.error || 'Failed to submit Action Taken Report');
+  }
+  return await res.json();
+}
+
+// =========================================================================
+// PHASE 3: ADMIN & NODAL OFFICER SERVICE METHODS
+// =========================================================================
+
+/**
+ * 1. Admin Dashboard Overview Statistics
+ */
+export async function fetchAdminStats() {
+  const res = await fetch(`${API_BASE}/admin/stats`);
+  if (!res.ok) throw new Error('Failed to fetch admin overview statistics');
+  const json = await res.json();
+  return json.data;
+}
+
+/**
+ * 2. Admin Complaint Management (Full listing, search, filters, pagination)
+ */
+export async function fetchAdminComplaints(params = {}) {
+  const query = new URLSearchParams();
+  if (params.search) query.set('search', params.search);
+  if (params.department && params.department !== 'All') query.set('department', params.department);
+  if (params.priority && params.priority !== 'All') query.set('priority', params.priority);
+  if (params.status && params.status !== 'All') query.set('status', params.status);
+  if (params.startDate) query.set('startDate', params.startDate);
+  if (params.endDate) query.set('endDate', params.endDate);
+  if (params.officerId && params.officerId !== 'All') query.set('officerId', params.officerId);
+  if (params.sortBy) query.set('sortBy', params.sortBy);
+  if (params.page) query.set('page', params.page);
+  if (params.limit) query.set('limit', params.limit);
+
+  const res = await fetch(`${API_BASE}/admin/complaints?${query.toString()}`);
+  if (!res.ok) throw new Error('Failed to fetch admin complaint records');
+  const json = await res.json();
+  return json.data;
+}
+
+/**
+ * Update complaint priority, status, deadline, or details
+ */
+export async function updateComplaintAdmin(id, payload) {
+  const res = await fetch(`${API_BASE}/admin/complaints/${encodeURIComponent(id)}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.error || 'Failed to update complaint');
+  }
+  return await res.json();
+}
+
 /**
  * Assign / Reassign complaint to department and officer
  */
 export async function reassignComplaintAdmin(id, payload) {
   const res = await fetch(`${API_BASE}/admin/complaints/${encodeURIComponent(id)}/reassign`, {
-=======
-export async function submitInvestigationLog(id, payload) {
-  const res = await fetch(`${API_BASE}/complaints/${encodeURIComponent(id)}/investigate`, {
->>>>>>> 61dd83faff5507ae97e23bda4052a77a5ea2bb99
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
   });
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));
-<<<<<<< HEAD
     throw new Error(err.error || 'Failed to reassign complaint');
-=======
-    throw new Error(err.error || 'Failed to submit investigation log');
->>>>>>> 61dd83faff5507ae97e23bda4052a77a5ea2bb99
   }
   return await res.json();
 }
 
-<<<<<<< HEAD
 /**
  * Reject complaint with official explanation
  */
 export async function rejectComplaintAdmin(id, payload) {
   const res = await fetch(`${API_BASE}/admin/complaints/${encodeURIComponent(id)}/reject`, {
-=======
-export async function submitActionTakenReport(id, payload) {
-  const res = await fetch(`${API_BASE}/complaints/${encodeURIComponent(id)}/atr`, {
->>>>>>> 61dd83faff5507ae97e23bda4052a77a5ea2bb99
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
   });
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));
-<<<<<<< HEAD
     throw new Error(err.error || 'Failed to reject complaint');
   }
   return await res.json();
@@ -325,9 +343,9 @@ export async function fetchEscalations(params = {}) {
 }
 
 /**
- * 4. Officer Management
+ * 4. Officer Management (Admin)
  */
-export async function fetchOfficers(params = {}) {
+export async function fetchOfficersAdmin(params = {}) {
   const query = new URLSearchParams();
   if (params.departmentId && params.departmentId !== 'All') query.set('departmentId', params.departmentId);
   if (params.status && params.status !== 'All') query.set('status', params.status);
@@ -443,9 +461,3 @@ export async function fetchAdminReports(params = {}) {
   const json = await res.json();
   return json.data;
 }
-=======
-    throw new Error(err.error || 'Failed to submit Action Taken Report');
-  }
-  return await res.json();
-}
->>>>>>> 61dd83faff5507ae97e23bda4052a77a5ea2bb99

@@ -18,11 +18,8 @@ export default function Header({
   onSelectNav,
   searchTerm,
   onSearchChange,
-<<<<<<< HEAD
+  onSwitchPortal,
   onSwitchToAdminPortal
-=======
-  onSwitchPortal
->>>>>>> 61dd83faff5507ae97e23bda4052a77a5ea2bb99
 }) {
   const [showNotifications, setShowNotifications] = useState(false);
 
@@ -92,18 +89,6 @@ export default function Header({
           {/* Actions & Utilities */}
           <div className="flex items-center gap-2.5 sm:gap-3">
             
-<<<<<<< HEAD
-            {/* Phase 3 Admin / Nodal Officer Portal Switcher */}
-            {onSwitchToAdminPortal && (
-              <button
-                onClick={onSwitchToAdminPortal}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0B2545] text-white hover:bg-[#134074] transition shadow-xs border border-blue-900 group"
-                title="Switch to Admin & Nodal Officer Portal (Phase 3)"
-              >
-                <ShieldCheck className="w-3.5 h-3.5 text-amber-400 group-hover:scale-110 transition duration-200" />
-                <span className="hidden sm:inline">Admin / Nodal Portal</span>
-                <span className="sm:hidden">Admin</span>
-=======
             {/* Officer Portal Switcher Button */}
             {onSwitchPortal && (
               <button
@@ -114,7 +99,19 @@ export default function Header({
                 <ShieldCheck className="w-3.5 h-3.5 text-blue-300" />
                 <span className="hidden sm:inline">Officer Portal</span>
                 <span className="sm:hidden">Officer</span>
->>>>>>> 61dd83faff5507ae97e23bda4052a77a5ea2bb99
+              </button>
+            )}
+
+            {/* Admin / Nodal Officer Portal Switcher */}
+            {onSwitchToAdminPortal && (
+              <button
+                onClick={onSwitchToAdminPortal}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0B2545] text-white hover:bg-[#134074] transition shadow-xs border border-blue-900 group"
+                title="Switch to Admin & Nodal Officer Portal"
+              >
+                <ShieldCheck className="w-3.5 h-3.5 text-amber-400 group-hover:scale-110 transition duration-200" />
+                <span className="hidden sm:inline">Admin / Nodal Portal</span>
+                <span className="sm:hidden">Admin</span>
               </button>
             )}
 

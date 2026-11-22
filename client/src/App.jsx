@@ -1,13 +1,10 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import Header from './components/layout/Header.jsx';
 import Sidebar from './components/layout/Sidebar.jsx';
-<<<<<<< HEAD
 import AdminDashboard from './components/admin/AdminDashboard.jsx';
-=======
 import OfficerHeader from './components/officer/OfficerHeader.jsx';
 import OfficerSidebar from './components/officer/OfficerSidebar.jsx';
 import OfficerDashboard from './components/officer/OfficerDashboard.jsx';
->>>>>>> 61dd83faff5507ae97e23bda4052a77a5ea2bb99
 import ConfirmationModal from './components/common/ConfirmationModal.jsx';
 import CommunityMap from './components/common/CommunityMap.jsx';
 import { useToast } from './components/common/Toast.jsx';
@@ -503,7 +500,9 @@ export default function App() {
   const [activeTab, setActiveTab] = useState('overview');
   const [currentLang, setCurrentLang] = useState('en');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [currentPortal, setCurrentPortal] = useState('citizen'); // 'citizen' (default) | 'admin'
+  const [currentPortal, setCurrentPortal] = useState('citizen'); // 'citizen' (default) | 'officer' | 'admin'
+  const portalMode = currentPortal;
+  const setPortalMode = setCurrentPortal;
 
   // Search & Filtering
   const [searchTerm, setSearchTerm] = useState('');
@@ -590,7 +589,7 @@ export default function App() {
   // =========================================================================
   // PHASE 2: OFFICER PORTAL STATE & HANDLERS
   // =========================================================================
-  const [portalMode, setPortalMode] = useState('citizen'); // 'citizen' | 'officer'
+  // Note: portalMode / setPortalMode are synchronized with currentPortal above
   const [officerTab, setOfficerTab] = useState('overview'); // 'overview' | 'assigned' | 'atr' | 'sla'
   const [officersList, setOfficersList] = useState(DEFAULT_OFFICERS);
   const [currentOfficer, setCurrentOfficer] = useState(DEFAULT_OFFICERS[0]);
@@ -1373,12 +1372,13 @@ export default function App() {
     }
   };
 
-<<<<<<< HEAD
   if (currentPortal === 'admin') {
     return (
       <AdminDashboard onSwitchToCitizenPortal={() => setCurrentPortal('citizen')} />
-=======
-  if (portalMode === 'officer') {
+    );
+  }
+
+  if (currentPortal === 'officer') {
     return (
       <div className="min-h-screen bg-[#F1F5F9] flex flex-col font-sans">
         {/* 1. Official Officer Header */}
@@ -1389,7 +1389,7 @@ export default function App() {
             setCurrentOfficer(off);
             loadOfficerData(off);
           }}
-          onSwitchPortal={() => setPortalMode('citizen')}
+          onSwitchPortal={() => setCurrentPortal('citizen')}
           nearingSlaCount={officerStats.nearingSla || 0}
           notifications={officerNotifications}
           searchTerm={officerSearchTerm}
@@ -1420,7 +1420,7 @@ export default function App() {
             stats={officerStats}
             isOpen={isMobileMenuOpen}
             onClose={() => setIsMobileMenuOpen(false)}
-            onSwitchPortal={() => setPortalMode('citizen')}
+            onSwitchPortal={() => setCurrentPortal('citizen')}
           />
 
           {/* 3. Officer Dashboard Dynamic Main Area */}
@@ -1453,7 +1453,6 @@ export default function App() {
           onCancel={() => setModalState(prev => ({ ...prev, isOpen: false }))}
         />
       </div>
->>>>>>> 61dd83faff5507ae97e23bda4052a77a5ea2bb99
     );
   }
 
@@ -1466,11 +1465,8 @@ export default function App() {
         onSelectNav={(navId) => setActiveTab(navId)}
         searchTerm={searchTerm}
         onSearchChange={setSearchTerm}
-<<<<<<< HEAD
+        onSwitchPortal={() => setCurrentPortal('officer')}
         onSwitchToAdminPortal={() => setCurrentPortal('admin')}
-=======
-        onSwitchPortal={() => setPortalMode('officer')}
->>>>>>> 61dd83faff5507ae97e23bda4052a77a5ea2bb99
       />
 
       {/* Mobile Top Navigation & Menu Toggle */}

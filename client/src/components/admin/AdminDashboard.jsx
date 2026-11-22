@@ -28,7 +28,7 @@ import {
   escalateComplaintAdmin,
   scanOverdueComplaints,
   fetchEscalations,
-  fetchOfficers,
+  fetchOfficersAdmin as fetchOfficers,
   fetchOfficerById,
   createOfficer,
   updateOfficer,
