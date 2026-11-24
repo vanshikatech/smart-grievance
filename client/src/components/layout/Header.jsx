@@ -9,7 +9,9 @@ import {
   CheckCircle2,
   Clock,
   ExternalLink,
-  ChevronDown
+  ChevronDown,
+  Home,
+  LogOut
 } from 'lucide-react';
 
 export default function Header({ 
@@ -19,7 +21,9 @@ export default function Header({
   searchTerm,
   onSearchChange,
   onSwitchPortal,
-  onSwitchToAdminPortal
+  onSwitchToAdminPortal,
+  onNavigateHome,
+  onLogout
 }) {
   const [showNotifications, setShowNotifications] = useState(false);
 
@@ -195,6 +199,26 @@ export default function Header({
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Verified Citizen
                 </div>
               </div>
+
+              {/* Home & Logout CTAs */}
+              {onNavigateHome && (
+                <button
+                  onClick={onNavigateHome}
+                  className="p-1.5 text-slate-400 hover:text-[#0B2545] hover:bg-slate-100 rounded-lg transition"
+                  title="Return to Public Landing Page"
+                >
+                  <Home className="w-4 h-4" />
+                </button>
+              )}
+              {onLogout && (
+                <button
+                  onClick={onLogout}
+                  className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition"
+                  title="Sign Out"
+                >
+                  <LogOut className="w-4 h-4" />
+                </button>
+              )}
             </div>
 
           </div>

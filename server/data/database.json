@@ -441,7 +441,6 @@
       ],
       "videoUrl": null,
       "language": "en",
-<<<<<<< HEAD
       "slaDays": 1,
       "slaDeadline": "2026-11-23T18:16:54.094Z",
       "isOverdue": false,
@@ -449,18 +448,10 @@
       "escalated": false,
       "createdAt": "2026-11-21T17:50:48.897Z",
       "updatedAt": "2026-11-22T18:16:54.147Z",
-      "resolvedAt": null,
-      "feedback": null,
-      "escalationReason": null,
-      "notes": "Priority elevated by Chief Nodal Officer after hazard inspection"
-=======
-      "slaDays": 2,
-      "slaDeadline": "2026-11-04T16:13:18.922Z",
-      "createdAt": "2026-11-02T16:13:18.922Z",
-      "updatedAt": "2026-11-15T09:39:07.694Z",
       "resolvedAt": "2026-11-15T09:39:07.694Z",
       "feedback": null,
       "escalationReason": null,
+      "notes": "Priority elevated by Chief Nodal Officer after hazard inspection",
       "investigationLogs": [
         {
           "id": "INV-1794735547690",
@@ -485,7 +476,6 @@
         "additionalRemarks": "",
         "submittedAt": "2026-11-15T09:39:07.694Z"
       }
->>>>>>> 61dd83faff5507ae97e23bda4052a77a5ea2bb99
     },
     {
       "id": "GRV-2026-1038",
@@ -951,6 +941,35 @@
       "description": "Escalated by Nodal Officer. Target Authority: District Magistrate & Deputy Municipal Commissioner. Reason: SLA breached by 48 hours without site repair report.",
       "timestamp": "2026-11-22T18:16:54.153Z",
       "actor": "Nodal Officer"
+    },
+    {
+      "id": "TL-1051-1",
+      "complaintId": "GRV-2026-1051",
+      "status": "Pending",
+      "title": "Complaint Received and Queued for Ward Officer Triage",
+      "description": "Footpath obstruction report logged with GPS coordinates.",
+      "timestamp": "2026-11-03T13:49:18.922Z",
+      "actor": "Smart Grievance Triage"
+    },
+    {
+      "id": "TL-GRV-2026-1042-1794735547683",
+      "complaintId": "GRV-2026-1042",
+      "status": "Action Taken",
+      "title": "Status Updated to \"Action Taken\"",
+      "description": "Er. Sunil Sharma",
+      "timestamp": "2026-11-15T09:39:07.683Z",
+      "actor": "Dewatering completed, trench repair in progress"
+    },
+    {
+      "id": "TL-ATR-GRV-2026-1042-1794735547694",
+      "complaintId": "GRV-2026-1042",
+      "status": "Resolved",
+      "title": "Official Action Taken Report (ATR) Submitted",
+      "description": "Official ATR submitted by Er. Sunil Sharma. Summary: \"Sewer pipeline repaired\".",
+      "timestamp": "2026-11-15T09:39:07.694Z",
+      "actor": "Er. Sunil Sharma",
+      "isATR": true,
+      "atrId": "ATR-GRV-2026-1042"
     }
   ],
   "escalations": [
@@ -970,7 +989,6 @@
       "actionTaken": "Automated notice dispatched to District Magistrate & Deputy Municipal Commissioner. Direct review order generated."
     },
     {
-<<<<<<< HEAD
       "id": "ESC-1038-01",
       "complaintId": "GRV-2026-1038",
       "complaintTitle": "Deep hazardous pothole on arterial road junction",
@@ -1069,35 +1087,6 @@
       },
       "notes": "SLA breached by 48 hours without site repair report.",
       "timestamp": "2026-11-22T18:16:54.153Z"
-=======
-      "id": "TL-1051-1",
-      "complaintId": "GRV-2026-1051",
-      "status": "Pending",
-      "title": "Complaint Received and Queued for Ward Officer Triage",
-      "description": "Footpath obstruction report logged with GPS coordinates.",
-      "timestamp": "2026-11-03T13:49:18.922Z",
-      "actor": "Smart Grievance Triage"
-    },
-    {
-      "id": "TL-GRV-2026-1042-1794735547683",
-      "complaintId": "GRV-2026-1042",
-      "status": "Action Taken",
-      "title": "Status Updated to \"Action Taken\"",
-      "description": "Er. Sunil Sharma",
-      "timestamp": "2026-11-15T09:39:07.683Z",
-      "actor": "Dewatering completed, trench repair in progress"
-    },
-    {
-      "id": "TL-ATR-GRV-2026-1042-1794735547694",
-      "complaintId": "GRV-2026-1042",
-      "status": "Resolved",
-      "title": "Official Action Taken Report (ATR) Submitted",
-      "description": "Official ATR submitted by Er. Sunil Sharma. Summary: \"Sewer pipeline repaired\". Resolution: undefined",
-      "timestamp": "2026-11-15T09:39:07.694Z",
-      "actor": "Er. Sunil Sharma",
-      "isATR": true,
-      "atrId": "ATR-GRV-2026-1042"
->>>>>>> 61dd83faff5507ae97e23bda4052a77a5ea2bb99
     }
   ],
   "communityIssues": [

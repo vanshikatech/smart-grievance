@@ -9,7 +9,9 @@ import {
   UserCheck,
   Building2,
   ExternalLink,
-  ArrowRightLeft
+  ArrowRightLeft,
+  Home,
+  LogOut
 } from 'lucide-react';
 
 export default function OfficerHeader({
@@ -21,7 +23,9 @@ export default function OfficerHeader({
   notifications = [],
   searchTerm,
   onSearchChange,
-  onSelectNav
+  onSelectNav,
+  onNavigateHome,
+  onLogout
 }) {
   const [showNotifications, setShowNotifications] = useState(false);
   const [showOfficerMenu, setShowOfficerMenu] = useState(false);
@@ -198,6 +202,26 @@ export default function OfficerHeader({
               <ArrowRightLeft className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Citizen Portal</span>
             </button>
+
+            {/* Home & Logout CTAs */}
+            {onNavigateHome && (
+              <button
+                onClick={onNavigateHome}
+                className="p-1.5 text-blue-200 hover:text-white hover:bg-white/10 rounded-lg transition"
+                title="Return to Public Landing Page"
+              >
+                <Home className="w-4 h-4" />
+              </button>
+            )}
+            {onLogout && (
+              <button
+                onClick={onLogout}
+                className="p-1.5 text-blue-200 hover:text-rose-400 hover:bg-rose-500/20 rounded-lg transition"
+                title="Sign Out"
+              >
+                <LogOut className="w-4 h-4" />
+              </button>
+            )}
 
           </div>
 

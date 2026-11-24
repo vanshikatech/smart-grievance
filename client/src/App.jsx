@@ -8,6 +8,12 @@ import OfficerDashboard from './components/officer/OfficerDashboard.jsx';
 import ConfirmationModal from './components/common/ConfirmationModal.jsx';
 import CommunityMap from './components/common/CommunityMap.jsx';
 import { useToast } from './components/common/Toast.jsx';
+import { useAuth } from './context/AuthContext.jsx';
+import LandingPage from './components/landing/LandingPage.jsx';
+import LoginPage from './components/auth/LoginPage.jsx';
+import RegisterPage from './components/auth/RegisterPage.jsx';
+import ForgotPasswordPage from './components/auth/ForgotPasswordPage.jsx';
+import ResetPasswordPage from './components/auth/ResetPasswordPage.jsx';
 import {
   fetchStats,
   fetchComplaints,
@@ -495,12 +501,75 @@ const DEFAULT_OFFICERS = [
 
 export default function App() {
   const { addToast } = useToast();
+  const { user, isAuthenticated, logout } = useAuth();
+
+  // Path-based Client-Side Routing
+  const getInitialPath = () => {
+    if (typeof window !== 'undefined') {
+      const p = window.location.pathname;
+      return p || '/';
+    }
+    return '/';
+  };
+  const [currentPath, setCurrentPath] = useState(getInitialPath);
+
+  // Navigate helper function
+  const navigate = useCallback((path) => {
+    if (typeof window !== 'undefined') {
+      window.history.pushState(null, '', path);
+      setCurrentPath(path);
+      window.scrollTo(0, 0);
+    }
+  }, []);
+
+  // Listen for browser forward/back buttons
+  useEffect(() => {
+    const handlePopState = () => {
+      setCurrentPath(window.location.pathname || '/');
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  // Handle successful login
+  const handleLoginSuccess = useCallback((loggedInUser) => {
+    const role = loggedInUser?.role || 'citizen';
+    if (role === 'admin') {
+      setCurrentPortal('admin');
+      navigate('/admin');
+    } else if (role === 'officer') {
+      setCurrentPortal('officer');
+      navigate('/officer');
+    } else {
+      setCurrentPortal('citizen');
+      navigate('/dashboard');
+    }
+  }, [navigate]);
+
+  // Handle successful registration
+  const handleRegisterSuccess = useCallback((registeredUser) => {
+    setCurrentPortal('citizen');
+    navigate('/dashboard');
+  }, [navigate]);
+
+  // Handle logout
+  const handleLogout = useCallback(async () => {
+    await logout();
+    navigate('/');
+  }, [logout, navigate]);
 
   // Navigation & Localization
   const [activeTab, setActiveTab] = useState('overview');
   const [currentLang, setCurrentLang] = useState('en');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [currentPortal, setCurrentPortal] = useState('citizen'); // 'citizen' (default) | 'officer' | 'admin'
+  const [currentPortal, setCurrentPortal] = useState(() => {
+    if (typeof window !== 'undefined') {
+      const p = window.location.pathname;
+      if (p === '/admin') return 'admin';
+      if (p === '/officer') return 'officer';
+    }
+    return 'citizen';
+  }); // 'citizen' (default) | 'officer' | 'admin'
   const portalMode = currentPortal;
   const setPortalMode = setCurrentPortal;
 
@@ -1372,13 +1441,41 @@ export default function App() {
     }
   };
 
-  if (currentPortal === 'admin') {
+  // Route Switching
+  if (currentPath === '/' || currentPath === '/home') {
+    return <LandingPage onNavigate={navigate} />;
+  }
+
+  if (currentPath === '/login' || currentPath === '/signin') {
+    return <LoginPage onNavigate={navigate} onLoginSuccess={handleLoginSuccess} />;
+  }
+
+  if (currentPath === '/register' || currentPath === '/signup') {
+    return <RegisterPage onNavigate={navigate} onRegisterSuccess={handleRegisterSuccess} />;
+  }
+
+  if (currentPath === '/forgot-password') {
+    return <ForgotPasswordPage onNavigate={navigate} />;
+  }
+
+  if (currentPath === '/reset-password') {
+    return <ResetPasswordPage onNavigate={navigate} />;
+  }
+
+  if (currentPortal === 'admin' || currentPath === '/admin') {
     return (
-      <AdminDashboard onSwitchToCitizenPortal={() => setCurrentPortal('citizen')} />
+      <AdminDashboard
+        onSwitchToCitizenPortal={() => {
+          setCurrentPortal('citizen');
+          navigate('/dashboard');
+        }}
+        onNavigateHome={() => navigate('/')}
+        onLogout={handleLogout}
+      />
     );
   }
 
-  if (currentPortal === 'officer') {
+  if (currentPortal === 'officer' || currentPath === '/officer') {
     return (
       <div className="min-h-screen bg-[#F1F5F9] flex flex-col font-sans">
         {/* 1. Official Officer Header */}
@@ -1389,7 +1486,12 @@ export default function App() {
             setCurrentOfficer(off);
             loadOfficerData(off);
           }}
-          onSwitchPortal={() => setCurrentPortal('citizen')}
+          onSwitchPortal={() => {
+            setCurrentPortal('citizen');
+            navigate('/dashboard');
+          }}
+          onNavigateHome={() => navigate('/')}
+          onLogout={handleLogout}
           nearingSlaCount={officerStats.nearingSla || 0}
           notifications={officerNotifications}
           searchTerm={officerSearchTerm}
@@ -1420,7 +1522,10 @@ export default function App() {
             stats={officerStats}
             isOpen={isMobileMenuOpen}
             onClose={() => setIsMobileMenuOpen(false)}
-            onSwitchPortal={() => setCurrentPortal('citizen')}
+            onSwitchPortal={() => {
+              setCurrentPortal('citizen');
+              navigate('/dashboard');
+            }}
           />
 
           {/* 3. Officer Dashboard Dynamic Main Area */}
@@ -1465,8 +1570,16 @@ export default function App() {
         onSelectNav={(navId) => setActiveTab(navId)}
         searchTerm={searchTerm}
         onSearchChange={setSearchTerm}
-        onSwitchPortal={() => setCurrentPortal('officer')}
-        onSwitchToAdminPortal={() => setCurrentPortal('admin')}
+        onSwitchPortal={() => {
+          setCurrentPortal('officer');
+          navigate('/officer');
+        }}
+        onSwitchToAdminPortal={() => {
+          setCurrentPortal('admin');
+          navigate('/admin');
+        }}
+        onNavigateHome={() => navigate('/')}
+        onLogout={handleLogout}
       />
 
       {/* Mobile Top Navigation & Menu Toggle */}

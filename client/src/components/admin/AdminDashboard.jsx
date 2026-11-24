@@ -40,7 +40,7 @@ import {
   fetchAdminReports
 } from '../../services/api.js';
 
-export default function AdminDashboard({ onSwitchToCitizenPortal }) {
+export default function AdminDashboard({ onSwitchToCitizenPortal, onNavigateHome, onLogout }) {
   const { addToast } = useToast();
 
   // Navigation State
@@ -403,6 +403,8 @@ export default function AdminDashboard({ onSwitchToCitizenPortal }) {
       <AdminHeader
         onToggleSidebar={() => setSidebarOpen(!sidebarOpen)}
         onSwitchPortal={onSwitchToCitizenPortal}
+        onNavigateHome={onNavigateHome}
+        onLogout={onLogout}
         stats={adminStats}
         searchTerm={searchTerm}
         onSearchChange={setSearchTerm}

@@ -10,7 +10,9 @@ import {
   Clock,
   ArrowLeftRight,
   Sparkles,
-  Zap
+  Zap,
+  Home,
+  LogOut
 } from 'lucide-react';
 
 export default function AdminHeader({
@@ -20,7 +22,9 @@ export default function AdminHeader({
   onToggleLang,
   stats = {},
   searchTerm = '',
-  onSearchChange
+  onSearchChange,
+  onNavigateHome,
+  onLogout
 }) {
   const [showNotifications, setShowNotifications] = useState(false);
 
@@ -174,6 +178,26 @@ export default function AdminHeader({
                   Chief Nodal Officer
                 </div>
               </div>
+
+              {/* Home & Logout CTAs */}
+              {onNavigateHome && (
+                <button
+                  onClick={onNavigateHome}
+                  className="p-1.5 text-blue-200 hover:text-white hover:bg-white/10 rounded-lg transition"
+                  title="Return to Public Landing Page"
+                >
+                  <Home className="w-4 h-4" />
+                </button>
+              )}
+              {onLogout && (
+                <button
+                  onClick={onLogout}
+                  className="p-1.5 text-blue-200 hover:text-rose-400 hover:bg-rose-500/20 rounded-lg transition"
+                  title="Sign Out"
+                >
+                  <LogOut className="w-4 h-4" />
+                </button>
+              )}
             </div>
 
           </div>
